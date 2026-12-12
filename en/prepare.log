@@ -1,0 +1,30 @@
+Recording this run  en/prepare.log
+────────────────────────────────────────────────────────────────────────────────────────
+20:35:45  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
+  Command    prepare
+  Language   English
+  Display    Verbose · scrolling
+────────────────────────────────────────────────────────────────────────────────────────
+20:35:45  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+20:35:45  +00:01.2  [ENV]  Checking sources and build tools
+20:35:45  +00:01.4  [VERSION]  pypto-lib       05f3321f95a7  verified  same model sources, driver b8fd46bae7eb
+20:35:45  +00:01.4  [VERSION]  pypto           531f7a18e812  verified
+20:35:45  +00:01.4  [VERSION]  simpler         ceb99e6a1b48  verified
+20:35:45  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
+20:35:45  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
+20:35:45  +00:01.4  [VERSION]  PTOAS           0.80          verified
+20:35:46  +00:01.6  [CHECK]  Native simpler extension matches its source
+20:35:46  +00:01.6  [ENV]  Sources configured  ·  work directory $EVAL_WORKDIR
+────────────────────────────────────────────────────────────────────────────────────────
+20:35:46  +00:01.6  [STAGE]  Offline preparation  ·  CPU
+  Checkpoint          $MODEL_DIR
+  Packed weights      $EVAL_WORKDIR/prepacked
+  Builds              $ARTIFACTS_ROOT
+  Profiles            ep64_eplb1_t48x7_d16x3
+  Programs to check   1
+────────────────────────────────────────────────────────────────────────────────────────
+20:35:46  +00:01.6  [PREPARE]  [1/1] Checking program  ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer
+20:35:46  +00:01.8  [COMPILE]  Cache hit: reusing compiled artifact ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer
+20:35:46  +00:01.8  [RESULT]  Offline preparation completed
+20:35:46  +00:01.8  [RESULT]  Command finished  ·  prepare  ·  1.76s
+Terminal log saved  en/prepare.log

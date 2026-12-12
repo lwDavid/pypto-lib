@@ -1,0 +1,454 @@
+{
+  "accept_control": true,
+  "artifact_case_key": "ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer",
+  "case_elapsed_sec": 31.13,
+  "case_key": "ep64_eplb1_gb8_rb1_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer",
+  "collective_step_median_ms": 13.3601,
+  "compiled_per_rank_batch": 2,
+  "context_tokens": 131072,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "draft_local_physical_slots": 3,
+  "draft_logical_experts": 16,
+  "draft_weight_bank_size": 3,
+  "enable_chip_swimlane": 0,
+  "engram_mode": "deepinfer",
+  "environment": {
+    "cann_home": "$ASCEND_HOME_PATH",
+    "captured_at_local": "2026-12-12T17:31:28+08:00",
+    "captured_at_utc": "2026-12-12T09:31:28+00:00",
+    "hostname": "[host redacted]",
+    "model_dir": "$MODEL_DIR",
+    "model_dir_exists": true,
+    "os": "Linux (aarch64)",
+    "ptoas_root": "$PTOAS_ROOT",
+    "python_version": "3.11.6",
+    "repos": {
+      "pypto": {
+        "branch": "HEAD",
+        "commit": "531f7a18e8",
+        "dirty": false,
+        "path": "$PYPTO_SRC",
+        "present": true
+      },
+      "pypto_lib": {
+        "branch": "lwDavid/test-scripts",
+        "commit": "9e19a72fa4",
+        "dirty": false,
+        "path": "$PYPTO_LIB_ROOT",
+        "present": true
+      },
+      "pypto_serving": {
+        "branch": "main",
+        "commit": "e4173a7bc0",
+        "dirty": false,
+        "path": "$PYPTO_SERVING",
+        "present": true
+      },
+      "simpler": {
+        "branch": "HEAD",
+        "commit": "ceb99e6a1b",
+        "dirty": false,
+        "path": "$SIMPLER_ROOT",
+        "present": true
+      }
+    },
+    "torch_version": "2.7.1+cpu",
+    "workdir": "$EVAL_WORKDIR"
+  },
+  "ep_mode": 64,
+  "eplb": true,
+  "eplb_max_replicas": 8,
+  "equivalent_ep": true,
+  "fastest_rank_median_ms": 10.6809,
+  "global_batch": 8,
+  "global_tok_per_s_fastest": 2546.6,
+  "global_tok_per_s_slowest": 2040.77,
+  "host_launch_skew_median_ms": 0.2065,
+  "host_wall_median_ms": 57.2672,
+  "input_identity": "5d87d49d8fa5b78cee05f27545ec0751e5efa24101bf91d1c3411fadeee0a95a",
+  "kv_source": "$EVAL_WORKDIR/snapshots/real_128k_r1",
+  "lm_head_tp": 1,
+  "measured_accept_rate": 3.4,
+  "measured_active_width": 4.0,
+  "packed_routed_weights": true,
+  "per_card_tok_per_s_fastest": 318.33,
+  "per_card_tok_per_s_slowest": 255.1,
+  "per_rank_batch": 1,
+  "per_rank_verify_rows": 4,
+  "physical_ep": 8,
+  "planned_accept_rate": 3.4,
+  "rounds": 10,
+  "routing_mode": "real",
+  "run_identity": "b6dfc107d6c39ab210128593661bdc37cf57c3129b1d681566dff55d4412fcd0",
+  "run_options": {
+    "accept_control": true,
+    "artifacts_root": "$MEASUREMENT_DIR/artifacts",
+    "device": "0,1,2,3,4,5,6,7",
+    "draft_weight_bank_size": 3,
+    "enable_chip_swimlane": 0,
+    "engram_mode": "deepinfer",
+    "ep_mode": 64,
+    "eplb": true,
+    "eplb_max_replicas": 8,
+    "global_batch": 8,
+    "lm_head_tp": 1,
+    "model_dir": "$MODEL_DIR",
+    "packed_routed_weights": true,
+    "prepacked_dir": "$EVAL_WORKDIR/prepacked",
+    "rounds": 10,
+    "routing_mode": "real",
+    "snapshot_dir": "$EVAL_WORKDIR/snapshots/real_128k_r1",
+    "start_pos": 131072,
+    "synthetic_kv": false,
+    "synthetic_weights": false,
+    "target_accept_rate": 3.4,
+    "warmup": 3,
+    "weight_bank_size": 40,
+    "workdir": "$EVAL_WORKDIR",
+    "zero_engram": false
+  },
+  "slowest_rank_median_ms": 13.3283,
+  "strace": {
+    "collective_step_max_ms": 13.8043,
+    "collective_step_mean_ms": 12.582,
+    "collective_step_median_ms": 13.3601,
+    "collective_step_min_ms": 10.8498,
+    "device_wall_per_rank_median_ms": {
+      "0": 12.7466,
+      "1": 13.3862,
+      "2": 12.4836,
+      "3": 11.2676,
+      "4": 11.1089,
+      "5": 12.2703,
+      "6": 10.7397,
+      "7": 12.0825
+    },
+    "fastest_rank": 6,
+    "fastest_rank_median_ms": 10.6809,
+    "host_launch_skew_max_ms": 0.258,
+    "host_launch_skew_median_ms": 0.2065,
+    "per_rank_median_ms": {
+      "0": 12.6856,
+      "1": 13.3283,
+      "2": 12.4228,
+      "3": 11.1989,
+      "4": 11.0501,
+      "5": 12.2105,
+      "6": 10.6809,
+      "7": 12.0131
+    },
+    "per_rank_raw_us": {
+      "0": [
+        12386.758,
+        10742.196,
+        13285.588,
+        13309.858,
+        13020.284,
+        13151.247,
+        10511.965,
+        10542.32,
+        12984.423,
+        10567.194
+      ],
+      "1": [
+        13717.294,
+        11454.097,
+        13769.055,
+        13663.955,
+        13321.813,
+        13576.975,
+        10769.668,
+        10856.332,
+        13334.871,
+        10878.882
+      ],
+      "2": [
+        11180.268,
+        11500.184,
+        13804.257,
+        13729.5,
+        13345.457,
+        13605.945,
+        10849.788,
+        10947.86,
+        13374.814,
+        10924.471
+      ],
+      "3": [
+        13737.541,
+        11383.888,
+        13708.016,
+        11013.872,
+        10732.739,
+        13500.135,
+        10777.803,
+        10845.114,
+        13308.851,
+        10782.059
+      ],
+      "4": [
+        13618.985,
+        11328.161,
+        10472.811,
+        10481.567,
+        13086.328,
+        13346.624,
+        10745.787,
+        10772.088,
+        13208.026,
+        10698.78
+      ],
+      "5": [
+        13499.314,
+        11295.019,
+        13536.855,
+        13442.806,
+        13126.067,
+        13436.873,
+        10698.717,
+        10740.791,
+        10486.04,
+        10537.705
+      ],
+      "6": [
+        10489.445,
+        11293.351,
+        13510.591,
+        13503.36,
+        10516.624,
+        10509.356,
+        10574.232,
+        10743.887,
+        13082.797,
+        10618.007
+      ],
+      "7": [
+        11144.296,
+        10534.317,
+        13414.411,
+        13491.668,
+        13218.156,
+        13424.648,
+        10596.358,
+        10713.208,
+        12881.907,
+        10619.401
+      ]
+    },
+    "per_round_collective_ms": [
+      13.7375,
+      11.5002,
+      13.8043,
+      13.7295,
+      13.3455,
+      13.6059,
+      10.8498,
+      10.9479,
+      13.3748,
+      10.9245
+    ],
+    "slowest_rank": 1,
+    "slowest_rank_median_ms": 13.3283,
+    "source": "aicore_wall_us"
+  },
+  "synthetic_weights": false,
+  "target_accept_rate": 3.4,
+  "target_local_physical_slots": 7,
+  "target_logical_experts": 48,
+  "telemetry": {
+    "artifact_dir": "$MEASUREMENT_DIR/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer",
+    "artifact_format": "v41_dspark_compiled_case_v3",
+    "build_identity": "df49ab59da4397b7edf400f8266c28220d209cdc84fc820bbf6a13b94d4f94d9",
+    "engram": {
+      "agg_gib_per_s": 3.94,
+      "bytes_per_card": 2112000000,
+      "elapsed_sec": 3.996,
+      "mode": "deepinfer",
+      "parallel_size": 4,
+      "shard_rows": 4000000,
+      "storage": "device",
+      "table_rows": 16000000,
+      "total_bytes_8cards": 16896000000,
+      "zero_fill": false
+    },
+    "entry_name": "l3_decode_fwd_dspark_eval",
+    "hbm_per_card_bytes": {
+      "engram": 2112000000,
+      "estimated_total_with_ring": 24337871748,
+      "kv_cache_pools": 128930816,
+      "resident_tensors_total": 18432291716,
+      "ring_heap_reserved": 5905580032,
+      "rope_state_scratch": 103778492,
+      "weights": 16087582408
+    },
+    "host_orch_opt": {
+      "already_optimized": false,
+      "entry_digest_synced": true,
+      "entry_name": "l3_decode_fwd_dspark_eval",
+      "hoisted_invariant_tensors": 6,
+      "hoisted_rank_columns": 141,
+      "inlined_rank_columns": 141,
+      "loops_rewritten": 1,
+      "optimized": true,
+      "orig_path": "$MEASUREMENT_DIR/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer/compiled/orchestration/host_orch.py.orig",
+      "path": "$MEASUREMENT_DIR/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-deepinfer/compiled/orchestration/host_orch.py"
+    },
+    "kv_cache": {
+      "agg_gib_per_s": 0.35,
+      "bytes_per_card": 128930816,
+      "crc32_verified": true,
+      "elapsed_sec": 2.77,
+      "max_seq_len": 131456,
+      "mode": "real_snapshot_expanded",
+      "pools": [
+        {
+          "bytes_8cards": 86507520,
+          "bytes_per_card": 10813440,
+          "crc32_verified": true,
+          "elapsed_sec": 0.096,
+          "pool": "window_cache_pool"
+        },
+        {
+          "bytes_8cards": 757923840,
+          "bytes_per_card": 94740480,
+          "crc32_verified": true,
+          "elapsed_sec": 1.035,
+          "pool": "compressed_cache_pool"
+        },
+        {
+          "bytes_8cards": 168427520,
+          "bytes_per_card": 21053440,
+          "crc32_verified": true,
+          "elapsed_sec": 0.795,
+          "pool": "index_cache_pool"
+        },
+        {
+          "bytes_8cards": 10526720,
+          "bytes_per_card": 1315840,
+          "crc32_verified": true,
+          "elapsed_sec": 0.734,
+          "pool": "index_cache_scale_pool"
+        },
+        {
+          "bytes_8cards": 1572864,
+          "bytes_per_card": 196608,
+          "crc32_verified": true,
+          "elapsed_sec": 0.003,
+          "pool": "state_cache_pool"
+        },
+        {
+          "bytes_8cards": 6488064,
+          "bytes_per_card": 811008,
+          "crc32_verified": true,
+          "elapsed_sec": 0.007,
+          "pool": "draft_window_cache"
+        }
+      ],
+      "snapshot_dir": "$EVAL_WORKDIR/snapshots/real_128k_r1",
+      "source_anchor_tokens": 131074,
+      "source_requests_per_rank": 1,
+      "target_global_batch": 8,
+      "target_requests_per_rank": 1,
+      "total_bytes_8cards": 1031446528,
+      "zero_aliasing_verified": true
+    },
+    "weights": {
+      "agg_gib_per_s": 7.81,
+      "bytes_per_card": 16087582408,
+      "elapsed_sec": 15.346,
+      "per_card_gib_per_s": 0.98,
+      "phases": [
+        {
+          "agg_gib_per_s": 21.47,
+          "bytes_8cards": 14914818048,
+          "bytes_per_card": 1864352256,
+          "elapsed_sec": 0.647,
+          "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+        },
+        {
+          "agg_gib_per_s": 7.16,
+          "bytes_8cards": 10590617600,
+          "bytes_per_card": 1323827200,
+          "elapsed_sec": 1.378,
+          "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+        },
+        {
+          "agg_gib_per_s": 22.63,
+          "bytes_8cards": 55396830720,
+          "bytes_per_card": 6924603840,
+          "elapsed_sec": 2.28,
+          "phase": "[3/6] Target backbone shared weights (40 layers)"
+        },
+        {
+          "agg_gib_per_s": 9.17,
+          "bytes_8cards": 4169464896,
+          "bytes_per_card": 521183112,
+          "elapsed_sec": 0.423,
+          "phase": "[4/6] Drafter shared weights (3 layers)"
+        },
+        {
+          "agg_gib_per_s": 0.1,
+          "bytes_8cards": 566784,
+          "bytes_per_card": 70848,
+          "elapsed_sec": 0.005,
+          "phase": "[5/6] EPLB replica lookup tables (active)"
+        },
+        {
+          "agg_gib_per_s": 2.12,
+          "bytes_8cards": 157347840,
+          "bytes_per_card": 19668480,
+          "elapsed_sec": 0.069,
+          "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 2.25,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 5.807,
+          "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 5.42,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 2.413,
+          "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 9.72,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 1.346,
+          "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 1.85,
+          "bytes_8cards": 1357579776,
+          "bytes_per_card": 169697472,
+          "elapsed_sec": 0.683,
+          "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+        }
+      ],
+      "tensor_count": 87,
+      "total_bytes_8cards": 128700659264,
+      "transfer_mode": "MAP_SHARED-DMA",
+      "weight_profile": "ep64_eplb1_t48x7_d16x3"
+    },
+    "worker_prepare_sec": 1.991
+  },
+  "timing_source": "aicore_wall_us",
+  "tpot_fastest_ms": 3.1414,
+  "tpot_slowest_ms": 3.9201,
+  "warmup": 3,
+  "weight_bank_size": 40,
+  "zero_engram": false
+}

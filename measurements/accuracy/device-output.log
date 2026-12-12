@@ -1,0 +1,55 @@
+==============================================================================
+[16:50:02 | +00:00.4] [STAGE   ] Standalone pypto-lib DSpark Accuracy Verification (EP8, EPLB OFF)
+  - topology: Native EP8 | EPLB OFF | Real Weights | LM-Head TP=8 | Engram=deepinfer
+  - context: prompt=131072 tokens | reqs/rank=1 (global=8)
+  - verify_steps: 16 steps (conf_atol=1.0e-04)
+  - post_state: unavailable in legacy trace
+  - snapshot: $EVAL_WORKDIR/snapshots/real_128k_r1
+  - artifact: $MEASUREMENT_DIR/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-deepinfer
+  - devices: [0, 1, 2, 3, 4, 5, 6, 7]
+==============================================================================
+[16:50:03 | +00:01.3] [SESSION ] Initializing 8x A5 session on devices [0, 1, 2, 3, 4, 5, 6, 7] | artifact=ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-deepinfer | entry=l3_decode_fwd_dspark | host_orch_opt=True
+[16:50:09 | +00:06.9] [SESSION ] DistributedWorker ready on devices [0, 1, 2, 3, 4, 5, 6, 7] in 5.24s
+[16:50:09 | +00:06.9] [ENGRAM  ] Allocating DeepInfer Device Engram CommDomain: rows=16,000,000 (group=4, 4,000,000 rows/shard, 1.97 GiB/card, 15.74 GiB total, source=real checkpoint)
+[16:50:20 | +00:17.9] [ENGRAM  ] [###################-]  97.0% (15.26 GiB / 15.74 GiB | 1.79 GiB/s | ETA 0.27s) Uploaded engram_payload (layers (1, 14))
+[16:50:21 | +00:18.8] [ENGRAM  ] [####################] 100.0% (15.74 GiB / 15.74 GiB | 1.66 GiB/s) Uploaded engram_scales (layers (1, 14))
+[16:50:21 | +00:18.8] [ENGRAM  ] Device Engram ready: 1.97 GiB/card (15.74 GiB across 8 cards) in 9.48s (1.66 GiB/s agg)
+[16:50:21 | +00:18.9] [WEIGHTS ] Uploading real weights (ep8_eplb0_t384x48_d128x16, MAP_SHARED-DMA, page_cache=83.5%): 83 tensors | 43.43 GiB/card (347.47 GiB across 8 cards)
+[16:50:21 | +00:19.6] [WEIGHTS ] [#-------------------]   4.0% (13.89 GiB / 347.47 GiB | 18.32 GiB/s | ETA 18.21s) [1/6] Embeddings, norms, Engram & Markov heads | stage=0.72s (19.25 GiB/s)
+[16:50:23 | +00:21.4] [WEIGHTS ] [#-------------------]   4.4% (15.12 GiB / 347.47 GiB | 5.91 GiB/s | ETA 56.22s) [2/6] LM-Head BF16-NZ (TP=8) | stage=1.80s (0.68 GiB/s)
+[16:50:25 | +00:23.6] [WEIGHTS ] [####----------------]  19.2% (66.72 GiB / 347.47 GiB | 14.14 GiB/s | ETA 19.86s) [3/6] Target backbone shared weights (40 layers) | stage=2.16s (23.87 GiB/s)
+[16:50:26 | +00:23.9] [WEIGHTS ] [####----------------]  20.3% (70.60 GiB / 347.47 GiB | 13.90 GiB/s | ETA 19.92s) [4/6] Drafter shared weights (3 layers) | stage=0.36s (10.80 GiB/s)
+[16:50:27 | +00:25.1] [WEIGHTS ] [####----------------]  20.7% (71.77 GiB / 347.47 GiB | 11.48 GiB/s | ETA 24.02s) [6/6] Target Gate & Bias (8 ranks parallel) | stage=0.27s (4.39 GiB/s)
+[16:51:37 | +01:35.1] [WEIGHTS ] [#########-----------]  46.5% (161.42 GiB / 347.47 GiB | 2.12 GiB/s | ETA 1m27.9s) [6/6] Target Routed FP4 W1 (8 ranks parallel) | stage=1m10.0s (1.28 GiB/s)
+[16:52:42 | +02:40.6] [WEIGHTS ] [##############------]  72.3% (251.07 GiB / 347.47 GiB | 1.77 GiB/s | ETA 54.42s) [6/6] Target Routed FP4 W2 (8 ranks parallel) | stage=1m05.5s (1.37 GiB/s)
+[16:52:46 | +02:44.3] [WEIGHTS ] [####################]  98.1% (340.72 GiB / 347.47 GiB | 2.34 GiB/s | ETA 2.88s) [6/6] Target Routed FP4 W3 (8 ranks parallel) | stage=3.71s (24.19 GiB/s)
+[16:52:46 | +02:44.5] [WEIGHTS ] [####################] 100.0% (347.47 GiB / 347.47 GiB | 2.39 GiB/s) [6/6] Drafter Gate & Routed FP4 (8 ranks parallel) | stage=0.23s (29.86 GiB/s)
+[16:52:46 | +02:44.5] [WEIGHTS ] All 83 resident weight tensors uploaded (MAP_SHARED-DMA): 43.43 GiB/card (347.47 GiB total) in 2m25.7s (2.39 GiB/s agg, 0.30 GiB/s/card)
+[16:52:47 | +02:45.5] [HBM     ] Per-card resident allocation: weights=43.43 GiB | engram=1.97 GiB | kv_pools=0.13 GiB | rope+state+scratch=0.10 GiB | resident_total=45.63 GiB (+ ring_heap=5.50 GiB) | session_init=2m44.2s
+[16:52:47 | +02:45.5] [KVCACHE ] Restoring exact KV-cache snapshot from $EVAL_WORKDIR/snapshots/real_128k_r1 | prompt=131072 tokens | 6 pools = 0.13 GiB/card (1.03 GiB total)
+[16:52:47 | +02:45.6] [KVCACHE ] [##------------------]   7.8% (0.08 GiB / 1.03 GiB | 1.31 GiB/s | ETA 0.72s) [1/6] window_cache_pool (0.01 GiB/card, 24 blocks CRC32 OK) | stage=0.06s
+[16:52:48 | +02:46.0] [KVCACHE ] [###############-----]  76.6% (0.79 GiB / 1.03 GiB | 1.57 GiB/s | ETA 0.15s) [2/6] compressed_cache_pool (0.09 GiB/card, 184 blocks CRC32 OK) | stage=0.44s
+[16:52:48 | +02:46.1] [KVCACHE ] [##################--]  91.8% (0.94 GiB / 1.03 GiB | 1.55 GiB/s | ETA 0.05s) [3/6] index_cache_pool (0.02 GiB/card, 48 blocks CRC32 OK) | stage=0.11s
+[16:52:48 | +02:46.1] [KVCACHE ] [###################-]  92.8% (0.95 GiB / 1.03 GiB | 1.53 GiB/s | ETA 0.05s) [4/6] index_cache_scale_pool (0.00 GiB/card, 8 blocks CRC32 OK) | stage=0.01s
+[16:52:48 | +02:46.1] [KVCACHE ] [###################-]  92.9% (0.95 GiB / 1.03 GiB | 1.52 GiB/s | ETA 0.05s) [5/6] state_cache_pool (0.00 GiB/card, 8 blocks CRC32 OK) | stage=0.01s
+[16:52:48 | +02:46.2] [KVCACHE ] [####################] 100.0% (1.03 GiB / 1.03 GiB | 1.52 GiB/s) [6/6] draft_window_cache (0.01 GiB/card, 24 blocks CRC32 OK) | stage=0.05s
+[16:52:48 | +02:46.2] [KVCACHE ] Exact snapshot + 6 DSpark state tensors restored in 0.72s (1.43 GiB/s agg, all CRC32 OK)
+[16:52:48 | +02:46.7] [ACCURACY] Step-0 parity target_hidden_padded: max_abs_err=0.000e+00 | mean_abs_err=0.000e+00 | cosine_sim=1.00000000
+[16:52:48 | +02:46.7] [ACCURACY] Step-0 parity draft_head_hidden: max_abs_err=0.000e+00 | mean_abs_err=0.000e+00 | cosine_sim=1.00000000
+[16:52:48 | +02:46.7] [ACCURACY] [#-------------------]   6.2% (1/16 | ETA 7.18s) step 00 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 430.0ms
+[16:52:49 | +02:46.8] [ACCURACY] [##------------------]  12.5% (2/16 | ETA 3.80s) step 01 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 61.5ms
+[16:52:49 | +02:46.8] [ACCURACY] [####----------------]  18.8% (3/16 | ETA 2.54s) step 02 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 40.8ms
+[16:52:49 | +02:46.8] [ACCURACY] [#####---------------]  25.0% (4/16 | ETA 1.89s) step 03 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.12 | 42.2ms
+[16:52:49 | +02:46.9] [ACCURACY] [######--------------]  31.2% (5/16 | ETA 1.48s) step 04 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 36.1ms
+[16:52:49 | +02:46.9] [ACCURACY] [########------------]  37.5% (6/16 | ETA 1.17s) step 05 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 29.1ms
+[16:52:49 | +02:47.0] [ACCURACY] [#########-----------]  43.8% (7/16 | ETA 0.96s) step 06 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 43.4ms
+[16:52:49 | +02:47.0] [ACCURACY] [##########----------]  50.0% (8/16 | ETA 0.79s) step 07 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.12 | 33.9ms
+[16:52:49 | +02:47.0] [ACCURACY] [###########---------]  56.2% (9/16 | ETA 0.64s) step 08 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 32.7ms
+[16:52:49 | +02:47.1] [ACCURACY] [############--------]  62.5% (10/16 | ETA 0.51s) step 09 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 27.7ms
+[16:52:49 | +02:47.1] [ACCURACY] [##############------]  68.8% (11/16 | ETA 0.40s) step 10 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.25 | 34.9ms
+[16:52:49 | +02:47.1] [ACCURACY] [###############-----]  75.0% (12/16 | ETA 0.31s) step 11 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 28.5ms
+[16:52:49 | +02:47.2] [ACCURACY] [################----]  81.2% (13/16 | ETA 0.22s) step 12 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 34.9ms
+[16:52:49 | +02:47.2] [ACCURACY] [##################--]  87.5% (14/16 | ETA 0.14s) step 13 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 33.1ms
+[16:52:49 | +02:47.2] [ACCURACY] [###################-]  93.8% (15/16 | ETA 0.07s) step 14 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 26.5ms
+[16:52:49 | +02:47.3] [ACCURACY] [####################] 100.0% (16/16) step 15 EXACT | ids=True draft=True counts=True conf_err=0.00e+00 acc=1.00 | 33.6ms
+[16:52:51 | +02:49.0] [ACCURACY] Verdict: PASS (16/16 passed, 16 exact) in 2m48.9s
