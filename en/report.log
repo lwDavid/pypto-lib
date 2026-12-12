@@ -1,89 +1,89 @@
 Recording this run  en/report.log
 ────────────────────────────────────────────────────────────────────────────────────────
-22:12:09  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
+22:32:53  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
   Command    report
   Language   English
   Display    Verbose · scrolling
 ────────────────────────────────────────────────────────────────────────────────────────
-22:12:09  +00:01.2  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
-22:12:09  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
-22:12:09  +00:01.2  [ENV]  Checking sources and build tools
-22:12:10  +00:01.5  [VERSION]  pypto-lib       05f3321f95a7  verified  same model sources, driver e89a91d0b1f2
-22:12:10  +00:01.5  [VERSION]  pypto           531f7a18e812  verified
-22:12:10  +00:01.5  [VERSION]  simpler         ceb99e6a1b48  verified
-22:12:10  +00:01.5  [VERSION]  pypto-serving   e4173a7bc00d  verified
-22:12:10  +00:01.5  [VERSION]  pto-isa         b226bae3f490  verified
-22:12:10  +00:01.5  [VERSION]  PTOAS           0.80          verified
-22:12:10  +00:01.5  [REPORT]  Reading saved measurements
-22:12:10  +00:01.6  [REPORT]  Saved measurements follow. No inference was rerun.
-22:12:10  +00:01.6  [ACCURACY]  Accuracy replay  ·  16 steps  ·  native EP8
-22:12:10  +00:01.6  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark
-22:12:10  +00:01.6  [SESSION]  Device worker preparation 5.24s
-22:12:10  +00:01.6  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 2m25.7s  ·  Aggregate 2.39 GiB/s
-22:12:10  +00:01.6  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 9.48s  ·  Aggregate 1.66 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  real_snapshot_exact  ·  0.13 GiB/card  ·  Recorded time 0.72s  ·  Aggregate 1.43 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-22:12:10  +00:01.6  [HBM]  Resident tensors per card 45.63 GiB  ·  Ring heap 5.50 GiB
-22:12:10  +00:01.6  [ACCURACY]  [01/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [02/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [03/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [04/16] Exact  ·  Mean accepted 1.125  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [05/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [06/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [07/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [08/16] Exact  ·  Mean accepted 1.125  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [09/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [10/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [11/16] Exact  ·  Mean accepted 1.250  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [12/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [13/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [14/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [15/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [ACCURACY]  [16/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-22:12:10  +00:01.6  [RESULT]  Historical reduced-table replay matched  ·  16/16 steps passed, 16 bit-exact  ·  Legacy trace without post-step state checks
-22:12:10  +00:01.6  [PERF]  Performance replay  [1/2]  EP64 equivalent  ·  GB 8  ·  Per card 1
-22:12:10  +00:01.6  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark_eval
-22:12:10  +00:01.6  [SESSION]  Device worker preparation 1.99s
-22:12:10  +00:01.6  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 15.35s  ·  Aggregate 7.81 GiB/s
-22:12:10  +00:01.6  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 4.00s  ·  Aggregate 3.94 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  real_snapshot_expanded  ·  0.12 GiB/card  ·  Recorded time 2.77s  ·  Aggregate 0.35 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-22:12:10  +00:01.6  [HBM]  Resident tensors per card 17.17 GiB  ·  Ring heap 5.50 GiB
-22:12:10  +00:01.6  [TIMING]  Collective step across 10 rounds, min / median / max 10.850 / 13.360 / 13.804 ms
-22:12:10  +00:01.6  [TIMING]  Rank medians (ms)  R0 12.686  R1 13.328  R2 12.423  R3 11.199  R4 11.050  R5 12.210  R6 10.681  R7 12.013
-22:12:10  +00:01.6  [TIMING]  Median launch skew 0.206 ms
-22:12:10  +00:01.6  [PERF]  Planned / actual acceptance 3.40000 / 3.40000  ·  TPOT 3.9201 ms/token
-22:12:10  +00:01.6  [PERF]  Performance replay  [2/2]  EP64 equivalent  ·  GB 64  ·  Per card 8
-22:12:10  +00:01.6  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark_eval
-22:12:10  +00:01.6  [SESSION]  Device worker preparation 6.71s
-22:12:10  +00:01.6  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 5.93s  ·  Aggregate 20.20 GiB/s
-22:12:10  +00:01.6  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 2.04s  ·  Aggregate 7.70 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  real_snapshot_expanded  ·  0.94 GiB/card  ·  Recorded time 16.82s  ·  Aggregate 0.45 GiB/s
-22:12:10  +00:01.6  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-22:12:10  +00:01.6  [HBM]  Resident tensors per card 17.99 GiB  ·  Ring heap 5.50 GiB
-22:12:10  +00:01.6  [TIMING]  Collective step across 10 rounds, min / median / max 12.006 / 12.468 / 15.011 ms
-22:12:10  +00:01.6  [TIMING]  Rank medians (ms)  R0 12.379  R1 11.768  R2 12.468  R3 11.952  R4 11.691  R5 11.425  R6 11.951  R7 11.854
-22:12:10  +00:01.6  [TIMING]  Median launch skew 0.250 ms
-22:12:10  +00:01.6  [PERF]  Planned / actual acceptance 3.40000 / 3.40000  ·  TPOT 3.6670 ms/token
-22:12:10  +00:01.6  [REPORT]  Rendering metric definitions, environments and result tables.
-22:12:10  +00:01.6  [REPORT]  Saved 2 performance rows to CSV.
-22:12:10  +00:01.6  [REPORT]  JSON and Markdown saved.
+22:32:53  +00:01.2  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
+22:32:53  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+22:32:53  +00:01.2  [ENV]  Checking sources and build tools
+22:32:53  +00:01.4  [VERSION]  pypto-lib       05f3321f95a7  verified  same model sources, driver 762a144da1c2
+22:32:53  +00:01.4  [VERSION]  pypto           531f7a18e812  verified
+22:32:53  +00:01.4  [VERSION]  simpler         ceb99e6a1b48  verified
+22:32:53  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
+22:32:53  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
+22:32:53  +00:01.4  [VERSION]  PTOAS           0.80          verified
+22:32:53  +00:01.4  [REPORT]  Reading saved measurements
+22:32:53  +00:01.5  [REPORT]  Saved measurements follow. No inference was rerun.
+22:32:53  +00:01.5  [ACCURACY]  Accuracy replay  ·  16 steps  ·  native EP8
+22:32:53  +00:01.5  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark
+22:32:53  +00:01.5  [SESSION]  Device worker preparation 5.24s
+22:32:53  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 2m25.7s  ·  Aggregate 2.39 GiB/s
+22:32:53  +00:01.5  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 9.48s  ·  Aggregate 1.66 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  real_snapshot_exact  ·  0.13 GiB/card  ·  Recorded time 0.72s  ·  Aggregate 1.43 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+22:32:53  +00:01.5  [HBM]  Resident tensors per card 45.63 GiB  ·  Ring heap 5.50 GiB
+22:32:53  +00:01.5  [ACCURACY]  [01/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [02/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [03/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [04/16] Exact  ·  Mean accepted 1.125  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [05/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [06/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [07/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [08/16] Exact  ·  Mean accepted 1.125  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [09/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [10/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [11/16] Exact  ·  Mean accepted 1.250  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [12/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [13/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [14/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [15/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [ACCURACY]  [16/16] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+22:32:53  +00:01.5  [RESULT]  Historical reduced-table replay matched  ·  16/16 steps passed, 16 bit-exact  ·  Legacy trace without post-step state checks
+22:32:53  +00:01.5  [PERF]  Performance replay  [1/2]  EP64 equivalent  ·  GB 8  ·  Per card 1
+22:32:53  +00:01.5  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark_eval
+22:32:53  +00:01.5  [SESSION]  Device worker preparation 1.99s
+22:32:53  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 15.35s  ·  Aggregate 7.81 GiB/s
+22:32:53  +00:01.5  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 4.00s  ·  Aggregate 3.94 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  real_snapshot_expanded  ·  0.12 GiB/card  ·  Recorded time 2.77s  ·  Aggregate 0.35 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+22:32:53  +00:01.5  [HBM]  Resident tensors per card 17.17 GiB  ·  Ring heap 5.50 GiB
+22:32:53  +00:01.5  [TIMING]  Collective step across 10 rounds, min / median / max 10.850 / 13.360 / 13.804 ms
+22:32:53  +00:01.5  [TIMING]  Rank medians (ms)  R0 12.686  R1 13.328  R2 12.423  R3 11.199  R4 11.050  R5 12.210  R6 10.681  R7 12.013
+22:32:53  +00:01.5  [TIMING]  Median launch skew 0.206 ms
+22:32:53  +00:01.5  [PERF]  Planned / actual acceptance 3.40000 / 3.40000  ·  TPOT 3.9201 ms/token
+22:32:53  +00:01.5  [PERF]  Performance replay  [2/2]  EP64 equivalent  ·  GB 64  ·  Per card 8
+22:32:53  +00:01.5  [VERSION]  Recorded revision 9e19a72fa4  ·  l3_decode_fwd_dspark_eval
+22:32:53  +00:01.5  [SESSION]  Device worker preparation 6.71s
+22:32:53  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 5.93s  ·  Aggregate 20.20 GiB/s
+22:32:53  +00:01.5  [ENGRAM]  deepinfer  ·  1.97 GiB/card  ·  Recorded time 2.04s  ·  Aggregate 7.70 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  real_snapshot_expanded  ·  0.94 GiB/card  ·  Recorded time 16.82s  ·  Aggregate 0.45 GiB/s
+22:32:53  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+22:32:53  +00:01.5  [HBM]  Resident tensors per card 17.99 GiB  ·  Ring heap 5.50 GiB
+22:32:53  +00:01.5  [TIMING]  Collective step across 10 rounds, min / median / max 12.006 / 12.468 / 15.011 ms
+22:32:53  +00:01.5  [TIMING]  Rank medians (ms)  R0 12.379  R1 11.768  R2 12.468  R3 11.952  R4 11.691  R5 11.425  R6 11.951  R7 11.854
+22:32:53  +00:01.5  [TIMING]  Median launch skew 0.250 ms
+22:32:53  +00:01.5  [PERF]  Planned / actual acceptance 3.40000 / 3.40000  ·  TPOT 3.6670 ms/token
+22:32:53  +00:01.5  [REPORT]  Rendering metric definitions, environments and result tables.
+22:32:53  +00:01.5  [REPORT]  Saved 2 performance rows to CSV.
+22:32:53  +00:01.5  [REPORT]  JSON and Markdown saved.
 ────────────────────────────────────────────────────────────────────────────────────────
-22:12:10  +00:01.6  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261212_221210
+22:32:53  +00:01.5  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261212_223253
 ────────────────────────────────────────────────────────────────────────────────────────
-22:12:10  +00:01.6  [WARNING]  Historical reduced-table run. Only 16 million rows per layer were used with a different hash mapping. Accuracy measures agreement between two reduced-table runs. Timings do not represent the full model.
-22:12:10  +00:01.6  [RESULT]  Historical reduced-table replay matched  ·  16/16 steps passed, 16 bit-exact  ·  Legacy trace without post-step state checks
-22:12:10  +00:01.6  [ACCURACY]  Initial target hidden max error 0.000000e+00
-22:12:10  +00:01.6  [SUMMARY]  2 cases, 131072 tokens  ·  EPLB On  ·  Warmup / measured 3 / 10
-22:12:10  +00:01.6  [PERF]  aicore_wall_us  ·  Step latency ms  ·  TPOT ms/token
+22:32:53  +00:01.5  [WARNING]  Historical reduced-table run. Only 16 million rows per layer were used with a different hash mapping. Accuracy measures agreement between two reduced-table runs. Timings do not represent the full model.
+22:32:53  +00:01.5  [RESULT]  Historical reduced-table replay matched  ·  16/16 steps passed, 16 bit-exact  ·  Legacy trace without post-step state checks
+22:32:53  +00:01.5  [ACCURACY]  Initial target hidden max error 0.000000e+00
+22:32:53  +00:01.5  [SUMMARY]  2 cases, 131072 tokens  ·  EPLB On  ·  Warmup / measured 3 / 10
+22:32:53  +00:01.5  [PERF]  aicore_wall_us  ·  Step latency ms  ·  TPOT ms/token
 
 EP               GB  Local  Accepted    Fast    Slow    TPOT  8-card tok/s
 ───────────────  ──  ─────  ────────  ──────  ──────  ──────  ────────────
 EP64 equivalent   8      1   3.40000  10.681  13.328  3.9201       2,040.8
 EP64 equivalent  64      8   3.40000  11.425  12.468  3.6670      17,453.0
 
-22:12:10  +00:01.6  [REPORT]  MARKDOWN  en/report.md
-22:12:10  +00:01.6  [REPORT]  JSON      en/report.json
-22:12:10  +00:01.6  [REPORT]  CSV       en/performance.csv
-22:12:10  +00:01.6  [RESULT]  Command finished  ·  report  ·  1.59s
+22:32:53  +00:01.5  [REPORT]  MARKDOWN  en/report.md
+22:32:53  +00:01.5  [REPORT]  JSON      en/report.json
+22:32:53  +00:01.5  [REPORT]  CSV       en/performance.csv
+22:32:53  +00:01.5  [RESULT]  Command finished  ·  report  ·  1.51s
 Terminal log saved  en/report.log

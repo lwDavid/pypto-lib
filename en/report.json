@@ -564,8 +564,8 @@
   "engram_scope": "reduced-16m",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-12T22:12:10+08:00",
-    "captured_at_utc": "2026-12-12T14:12:10+00:00",
+    "captured_at_local": "2026-12-12T22:32:53+08:00",
+    "captured_at_utc": "2026-12-12T14:32:53+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -590,7 +590,7 @@
         "status": "ok"
       },
       "pypto_lib": {
-        "actual": "e89a91d0b1f215f3f804f773c461e1a351466b44",
+        "actual": "762a144da1c2eca0599a6ef63b8520ec2c308fef",
         "path": "$PYPTO_LIB_ROOT",
         "requested": "05f3321f95a7b9a0bb2f1d969d2d0a19232af69b",
         "status": "ok",
@@ -628,7 +628,7 @@
       },
       "pypto_lib": {
         "branch": "lwDavid/test-scripts",
-        "commit": "e89a91d0b1f215f3f804f773c461e1a351466b44",
+        "commit": "762a144da1c2eca0599a6ef63b8520ec2c308fef",
         "dirty": false,
         "path": "$PYPTO_LIB_ROOT",
         "present": true
@@ -649,7 +649,7 @@
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "e89a91d0b1f215f3f804f773c461e1a351466b44",
+        "commit": "762a144da1c2eca0599a6ef63b8520ec2c308fef",
         "dirty": false,
         "path": "$PYPTO_LIB_ROOT",
         "present": true
@@ -666,8 +666,8 @@
     "markdown": "en/report.md",
     "terminal_log": "en/report.log"
   },
-  "generated_at_local": "2026-12-12T22:12:10+08:00",
-  "generated_at_utc": "2026-12-12T14:12:10+00:00",
+  "generated_at_local": "2026-12-12T22:32:53+08:00",
+  "generated_at_utc": "2026-12-12T14:32:53+00:00",
   "language": "en",
   "overall_status": "ARCHIVED",
   "performance": {
@@ -1583,7 +1583,7 @@
       }
     ]
   },
-  "report_id": "v41_dspark_eval_20261212_221210",
+  "report_id": "v41_dspark_eval_20261212_223253",
   "schema_version": "v41_dspark_eval_report/v1",
   "scope": "Historical reduced-table replay",
   "verbosity": "verbose"

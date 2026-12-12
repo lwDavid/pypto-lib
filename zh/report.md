@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
-2026-12-12T22:11:43+08:00 · 2026-12-12T14:11:43+00:00 UTC
+2026-12-12T22:32:27+08:00 · 2026-12-12T14:32:27+00:00 UTC
 
 ## 结果概览
 
@@ -150,8 +150,8 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | e89a91d0b1f215f3f804f773c461e1a351466b44 | — | lwDavid/test-scripts | 否 | $PYPTO_LIB_ROOT |
-| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | e89a91d0b1f215f3f804f773c461e1a351466b44 | 匹配 | lwDavid/test-scripts | 否 | $PYPTO_LIB_ROOT |
+| 评测脚本 | — | 762a144da1c2eca0599a6ef63b8520ec2c308fef | — | lwDavid/test-scripts | 否 | $PYPTO_LIB_ROOT |
+| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | 762a144da1c2eca0599a6ef63b8520ec2c308fef | 匹配 | lwDavid/test-scripts | 否 | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | 匹配 | main | 否 | $PYPTO_SERVING |
@@ -172,7 +172,7 @@ pypto-lib 的实际检出提交不同，模型与 golden 源码已逐项核对�
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261212_221143 |
+| 报告标识 | v41_dspark_eval_20261212_223227 |
 | 数据格式 | v41_dspark_eval_report/v1 |
 | Markdown | zh/report.md |
 | JSON | zh/report.json |

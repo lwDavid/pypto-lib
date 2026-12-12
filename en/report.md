@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-12T22:12:10+08:00 · 2026-12-12T14:12:10+00:00 UTC
+2026-12-12T22:32:53+08:00 · 2026-12-12T14:32:53+00:00 UTC
 
 ## Results at a glance
 
@@ -150,8 +150,8 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | e89a91d0b1f215f3f804f773c461e1a351466b44 | — | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
-| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | e89a91d0b1f215f3f804f773c461e1a351466b44 | Matched | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | 762a144da1c2eca0599a6ef63b8520ec2c308fef | — | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
+| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | 762a144da1c2eca0599a6ef63b8520ec2c308fef | Matched | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -172,7 +172,7 @@ The pypto-lib checkout differs from the pin. Its model and golden sources match 
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261212_221210 |
+| Report ID | v41_dspark_eval_20261212_223253 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | en/report.md |
 | JSON | en/report.json |
