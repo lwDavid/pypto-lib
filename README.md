@@ -1,19 +1,28 @@
-# DeepSeek V4.1 Flash · 128K DSpark
+# DeepSeek V4.1 Flash · DSpark · PR #2198
 
-[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [中文报告](zh/report.md) · [English report](en/report.md)
+[Source code](https://github.com/lwDavid/pypto-lib/tree/e89a91d0b1f215f3f804f773c461e1a351466b44/scripts/v41_dspark_eval) · [PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [中文报告](zh/report.md) · [English report](en/report.md)
 
-报告和终端输出由脚本 b8fd46bae7 生成。设备数据来自提交 9e19a72fa4 的真实八卡测量，本次只重放已有结果。中文与英文使用同一批数据。
-主机名、机器目录和系统内部配置已脱敏。精度按旧快照中记录的字段核对，未验证每一步的循环状态或 MTP 池。性能只包含物理八卡上的等效 EP64 两组测量，未做全矩阵上板。
+## 128K · 历史缩表记录 · Archived reduced-table measurements
 
-The report generator was [revision b8fd46bae7](https://github.com/lwDavid/pypto-lib/tree/b8fd46bae7eb35a9c0232c92a3827f172e33391f/scripts/v41_dspark_eval).
-Both languages use the same saved measurements from 9e19a72fa4. The archived measurements cover native EP8 accuracy on the legacy snapshot and equivalent EP64 performance on physical EP8 at GB 8 and 64. Per-step recurrent state and MTP pool contents were unavailable for comparison. No new inference was run for this publication.
+**此前每层只用了 1,600 万行，改变了所有哈希列的寻址。** 旧精度结果仅反映缩表实现之间的回放一致性。旧性能数据不能代表完整模型。完整表需要重新运行预填充。
+
+**The former suite used only 16 million rows per layer with a different hash mapping.** The replay verdict measures agreement between two reduced-table runs. The timings apply only to that configuration. Full-table runs require new prefill.
+
+原始测量来自 9e19a72fa4 的真实八卡运行，包含 128K 原生 EP8 精度和等效 EP64 的 GB8、GB64 两组性能记录。旧快照没有逐步循环状态和 MTP 池数据。提交 e89a91d0b1 用同一份历史记录生成了中英文报告，并在 CPU 上验证了完整表的寻址和编译缓存。
+
+The 128K inputs come from revision 9e19a72fa4 on eight physical cards. They cover native EP8 accuracy and equivalent EP64 performance at global batches 8 and 64. The old snapshot did not include per-step recurrent state or MTP pool contents. The reports, CPU checks and offline program checks use revision e89a91d0b1.
 
 | 文件 / File | 内容 / Contents |
 |---|---|
-| [zh](zh) · [en](en) | 中英文 Markdown、JSON、CSV / Reports and machine-readable data |
-| [zh/report.log](zh/report.log) · [en/report.log](en/report.log) | 终端回放 / Report transcripts, with timestamps for the report command |
-| [zh/doctor.log](zh/doctor.log) · [en/doctor.log](en/doctor.log) | CPU 自检 / 15 checks per language |
-| [zh/prepare.log](zh/prepare.log) · [en/prepare.log](en/prepare.log) | 离线编译与缓存命中 / Offline A5 code generation and reuse of the same program. GB8 and GB16 share a compiled capacity of 16. L2 binary prebuild was disabled for this example. |
-| [measurements/accuracy](measurements/accuracy) · [measurements/perf](measurements/perf) | 原始数据与设备输出摘录 / Saved input rows and original device-run suite output, excluding scheduler and runtime diagnostics |
+| [zh](zh) · [en](en) | 128K 历史记录 / Archived reports, JSON and CSV |
+| [zh/report.log](zh/report.log) · [en/report.log](en/report.log) | 历史数据回放打屏 / Report transcripts for the archive |
+| [zh/doctor.log](zh/doctor.log) · [en/doctor.log](en/doctor.log) | 完整表 CPU 自检 / Full-table CPU checks |
+| [zh/prepare.log](zh/prepare.log) · [en/prepare.log](en/prepare.log) | 完整表编译缓存核验 / Offline verification of full-table binaries |
+| [measurements/accuracy](measurements/accuracy) · [measurements/perf](measurements/perf) | 原始缩表数据与打屏摘录 / Saved reduced-table inputs and excerpts from the original device logs |
 
-Machine paths and host details have been replaced by placeholders. The report command uses portable paths. Numerical measurements are unchanged. For a fresh report, set BUNDLE to this unpacked directory and OUTPUT to a new output directory. Run the command in either report from the corresponding suite checkout.
+Host names and machine paths are replaced by placeholders. Numerical measurements are unchanged. To replay the archived reports, set BUNDLE to this unpacked directory and OUTPUT to a new directory. Use the command in either report from the corresponding suite checkout.
+
+## 完整表核验 · Full-table checks
+
+- [哈希核验 / Hash comparison](checks/hash.log). 用旧 4K 和 128K 快照的 token 和前三个历史 token 重新计算查表位置。每个快照和每种模式分别核对 384 个 ID，覆盖全部 8 个分片。未复用旧 KV。The CPU comparison uses the checkpoint's own NgramHashState and 384 addresses per snapshot per placement. Only token IDs and their three-token history are taken from the old snapshots.
+- [离线编译 / Offline builds](checks/matrix.log). 28 组配置使用 24 个独立程序。每种 EP 下 GB8 和 GB16 共享编译容量。原生 EP8，等效 EP16、EP32、EP64。仅核验离线编译结果。The offline checks verify the program metadata and sizes of the payload and scale windows. EP8 is native and EP16, EP32 and EP64 are equivalent configurations on physical EP8. GB8 and GB16 reuse the same program in each EP mode. L2 indicates whether the device binaries were prebuilt. No performance numbers are inferred from compilation.

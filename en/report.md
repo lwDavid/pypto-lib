@@ -1,10 +1,12 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-12T20:34:31+08:00 · 2026-12-12T12:34:31+00:00 UTC
+2026-12-12T22:12:10+08:00 · 2026-12-12T14:12:10+00:00 UTC
 
 ## Results at a glance
 
-- **Accuracy PASS**. 16 of 16 steps passed and 16 matched bit for bit.
+> **Historical reduced-table run. Only 16 million rows per layer were used with a different hash mapping. Accuracy measures agreement between two reduced-table runs. Timings do not represent the full model.**
+
+- 16/16 reduced-table replay steps met the original criteria.
 - **Performance** covers 2 cases across EP64 equivalent.
 
 A dash indicates an unrecorded or inapplicable value.
@@ -15,6 +17,8 @@ A dash indicates an unrecorded or inapplicable value.
 |---|---|
 | EP / EPLB | EP8 native, Off |
 | Engram / LM-head TP | deepinfer, 8 |
+| Engram rows per layer | — |
+| Engram hash identity | — |
 | Prompt tokens | 131072 |
 | Sequence lengths at capture | 131075, 131075, 131075, 131075, 131075, 131075, 131075, 131075 |
 | Requests per card / total | 1, 8 |
@@ -63,6 +67,8 @@ Confidence error limit 1.00e-04
 | EPLB / max replicas | On, 8 |
 | Routing / LM-head TP | Real, 1 |
 | Engram mode / zero fill | deepinfer, No |
+| Engram rows per layer | — |
+| Engram hash identity | — |
 | Synthetic weights / packed routed view | No, Yes |
 | Weight banks (target / draft) | 40, 3 |
 | Warmup / measured rounds | 3, 10 |
@@ -144,8 +150,8 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | b8fd46bae7eb35a9c0232c92a3827f172e33391f | — | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
-| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | b8fd46bae7eb35a9c0232c92a3827f172e33391f | Matched | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | e89a91d0b1f215f3f804f773c461e1a351466b44 | — | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
+| pypto-lib | 05f3321f95a7b9a0bb2f1d969d2d0a19232af69b | e89a91d0b1f215f3f804f773c461e1a351466b44 | Matched | lwDavid/test-scripts | No | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -166,7 +172,7 @@ The pypto-lib checkout differs from the pin. Its model and golden sources match 
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261212_203431 |
+| Report ID | v41_dspark_eval_20261212_221210 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | en/report.md |
 | JSON | en/report.json |

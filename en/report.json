@@ -561,10 +561,11 @@
     "verified_steps": 16
   },
   "command_line": "python3 scripts/v41_dspark_eval/eval.py report --accuracy \"$BUNDLE/measurements/accuracy\" --perf-dir \"$BUNDLE/measurements/perf\" --lang en --output-dir \"$OUTPUT/en\" --log-file \"$OUTPUT/en/report.log\"",
+  "engram_scope": "reduced-16m",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-12T20:34:30+08:00",
-    "captured_at_utc": "2026-12-12T12:34:30+00:00",
+    "captured_at_local": "2026-12-12T22:12:10+08:00",
+    "captured_at_utc": "2026-12-12T14:12:10+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -589,7 +590,7 @@
         "status": "ok"
       },
       "pypto_lib": {
-        "actual": "b8fd46bae7eb35a9c0232c92a3827f172e33391f",
+        "actual": "e89a91d0b1f215f3f804f773c461e1a351466b44",
         "path": "$PYPTO_LIB_ROOT",
         "requested": "05f3321f95a7b9a0bb2f1d969d2d0a19232af69b",
         "status": "ok",
@@ -627,7 +628,7 @@
       },
       "pypto_lib": {
         "branch": "lwDavid/test-scripts",
-        "commit": "b8fd46bae7eb35a9c0232c92a3827f172e33391f",
+        "commit": "e89a91d0b1f215f3f804f773c461e1a351466b44",
         "dirty": false,
         "path": "$PYPTO_LIB_ROOT",
         "present": true
@@ -648,7 +649,7 @@
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "b8fd46bae7eb35a9c0232c92a3827f172e33391f",
+        "commit": "e89a91d0b1f215f3f804f773c461e1a351466b44",
         "dirty": false,
         "path": "$PYPTO_LIB_ROOT",
         "present": true
@@ -665,10 +666,10 @@
     "markdown": "en/report.md",
     "terminal_log": "en/report.log"
   },
-  "generated_at_local": "2026-12-12T20:34:31+08:00",
-  "generated_at_utc": "2026-12-12T12:34:31+00:00",
+  "generated_at_local": "2026-12-12T22:12:10+08:00",
+  "generated_at_utc": "2026-12-12T14:12:10+00:00",
   "language": "en",
-  "overall_status": "PASS",
+  "overall_status": "ARCHIVED",
   "performance": {
     "comparison": null,
     "primary": [
@@ -1582,8 +1583,8 @@
       }
     ]
   },
-  "report_id": "v41_dspark_eval_20261212_203431",
+  "report_id": "v41_dspark_eval_20261212_221210",
   "schema_version": "v41_dspark_eval_report/v1",
-  "scope": "End-to-End Accuracy + Performance",
+  "scope": "Historical reduced-table replay",
   "verbosity": "verbose"
 }

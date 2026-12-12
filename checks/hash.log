@@ -1,0 +1,9 @@
+map_length 129280 shape torch.Size([2, 3, 8]) first and last 16000057 16000889
+prime_matrix_sha 15ee6307546c3046b952516e7d190653785b3cfc55aa0b7e019dfe966c0fe269
+hash_id 78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094
+known ids [[12578885, 22704614, 46898111, 48445915], [6842216, 24632121, 45983031, 60218803]] sha 2d6500d11820d0abff22ab3a9ca23947f920ba37ad6597fe3d945f7cb07933e1
+real_4k_r1 host-full IDs 384 mismatches 0 owners [0, 1, 2, 3, 4, 5, 6, 7]
+real_4k_r1 device-full IDs 384 mismatches 0 owners [0, 1, 2, 3, 4, 5, 6, 7]
+real_128k_r1 host-full IDs 384 mismatches 0 owners [0, 1, 2, 3, 4, 5, 6, 7]
+real_128k_r1 device-full IDs 384 mismatches 0 owners [0, 1, 2, 3, 4, 5, 6, 7]
+Dead tokens and boundaries passed
