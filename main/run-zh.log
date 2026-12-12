@@ -1,0 +1,1742 @@
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+01:40:00  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+01:40:00  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+01:40:00  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+01:40:00  +00:01.1  [环境]  检查源码和编译工具
+01:40:00  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+01:40:00  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+01:40:00  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+01:40:00  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+01:40:00  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+01:40:00  +00:01.4  [版本]  PTOAS           0.80          已匹配
+01:40:00  +00:01.5  [检查]  simpler 原生扩展与源码一致
+01:40:00  +00:01.5  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+01:40:00  +00:01.6  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+01:40:01  +00:02.4  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置   EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram     device-full
+  上下文     输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划   预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录   $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+01:40:01  +00:02.4  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+01:40:01  +00:02.6  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+01:40:01  +00:02.6  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+01:40:01  +00:02.6  [服务端]  加载分词器与模型元数据，检查缓存配置…
+01:40:02  +00:03.6  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+01:40:04  +00:05.6  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+01:40:05  +00:06.8  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+01:40:05  +00:06.8  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+01:40:06  +00:07.0  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+01:40:06  +00:07.0  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+01:40:06  +00:07.0  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+01:40:06  +00:07.0  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+01:40:09  [服务端]  等待下一条进度 3s
+01:40:12  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.39s
+01:40:15  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.79s
+01:40:17  +00:18.0  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+01:40:17  +00:18.3  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:629: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+01:40:20  +00:21.5  [会话]  服务端工作进程已就绪，用时 3.28s。
+01:40:20  +00:21.5  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+01:40:21  +00:22.5  [权重]    8.0%  EP8 目标模型共享权重  |  26.87 GiB / 337.74 GiB  |  用时 1.01s  |  26.63 GiB/s  |  剩余 11.67s
+01:40:22  +00:23.6  [权重]   16.5%  EP8 目标模型共享权重  |  55.77 GiB / 337.74 GiB  |  用时 2.02s  |  27.55 GiB/s  |  剩余 10.24s
+01:40:23  +00:23.9  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.41s  |  28.06 GiB/s  |  剩余 9.63s  |  本阶段 2.41s
+01:40:23  +00:24.7  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.12s  |  22.03 GiB/s  |  剩余 12.21s  |  本阶段 0.04s
+01:40:24  +00:25.7  [权重]   31.8%  路由专家 FP4 W1  |  107.55 GiB / 337.74 GiB  |  用时 4.12s  |  26.08 GiB/s  |  剩余 8.83s
+01:40:25  +00:26.7  [权重]   43.7%  路由专家 FP4 W1  |  147.60 GiB / 337.74 GiB  |  用时 5.13s  |  28.79 GiB/s  |  剩余 6.60s
+01:40:26  +00:27.1  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.53s  |  28.68 GiB/s  |  剩余 6.25s  |  本阶段 2.40s
+01:40:27  +00:28.1  [权重]   59.3%  路由专家 FP4 W2  |  200.45 GiB / 337.74 GiB  |  用时 6.53s  |  30.69 GiB/s  |  剩余 4.47s
+01:40:28  +00:29.1  [权重]   71.9%  路由专家 FP4 W2  |  242.79 GiB / 337.74 GiB  |  用时 7.53s  |  32.22 GiB/s  |  剩余 2.95s
+01:40:28  +00:29.3  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 7.74s  |  32.05 GiB/s  |  剩余 2.80s  |  本阶段 2.22s
+01:40:29  +00:30.3  [权重]   85.6%  路由专家 FP4 W3  |  289.10 GiB / 337.74 GiB  |  用时 8.74s  |  33.06 GiB/s  |  剩余 1.47s
+01:40:30  +00:31.3  [权重]   98.0%  路由专家 FP4 W3  |  330.96 GiB / 337.74 GiB  |  用时 9.77s  |  33.88 GiB/s  |  剩余 0.20s
+01:40:30  +00:31.6  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 10.08s  |  33.52 GiB/s  |  本阶段 2.34s
+01:40:30  +00:31.6  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 10.08s，总带宽 33.52 GiB/s。
+01:40:30  +00:31.6  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+01:40:31  +00:31.9  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+01:40:34  [Engram]  等待下一条进度 3s
+01:40:37  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.12s
+01:40:39  +00:40.3  [Engram]   12.0%  完整权重  ·  engram_payload  ·  L1  |  22.69 GiB / 188.84 GiB  |  用时 1.00s  |  22.68 GiB/s  |  剩余 7.33s
+01:40:40  +00:41.4  [Engram]   24.7%  完整权重  ·  engram_payload  ·  L1  |  46.62 GiB / 188.84 GiB  |  用时 2.01s  |  23.21 GiB/s  |  剩余 6.13s
+01:40:41  +00:42.4  [Engram]   36.9%  完整权重  ·  engram_payload  ·  L1  |  69.75 GiB / 188.84 GiB  |  用时 3.01s  |  23.16 GiB/s  |  剩余 5.14s
+01:40:42  +00:43.4  [Engram]   49.3%  完整权重  ·  engram_payload  ·  L1  |  93.04 GiB / 188.84 GiB  |  用时 4.01s  |  23.19 GiB/s  |  剩余 4.13s
+01:40:43  +00:44.4  [Engram]   60.9%  完整权重  ·  engram_payload  ·  L14  |  115.06 GiB / 188.84 GiB  |  用时 5.01s  |  22.95 GiB/s  |  剩余 3.21s
+01:40:44  +00:45.4  [Engram]   72.7%  完整权重  ·  engram_payload  ·  L14  |  137.31 GiB / 188.84 GiB  |  用时 6.02s  |  22.83 GiB/s  |  剩余 2.26s
+01:40:45  +00:46.4  [Engram]   84.8%  完整权重  ·  engram_payload  ·  L14  |  160.06 GiB / 188.84 GiB  |  用时 7.02s  |  22.81 GiB/s  |  剩余 1.26s
+01:40:46  +00:47.4  [Engram]   95.0%  完整权重  ·  engram_payload  ·  L14  |  179.46 GiB / 188.84 GiB  |  用时 8.02s  |  22.38 GiB/s  |  剩余 0.42s
+01:40:46  +00:47.8  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 8.48s  |  21.59 GiB/s  |  剩余 0.27s
+01:40:47  +00:48.4  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.04s  |  20.90 GiB/s
+01:40:47  +00:48.4  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.04s，总带宽 20.88 GiB/s。
+01:40:47  +00:48.5  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+01:40:48  +00:49.3  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.85s，总带宽 14.37 GiB/s。
+01:40:48  +00:49.3  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+01:40:48  +00:49.8  [会话]  词嵌入上传完成，用时 0.47s。正在分配草稿缓存和解码缓冲区…
+01:40:49  +00:50.0  [服务端]  模型注册完成，用时 44.40s。
+01:40:49  +00:50.1  [预填充]  开始预填充，每条请求还需处理 131,072 个 token，分块上限 2,048。
+01:40:52  [预填充]  等待下一条进度 3s
+01:40:54  +00:55.2  [预填充]    1.6%  分块 [0, 2,048)  |  2048/131072  |  用时 5.13s  |  剩余 5m23.0s  |  全局 3196 tok/s  ·  本块 5.04s  ·  总用时 53.63s
+01:40:57  [预填充]  等待下一条进度 3s
+01:40:59  +00:60.0  [预填充]    3.1%  分块 [2,048, 4,096)  |  4096/131072  |  用时 9.95s  |  剩余 5m08.6s  |  全局 3292 tok/s  ·  本块 4.83s  ·  总用时 58.45s
+01:41:02  [预填充]  等待下一条进度 3s
+01:41:03  +01:04.6  [预填充]    4.7%  分块 [4,096, 6,144)  |  6144/131072  |  用时 14.56s  |  剩余 4m56.1s  |  全局 3375 tok/s  ·  本块 4.61s  ·  总用时 1m03.1s
+01:41:06  [预填充]  等待下一条进度 3s
+01:41:08  +01:09.3  [预填充]    6.2%  分块 [6,144, 8,192)  |  8192/131072  |  用时 19.25s  |  剩余 4m48.7s  |  全局 3405 tok/s  ·  本块 4.68s  ·  总用时 1m07.7s
+01:41:11  [预填充]  等待下一条进度 3s
+01:41:13  +01:14.0  [预填充]    7.8%  分块 [8,192, 10,240)  |  10240/131072  |  用时 23.95s  |  剩余 4m42.7s  |  全局 3420 tok/s  ·  本块 4.71s  ·  总用时 1m12.5s
+01:41:16  [预填充]  等待下一条进度 3s
+01:41:17  +01:18.8  [预填充]    9.4%  分块 [10,240, 12,288)  |  12288/131072  |  用时 28.73s  |  剩余 4m37.7s  |  全局 3422 tok/s  ·  本块 4.77s  ·  总用时 1m17.2s
+01:41:20  [预填充]  等待下一条进度 3s
+01:41:22  +01:23.5  [预填充]   10.9%  分块 [12,288, 14,336)  |  14336/131072  |  用时 33.44s  |  剩余 4m32.3s  |  全局 3430 tok/s  ·  本块 4.71s  ·  总用时 1m21.9s
+01:41:25  [预填充]  等待下一条进度 3s
+01:41:27  +01:28.3  [预填充]   12.5%  分块 [14,336, 16,384)  |  16384/131072  |  用时 38.27s  |  剩余 4m27.9s  |  全局 3425 tok/s  ·  本块 4.83s  ·  总用时 1m26.8s
+01:41:30  [预填充]  等待下一条进度 3s
+01:41:32  +01:33.2  [预填充]   14.1%  分块 [16,384, 18,432)  |  18432/131072  |  用时 43.20s  |  剩余 4m24.0s  |  全局 3413 tok/s  ·  本块 4.94s  ·  总用时 1m31.7s
+01:41:35  [预填充]  等待下一条进度 3s
+01:41:37  +01:38.0  [预填充]   15.6%  分块 [18,432, 20,480)  |  20480/131072  |  用时 47.98s  |  剩余 4m19.1s  |  全局 3415 tok/s  ·  本块 4.78s  ·  总用时 1m36.5s
+01:41:40  [预填充]  等待下一条进度 3s
+01:41:41  +01:42.8  [预填充]   17.2%  分块 [20,480, 22,528)  |  22528/131072  |  用时 52.73s  |  剩余 4m14.1s  |  全局 3418 tok/s  ·  本块 4.74s  ·  总用时 1m41.2s
+01:41:44  [预填充]  等待下一条进度 3s
+01:41:46  +01:47.6  [预填充]   18.8%  分块 [22,528, 24,576)  |  24576/131072  |  用时 57.53s  |  剩余 4m09.3s  |  全局 3417 tok/s  ·  本块 4.80s  ·  总用时 1m46.0s
+01:41:49  [预填充]  等待下一条进度 3s
+01:41:51  +01:52.3  [预填充]   20.3%  分块 [24,576, 26,624)  |  26624/131072  |  用时 1m02.3s  |  剩余 4m04.4s  |  全局 3419 tok/s  ·  本块 4.76s  ·  总用时 1m50.8s
+01:41:54  [预填充]  等待下一条进度 3s
+01:41:56  +01:57.1  [预填充]   21.9%  分块 [26,624, 28,672)  |  28672/131072  |  用时 1m07.1s  |  剩余 3m59.7s  |  全局 3418 tok/s  ·  本块 4.81s  ·  总用时 1m55.6s
+01:41:59  [预填充]  等待下一条进度 3s
+01:42:01  +02:02.1  [预填充]   23.4%  分块 [28,672, 30,720)  |  30720/131072  |  用时 1m12.1s  |  剩余 3m55.5s  |  全局 3409 tok/s  ·  本块 4.99s  ·  总用时 2m00.6s
+01:42:04  [预填充]  等待下一条进度 3s
+01:42:06  +02:07.1  [预填充]   25.0%  分块 [30,720, 32,768)  |  32768/131072  |  用时 1m17.0s  |  剩余 3m51.1s  |  全局 3403 tok/s  ·  本块 4.94s  ·  总用时 2m05.5s
+01:42:09  [预填充]  等待下一条进度 3s
+01:42:11  +02:12.6  [预填充]   26.6%  分块 [32,768, 34,816)  |  34816/131072  |  用时 1m22.6s  |  剩余 3m48.3s  |  全局 3373 tok/s  ·  本块 5.55s  ·  总用时 2m11.1s
+01:42:14  [预填充]  等待下一条进度 3s
+01:42:17  +02:18.0  [预填充]   28.1%  分块 [34,816, 36,864)  |  36864/131072  |  用时 1m27.9s  |  剩余 3m44.7s  |  全局 3354 tok/s  ·  本块 5.35s  ·  总用时 2m16.4s
+01:42:20  [预填充]  等待下一条进度 3s
+01:42:22  +02:23.3  [预填充]   29.7%  分块 [36,864, 38,912)  |  38912/131072  |  用时 1m33.3s  |  剩余 3m41.0s  |  全局 3337 tok/s  ·  本块 5.35s  ·  总用时 2m21.8s
+01:42:25  [预填充]  等待下一条进度 3s
+01:42:27  +02:28.4  [预填充]   31.2%  分块 [38,912, 40,960)  |  40960/131072  |  用时 1m38.4s  |  剩余 3m36.5s  |  全局 3330 tok/s  ·  本块 5.12s  ·  总用时 2m26.9s
+01:42:30  [预填充]  等待下一条进度 3s
+01:42:32  +02:33.5  [预填充]   32.8%  分块 [40,960, 43,008)  |  43008/131072  |  用时 1m43.4s  |  剩余 3m31.8s  |  全局 3327 tok/s  ·  本块 5.01s  ·  总用时 2m31.9s
+01:42:35  [预填充]  等待下一条进度 3s
+01:42:37  +02:38.5  [预填充]   34.4%  分块 [43,008, 45,056)  |  45056/131072  |  用时 1m48.4s  |  剩余 3m27.0s  |  全局 3324 tok/s  ·  本块 5.02s  ·  总用时 2m36.9s
+01:42:37  +02:38.5  [预填充]  已达到时间预算，正在保存位置 45,056 的 6 个缓存池和请求状态。
+01:42:38  +02:39.1  [预填充]  已暂停并保存预填充断点 45,056/131,072，用时 0.66s。再次运行相同命令可继续。
+01:42:38  +02:39.1  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+01:42:41  [会话]  等待下一条进度 3s
+01:42:41  +02:42.3  [会话]  服务端会话已关闭，用时 3.19s
+01:42:41  +02:42.4  [结果]  命令已结束  ·  dump  ·  2m42.4s
+终端日志已保存  main/run-zh.log
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+01:58:02  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+01:58:02  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+01:58:02  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+01:58:02  +00:01.1  [环境]  检查源码和编译工具
+01:58:02  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+01:58:02  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+01:58:02  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+01:58:02  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+01:58:02  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+01:58:02  +00:01.4  [版本]  PTOAS           0.80          已匹配
+01:58:02  +00:01.5  [检查]  simpler 原生扩展与源码一致
+01:58:02  +00:01.5  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+01:58:02  +00:01.6  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+01:58:03  +00:02.4  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置   EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram     device-full
+  上下文     输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划   预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录   $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+01:58:03  +00:02.4  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+01:58:03  +00:02.6  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+01:58:03  +00:02.6  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+01:58:03  +00:02.6  [服务端]  加载分词器与模型元数据，检查缓存配置…
+01:58:04  +00:03.5  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+01:58:06  +00:05.6  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+01:58:08  +00:06.8  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+01:58:08  +00:06.8  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+01:58:08  +00:07.0  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+01:58:08  +00:07.0  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+01:58:08  +00:07.0  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+01:58:08  +00:07.0  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+01:58:11  [服务端]  等待下一条进度 3s
+01:58:14  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.40s
+01:58:17  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.76s
+01:58:19  +00:17.9  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+01:58:19  +00:18.2  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:629: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+01:58:22  +00:21.6  [会话]  服务端工作进程已就绪，用时 3.40s。
+01:58:22  +00:21.6  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+01:58:23  +00:22.6  [权重]    6.6%  EP8 目标模型共享权重  |  22.43 GiB / 337.74 GiB  |  用时 1.03s  |  21.76 GiB/s  |  剩余 14.49s
+01:58:24  +00:23.6  [权重]   13.8%  EP8 目标模型共享权重  |  46.57 GiB / 337.74 GiB  |  用时 2.03s  |  22.91 GiB/s  |  剩余 12.71s
+01:58:25  +00:24.5  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.94s  |  23.00 GiB/s  |  剩余 11.75s  |  本阶段 2.94s
+01:58:26  +00:25.3  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.66s  |  18.78 GiB/s  |  剩余 14.32s  |  本阶段 0.04s
+01:58:27  +00:26.3  [权重]   32.7%  路由专家 FP4 W1  |  110.55 GiB / 337.74 GiB  |  用时 4.66s  |  23.70 GiB/s  |  剩余 9.59s
+01:58:28  +00:27.3  [权重]   45.5%  路由专家 FP4 W1  |  153.72 GiB / 337.74 GiB  |  用时 5.67s  |  27.13 GiB/s  |  剩余 6.78s
+01:58:28  +00:27.7  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 6.07s  |  26.11 GiB/s  |  剩余 6.87s  |  本阶段 2.40s
+01:58:29  +00:28.7  [权重]   60.2%  路由专家 FP4 W2  |  203.45 GiB / 337.74 GiB  |  用时 7.07s  |  28.77 GiB/s  |  剩余 4.67s
+01:58:30  +00:29.7  [权重]   72.9%  路由专家 FP4 W2  |  246.21 GiB / 337.74 GiB  |  用时 8.08s  |  30.47 GiB/s  |  剩余 3.00s
+01:58:31  +00:29.8  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 8.17s  |  30.37 GiB/s  |  剩余 2.95s  |  本阶段 2.10s
+01:58:32  +00:30.8  [权重]   87.7%  路由专家 FP4 W3  |  296.10 GiB / 337.74 GiB  |  用时 9.18s  |  32.26 GiB/s  |  剩余 1.29s
+01:58:33  +00:31.8  [权重]   98.9%  路由专家 FP4 W3  |  334.06 GiB / 337.74 GiB  |  用时 10.18s  |  32.82 GiB/s  |  剩余 0.11s
+01:58:33  +00:32.0  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 10.41s  |  32.44 GiB/s  |  本阶段 2.24s
+01:58:33  +00:32.0  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 10.41s，总带宽 32.43 GiB/s。
+01:58:33  +00:32.0  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+01:58:33  +00:32.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+01:58:36  [Engram]  等待下一条进度 3s
+01:58:39  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.14s
+01:58:41  +00:40.7  [Engram]   10.4%  完整权重  ·  engram_payload  ·  L1  |  19.69 GiB / 188.84 GiB  |  用时 1.00s  |  19.67 GiB/s  |  剩余 8.60s
+01:58:42  +00:41.7  [Engram]   21.0%  完整权重  ·  engram_payload  ·  L1  |  39.56 GiB / 188.84 GiB  |  用时 2.00s  |  19.77 GiB/s  |  剩余 7.55s
+01:58:43  +00:42.7  [Engram]   31.4%  完整权重  ·  engram_payload  ·  L1  |  59.25 GiB / 188.84 GiB  |  用时 3.01s  |  19.71 GiB/s  |  剩余 6.57s
+01:58:44  +00:43.7  [Engram]   41.7%  完整权重  ·  engram_payload  ·  L1  |  78.75 GiB / 188.84 GiB  |  用时 4.01s  |  19.64 GiB/s  |  剩余 5.60s
+01:58:45  +00:44.7  [Engram]   51.9%  完整权重  ·  engram_payload  ·  L14  |  97.92 GiB / 188.84 GiB  |  用时 5.01s  |  19.55 GiB/s  |  剩余 4.65s
+01:58:46  +00:45.7  [Engram]   62.1%  完整权重  ·  engram_payload  ·  L14  |  117.31 GiB / 188.84 GiB  |  用时 6.01s  |  19.51 GiB/s  |  剩余 3.67s
+01:58:47  +00:46.7  [Engram]   72.6%  完整权重  ·  engram_payload  ·  L14  |  137.18 GiB / 188.84 GiB  |  用时 7.01s  |  19.56 GiB/s  |  剩余 2.64s
+01:58:48  +00:47.7  [Engram]   82.9%  完整权重  ·  engram_payload  ·  L14  |  156.56 GiB / 188.84 GiB  |  用时 8.01s  |  19.53 GiB/s  |  剩余 1.65s
+01:58:49  +00:48.7  [Engram]   92.7%  完整权重  ·  engram_payload  ·  L14  |  175.01 GiB / 188.84 GiB  |  用时 9.02s  |  19.40 GiB/s  |  剩余 0.71s
+01:58:51  +00:49.7  [Engram]   96.8%  完整权重  ·  engram_payload  ·  L14  |  182.86 GiB / 188.84 GiB  |  用时 10.03s  |  18.23 GiB/s  |  剩余 0.33s
+01:58:51  +00:49.9  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 10.16s  |  18.03 GiB/s  |  剩余 0.32s
+01:58:51  +00:50.4  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.74s  |  17.59 GiB/s
+01:58:51  +00:50.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.75s，总带宽 17.57 GiB/s。
+01:58:51  +00:50.5  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+01:58:52  +00:51.4  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.85s，总带宽 14.33 GiB/s。
+01:58:52  +00:51.4  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+01:58:53  +00:51.8  [会话]  词嵌入上传完成，用时 0.38s。正在分配草稿缓存和解码缓冲区…
+01:58:53  +00:52.0  [服务端]  模型注册完成，用时 46.40s。
+01:58:53  +00:52.1  [预填充]  正在检查并恢复预填充断点…
+01:58:53  +00:52.6  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+01:58:53  +00:52.6  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+01:58:54  +00:53.1  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+01:58:54  +00:53.2  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+01:58:54  +00:53.2  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+01:58:54  +00:53.2  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+01:58:54  +00:53.3  [预填充]  已恢复预填充进度 45,056/131,072，用时 1.21s。
+01:58:54  +00:53.3  [预填充]  开始预填充，每条请求还需处理 86,016 个 token，分块上限 2,048。
+01:58:57  [预填充]  等待下一条进度 3s
+01:59:00  +00:58.8  [预填充]   35.9%  分块 [45,056, 47,104)  |  47104/131072  |  全局 2400 tok/s  ·  本块 5.54s  ·  总用时 57.31s
+01:59:03  [预填充]  等待下一条进度 3s
+01:59:04  +01:03.7  [预填充]   37.5%  分块 [47,104, 49,152)  |  49152/131072  |  全局 2811 tok/s  ·  本块 4.83s  ·  总用时 1m02.1s
+01:59:07  [预填充]  等待下一条进度 3s
+01:59:09  +01:08.5  [预填充]   39.1%  分块 [49,152, 51,200)  |  51200/131072  |  全局 2977 tok/s  ·  本块 4.85s  ·  总用时 1m07.0s
+01:59:12  [预填充]  等待下一条进度 3s
+01:59:14  +01:13.5  [预填充]   40.6%  分块 [51,200, 53,248)  |  53248/131072  |  全局 3055 tok/s  ·  本块 4.94s  ·  总用时 1m11.9s
+01:59:17  [预填充]  等待下一条进度 3s
+01:59:19  +01:18.4  [预填充]   42.2%  分块 [53,248, 55,296)  |  55296/131072  |  全局 3100 tok/s  ·  本块 4.97s  ·  总用时 1m16.9s
+01:59:22  [预填充]  等待下一条进度 3s
+01:59:24  +01:23.4  [预填充]   43.8%  分块 [55,296, 57,344)  |  57344/131072  |  全局 3133 tok/s  ·  本块 4.95s  ·  总用时 1m21.9s
+01:59:27  [预填充]  等待下一条进度 3s
+01:59:29  +01:28.3  [预填充]   45.3%  分块 [57,344, 59,392)  |  59392/131072  |  全局 3157 tok/s  ·  本块 4.95s  ·  总用时 1m26.8s
+01:59:32  [预填充]  等待下一条进度 3s
+01:59:34  +01:33.4  [预填充]   46.9%  分块 [59,392, 61,440)  |  61440/131072  |  全局 3170 tok/s  ·  本块 5.02s  ·  总用时 1m31.8s
+01:59:37  [预填充]  等待下一条进度 3s
+01:59:39  +01:38.4  [预填充]   48.4%  分块 [61,440, 63,488)  |  63488/131072  |  全局 3175 tok/s  ·  本块 5.09s  ·  总用时 1m36.9s
+01:59:42  [预填充]  等待下一条进度 3s
+01:59:44  +01:43.4  [预填充]   50.0%  分块 [63,488, 65,536)  |  65536/131072  |  全局 3187 tok/s  ·  本块 4.96s  ·  总用时 1m41.9s
+01:59:47  [预填充]  等待下一条进度 3s
+01:59:49  +01:48.5  [预填充]   51.6%  分块 [65,536, 67,584)  |  67584/131072  |  全局 3190 tok/s  ·  本块 5.08s  ·  总用时 1m47.0s
+01:59:52  [预填充]  等待下一条进度 3s
+01:59:54  +01:53.7  [预填充]   53.1%  分块 [67,584, 69,632)  |  69632/131072  |  全局 3189 tok/s  ·  本块 5.15s  ·  总用时 1m52.1s
+01:59:57  [预填充]  等待下一条进度 3s
+02:00:00  +01:58.7  [预填充]   54.7%  分块 [69,632, 71,680)  |  71680/131072  |  全局 3192 tok/s  ·  本块 5.09s  ·  总用时 1m57.2s
+02:00:03  [预填充]  等待下一条进度 3s
+02:00:05  +02:04.0  [预填充]   56.2%  分块 [71,680, 73,728)  |  73728/131072  |  全局 3188 tok/s  ·  本块 5.21s  ·  总用时 2m02.4s
+02:00:08  [预填充]  等待下一条进度 3s
+02:00:10  +02:09.1  [预填充]   57.8%  分块 [73,728, 75,776)  |  75776/131072  |  全局 3187 tok/s  ·  本块 5.18s  ·  总用时 2m07.6s
+02:00:13  [预填充]  等待下一条进度 3s
+02:00:15  +02:14.3  [预填充]   59.4%  分块 [75,776, 77,824)  |  77824/131072  |  全局 3186 tok/s  ·  本块 5.15s  ·  总用时 2m12.8s
+02:00:18  [预填充]  等待下一条进度 3s
+02:00:20  +02:19.5  [预填充]   60.9%  分块 [77,824, 79,872)  |  79872/131072  |  全局 3182 tok/s  ·  本块 5.26s  ·  总用时 2m18.0s
+02:00:23  [预填充]  等待下一条进度 3s
+02:00:25  +02:24.7  [预填充]   62.5%  分块 [79,872, 81,920)  |  81920/131072  |  全局 3181 tok/s  ·  本块 5.17s  ·  总用时 2m23.2s
+02:00:28  [预填充]  等待下一条进度 3s
+02:00:31  +02:29.9  [预填充]   64.1%  分块 [81,920, 83,968)  |  83968/131072  |  全局 3179 tok/s  ·  本块 5.20s  ·  总用时 2m28.4s
+02:00:34  [预填充]  等待下一条进度 3s
+02:00:36  +02:35.1  [预填充]   65.6%  分块 [83,968, 86,016)  |  86016/131072  |  全局 3179 tok/s  ·  本块 5.15s  ·  总用时 2m33.5s
+02:00:39  [预填充]  等待下一条进度 3s
+02:00:41  +02:40.3  [预填充]   67.2%  分块 [86,016, 88,064)  |  88064/131072  |  全局 3178 tok/s  ·  本块 5.20s  ·  总用时 2m38.7s
+02:00:41  +02:40.3  [预填充]  已达到时间预算，正在保存位置 88,064 的 6 个缓存池和请求状态。
+02:00:42  +02:41.1  [预填充]  已暂停并保存预填充断点 88,064/131,072，用时 0.88s。再次运行相同命令可继续。
+02:00:42  +02:41.1  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+02:00:45  [会话]  等待下一条进度 3s
+02:00:45  +02:44.4  [会话]  服务端会话已关闭，用时 3.27s
+02:00:45  +02:44.5  [结果]  命令已结束  ·  dump  ·  2m44.5s
+终端日志已保存  main/run-zh.log
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+02:13:11  +00:01.2  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+02:13:11  +00:01.2  [配置]  配置已读取  $OUTPUT/eval.json
+02:13:11  +00:01.2  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+02:13:11  +00:01.2  [环境]  检查源码和编译工具
+02:13:12  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+02:13:12  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+02:13:12  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+02:13:12  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+02:13:12  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+02:13:12  +00:01.4  [版本]  PTOAS           0.80          已匹配
+02:13:12  +00:01.6  [检查]  simpler 原生扩展与源码一致
+02:13:12  +00:01.6  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+02:13:12  +00:01.6  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+02:13:13  +00:02.5  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置   EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram     device-full
+  上下文     输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划   预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录   $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+02:13:13  +00:02.5  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+02:13:13  +00:02.6  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+02:13:13  +00:02.7  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+02:13:13  +00:02.7  [服务端]  加载分词器与模型元数据，检查缓存配置…
+02:13:14  +00:03.5  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+02:13:16  +00:05.5  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+02:13:17  +00:06.7  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+02:13:17  +00:06.7  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+02:13:17  +00:06.9  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+02:13:17  +00:06.9  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+02:13:17  +00:06.9  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+02:13:17  +00:06.9  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+02:13:20  [服务端]  等待下一条进度 3s
+02:13:23  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.30s
+02:13:26  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.81s
+02:13:28  +00:17.8  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+02:13:28  +00:18.0  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:629: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+02:13:32  +00:21.5  [会话]  服务端工作进程已就绪，用时 3.45s。
+02:13:32  +00:21.5  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+02:13:33  +00:22.5  [权重]    6.2%  EP8 目标模型共享权重  |  21.00 GiB / 337.74 GiB  |  用时 1.01s  |  20.73 GiB/s  |  剩余 15.28s
+02:13:34  +00:23.5  [权重]   11.3%  EP8 目标模型共享权重  |  38.07 GiB / 337.74 GiB  |  用时 2.04s  |  18.64 GiB/s  |  剩余 16.08s
+02:13:35  +00:24.6  [权重]   18.4%  EP8 目标模型共享权重  |  61.98 GiB / 337.74 GiB  |  用时 3.06s  |  20.23 GiB/s  |  剩余 13.63s
+02:13:35  +00:24.9  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 3.41s  |  19.85 GiB/s  |  剩余 13.61s  |  本阶段 3.41s
+02:13:36  +00:25.6  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 4.12s  |  16.72 GiB/s  |  剩余 16.09s  |  本阶段 0.04s
+02:13:37  +00:26.6  [权重]   32.5%  路由专家 FP4 W1  |  109.80 GiB / 337.74 GiB  |  用时 5.12s  |  21.43 GiB/s  |  剩余 10.64s
+02:13:38  +00:27.6  [权重]   45.2%  路由专家 FP4 W1  |  152.56 GiB / 337.74 GiB  |  用时 6.13s  |  24.90 GiB/s  |  剩余 7.44s
+02:13:38  +00:28.1  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 6.58s  |  24.08 GiB/s  |  剩余 7.45s  |  本阶段 2.47s
+02:13:39  +00:29.1  [权重]   59.5%  路由专家 FP4 W2  |  200.95 GiB / 337.74 GiB  |  用时 7.58s  |  26.50 GiB/s  |  剩余 5.16s
+02:13:40  +00:30.1  [权重]   72.0%  路由专家 FP4 W2  |  243.21 GiB / 337.74 GiB  |  用时 8.58s  |  28.33 GiB/s  |  剩余 3.34s
+02:13:41  +00:30.5  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 8.99s  |  27.59 GiB/s  |  剩余 3.25s  |  本阶段 2.41s
+02:13:42  +00:31.5  [权重]   86.9%  路由专家 FP4 W3  |  293.35 GiB / 337.74 GiB  |  用时 10.00s  |  29.34 GiB/s  |  剩余 1.51s
+02:13:43  +00:32.5  [权重]   97.6%  路由专家 FP4 W3  |  329.67 GiB / 337.74 GiB  |  用时 11.00s  |  29.97 GiB/s  |  剩余 0.27s
+02:13:43  +00:33.1  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 11.59s  |  29.13 GiB/s  |  本阶段 2.60s
+02:13:43  +00:33.1  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 11.59s，总带宽 29.13 GiB/s。
+02:13:43  +00:33.1  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+02:13:44  +00:33.4  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+02:13:47  [Engram]  等待下一条进度 3s
+02:13:50  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.14s
+02:13:52  +00:41.8  [Engram]   10.6%  完整权重  ·  engram_payload  ·  L1  |  19.94 GiB / 188.84 GiB  |  用时 1.00s  |  19.91 GiB/s  |  剩余 8.48s
+02:13:53  +00:42.8  [Engram]   21.1%  完整权重  ·  engram_payload  ·  L1  |  39.81 GiB / 188.84 GiB  |  用时 2.00s  |  19.88 GiB/s  |  剩余 7.50s
+02:13:54  +00:43.8  [Engram]   31.8%  完整权重  ·  engram_payload  ·  L1  |  60.00 GiB / 188.84 GiB  |  用时 3.00s  |  19.98 GiB/s  |  剩余 6.45s
+02:13:55  +00:44.8  [Engram]   42.4%  完整权重  ·  engram_payload  ·  L1  |  80.12 GiB / 188.84 GiB  |  用时 4.00s  |  20.01 GiB/s  |  剩余 5.43s
+02:13:56  +00:45.8  [Engram]   52.8%  完整权重  ·  engram_payload  ·  L14  |  99.62 GiB / 188.84 GiB  |  用时 5.00s  |  19.91 GiB/s  |  剩余 4.48s
+02:13:57  +00:46.8  [Engram]   62.9%  完整权重  ·  engram_payload  ·  L14  |  118.81 GiB / 188.84 GiB  |  用时 6.01s  |  19.78 GiB/s  |  剩余 3.54s
+02:13:58  +00:47.8  [Engram]   73.4%  完整权重  ·  engram_payload  ·  L14  |  138.62 GiB / 188.84 GiB  |  用时 7.01s  |  19.78 GiB/s  |  剩余 2.54s
+02:13:59  +00:48.8  [Engram]   83.5%  完整权重  ·  engram_payload  ·  L14  |  157.68 GiB / 188.84 GiB  |  用时 8.01s  |  19.69 GiB/s  |  剩余 1.58s
+02:14:00  +00:49.8  [Engram]   93.4%  完整权重  ·  engram_payload  ·  L14  |  176.32 GiB / 188.84 GiB  |  用时 9.02s  |  19.55 GiB/s  |  剩余 0.64s
+02:14:01  +00:50.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.69s  |  18.90 GiB/s  |  剩余 0.30s
+02:14:01  +00:51.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.28s  |  18.37 GiB/s
+02:14:01  +00:51.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.29s，总带宽 18.35 GiB/s。
+02:14:01  +00:51.2  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+02:14:02  +00:52.0  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.81s，总带宽 15.05 GiB/s。
+02:14:02  +00:52.0  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+02:14:03  +00:52.4  [会话]  词嵌入上传完成，用时 0.44s。正在分配草稿缓存和解码缓冲区…
+02:14:03  +00:52.6  [服务端]  模型注册完成，用时 47.08s。
+02:14:03  +00:52.7  [预填充]  正在检查并恢复预填充断点…
+02:14:04  +00:53.6  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+02:14:04  +00:53.6  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+02:14:04  +00:54.1  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+02:14:05  +00:54.3  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+02:14:05  +00:54.3  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+02:14:05  +00:54.3  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+02:14:05  +00:54.3  [预填充]  已恢复预填充进度 88,064/131,072，用时 1.64s。
+02:14:05  +00:54.3  [预填充]  开始预填充，每条请求还需处理 43,008 个 token，分块上限 2,048。
+02:14:08  [预填充]  等待下一条进度 3s
+02:14:10  +01:00.0  [预填充]   68.8%  分块 [88,064, 90,112)  |  90112/131072  |  全局 2219 tok/s  ·  本块 5.66s  ·  总用时 58.43s
+02:14:13  [预填充]  等待下一条进度 3s
+02:14:16  +01:05.2  [预填充]   70.3%  分块 [90,112, 92,160)  |  92160/131072  |  全局 2596 tok/s  ·  本块 5.24s  ·  总用时 1m03.7s
+02:14:19  [预填充]  等待下一条进度 3s
+02:14:21  +01:10.2  [预填充]   71.9%  分块 [92,160, 94,208)  |  94208/131072  |  全局 2792 tok/s  ·  本块 4.98s  ·  总用时 1m08.7s
+02:14:24  [预填充]  等待下一条进度 3s
+02:14:25  +01:15.2  [预填充]   73.4%  分块 [94,208, 96,256)  |  96256/131072  |  全局 2903 tok/s  ·  本块 4.97s  ·  总用时 1m13.6s
+02:14:28  [预填充]  等待下一条进度 3s
+02:14:31  +01:20.5  [预填充]   75.0%  分块 [96,256, 98,304)  |  98304/131072  |  全局 2937 tok/s  ·  本块 5.32s  ·  总用时 1m18.9s
+02:14:34  [预填充]  等待下一条进度 3s
+02:14:36  +01:25.8  [预填充]   76.6%  分块 [98,304, 100,352)  |  100352/131072  |  全局 2961 tok/s  ·  本块 5.30s  ·  总用时 1m24.2s
+02:14:39  [预填充]  等待下一条进度 3s
+02:14:41  +01:31.1  [预填充]   78.1%  分块 [100,352, 102,400)  |  102400/131072  |  全局 2978 tok/s  ·  本块 5.31s  ·  总用时 1m29.6s
+02:14:44  [预填充]  等待下一条进度 3s
+02:14:47  +01:36.5  [预填充]   79.7%  分块 [102,400, 104,448)  |  104448/131072  |  全局 2988 tok/s  ·  本块 5.35s  ·  总用时 1m34.9s
+02:14:50  [预填充]  等待下一条进度 3s
+02:14:52  +01:41.9  [预填充]   81.2%  分块 [104,448, 106,496)  |  106496/131072  |  全局 2992 tok/s  ·  本块 5.42s  ·  总用时 1m40.3s
+02:14:55  [预填充]  等待下一条进度 3s
+02:14:58  +01:47.4  [预填充]   82.8%  分块 [106,496, 108,544)  |  108544/131072  |  全局 2994 tok/s  ·  本块 5.44s  ·  总用时 1m45.8s
+02:15:01  [预填充]  等待下一条进度 3s
+02:15:03  +01:52.8  [预填充]   84.4%  分块 [108,544, 110,592)  |  110592/131072  |  全局 2995 tok/s  ·  本块 5.45s  ·  总用时 1m51.2s
+02:15:06  [预填充]  等待下一条进度 3s
+02:15:09  +01:58.2  [预填充]   85.9%  分块 [110,592, 112,640)  |  112640/131072  |  全局 2997 tok/s  ·  本块 5.43s  ·  总用时 1m56.7s
+02:15:12  [预填充]  等待下一条进度 3s
+02:15:14  +02:03.5  [预填充]   87.5%  分块 [112,640, 114,688)  |  114688/131072  |  全局 3007 tok/s  ·  本块 5.21s  ·  总用时 2m01.9s
+02:15:17  [预填充]  等待下一条进度 3s
+02:15:19  +02:08.9  [预填充]   89.1%  分块 [114,688, 116,736)  |  116736/131072  |  全局 3006 tok/s  ·  本块 5.48s  ·  总用时 2m07.4s
+02:15:22  [预填充]  等待下一条进度 3s
+02:15:25  +02:14.4  [预填充]   90.6%  分块 [116,736, 118,784)  |  118784/131072  |  全局 3004 tok/s  ·  本块 5.50s  ·  总用时 2m12.9s
+02:15:28  [预填充]  等待下一条进度 3s
+02:15:30  +02:19.9  [预填充]   92.2%  分块 [118,784, 120,832)  |  120832/131072  |  全局 3004 tok/s  ·  本块 5.44s  ·  总用时 2m18.3s
+02:15:33  [预填充]  等待下一条进度 3s
+02:15:36  +02:25.6  [预填充]   93.8%  分块 [120,832, 122,880)  |  122880/131072  |  全局 2996 tok/s  ·  本块 5.70s  ·  总用时 2m24.0s
+02:15:39  [预填充]  等待下一条进度 3s
+02:15:41  +02:30.9  [预填充]   95.3%  分块 [122,880, 124,928)  |  124928/131072  |  全局 3002 tok/s  ·  本块 5.28s  ·  总用时 2m29.3s
+02:15:44  [预填充]  等待下一条进度 3s
+02:15:46  +02:36.2  [预填充]   96.9%  分块 [124,928, 126,976)  |  126976/131072  |  全局 3006 tok/s  ·  本块 5.31s  ·  总用时 2m34.6s
+02:15:49  [预填充]  等待下一条进度 3s
+02:15:52  +02:41.5  [预填充]   98.4%  分块 [126,976, 129,024)  |  129024/131072  |  全局 3010 tok/s  ·  本块 5.31s  ·  总用时 2m39.9s
+02:15:52  +02:41.5  [预填充]  已达到时间预算，正在保存位置 129,024 的 6 个缓存池和请求状态。
+02:15:53  +02:42.6  [预填充]  已暂停并保存预填充断点 129,024/131,072，用时 1.12s。再次运行相同命令可继续。
+02:15:53  +02:42.6  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+02:15:56  +02:45.6  [会话]  服务端会话已关闭，用时 2.96s
+02:15:56  +02:45.7  [结果]  命令已结束  ·  dump  ·  2m45.7s
+终端日志已保存  main/run-zh.log
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:19  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   run
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:19  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+02:31:19  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+02:31:19  +00:01.1  [环境]  检查源码和编译工具
+02:31:20  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+02:31:20  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+02:31:20  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+02:31:20  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+02:31:20  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+02:31:20  +00:01.4  [版本]  PTOAS           0.80          已匹配
+02:31:20  +00:01.6  [检查]  simpler 原生扩展与源码一致
+02:31:20  +00:01.6  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:20  +00:01.7  [阶段]  整网评测计划
+  工作目录   $OUTPUT
+  快照       $OUTPUT/snapshots/full_128k_r1
+  设备       0,1,2,3,4,5,6,7
+  精度       EP8 · EPLB OFF
+  性能用例   0
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:20  +00:01.7  [执行]  按需采集快照  →  精度校验  →  生成报告
+02:31:20  +00:01.7  [执行]  启动独立的 serving 进程
+02:31:22  +00:03.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:23  +00:04.2  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置   EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram     device-full
+  上下文     输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划   预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录   $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+02:31:23  +00:04.2  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+02:31:23  +00:04.3  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+02:31:23  +00:04.4  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+02:31:23  +00:04.4  [服务端]  加载分词器与模型元数据，检查缓存配置…
+02:31:24  +00:05.3  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+02:31:26  +00:07.4  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+02:31:27  +00:08.6  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+02:31:27  +00:08.6  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+02:31:27  +00:08.8  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+02:31:27  +00:08.8  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+02:31:27  +00:08.8  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+02:31:27  +00:08.8  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+02:31:30  [服务端]  等待下一条进度 3s
+02:31:33  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.40s
+02:31:36  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.79s
+02:31:38  +00:20.0  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+02:31:39  +00:20.5  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:629: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+02:31:42  +00:23.7  [会话]  服务端工作进程已就绪，用时 3.24s。
+02:31:42  +00:23.7  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+02:31:43  +00:24.7  [权重]    6.9%  EP8 目标模型共享权重  |  23.25 GiB / 337.74 GiB  |  用时 1.00s  |  23.24 GiB/s  |  剩余 13.53s
+02:31:44  +00:25.7  [权重]   12.8%  EP8 目标模型共享权重  |  43.32 GiB / 337.74 GiB  |  用时 2.01s  |  21.55 GiB/s  |  剩余 13.66s
+02:31:45  +00:26.8  [权重]   19.9%  EP8 目标模型共享权重  |  67.34 GiB / 337.74 GiB  |  用时 3.03s  |  22.20 GiB/s  |  剩余 12.18s
+02:31:45  +00:26.8  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 3.05s  |  22.15 GiB/s  |  剩余 12.19s  |  本阶段 3.05s
+02:31:46  +00:27.5  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.74s  |  18.41 GiB/s  |  剩余 14.61s  |  本阶段 0.04s
+02:31:47  +00:28.5  [权重]   33.6%  路由专家 FP4 W1  |  113.55 GiB / 337.74 GiB  |  用时 4.74s  |  23.97 GiB/s  |  剩余 9.35s
+02:31:48  +00:29.5  [权重]   46.1%  路由专家 FP4 W1  |  155.63 GiB / 337.74 GiB  |  用时 5.77s  |  26.98 GiB/s  |  剩余 6.75s
+02:31:48  +00:29.7  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.97s  |  26.56 GiB/s  |  剩余 6.75s  |  本阶段 2.23s
+02:31:49  +00:30.7  [权重]   61.0%  路由专家 FP4 W2  |  205.95 GiB / 337.74 GiB  |  用时 6.97s  |  29.55 GiB/s  |  剩余 4.46s
+02:31:50  +00:31.7  [权重]   72.9%  路由专家 FP4 W2  |  246.16 GiB / 337.74 GiB  |  用时 7.99s  |  30.81 GiB/s  |  剩余 2.97s
+02:31:50  +00:31.9  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 8.17s  |  30.38 GiB/s  |  剩余 2.95s  |  本阶段 2.20s
+02:31:51  +00:32.9  [权重]   87.3%  路由专家 FP4 W3  |  294.85 GiB / 337.74 GiB  |  用时 9.17s  |  32.17 GiB/s  |  剩余 1.33s
+02:31:52  +00:33.9  [权重]   98.8%  路由专家 FP4 W3  |  333.76 GiB / 337.74 GiB  |  用时 10.17s  |  32.81 GiB/s  |  剩余 0.12s
+02:31:53  +00:34.3  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 10.52s  |  32.09 GiB/s  |  本阶段 2.36s
+02:31:53  +00:34.3  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 10.53s，总带宽 32.09 GiB/s。
+02:31:53  +00:34.3  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+02:31:53  +00:34.5  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+02:31:56  [Engram]  等待下一条进度 3s
+02:31:59  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.15s
+02:32:01  +00:43.0  [Engram]    9.8%  完整权重  ·  engram_payload  ·  L1  |  18.44 GiB / 188.84 GiB  |  用时 1.00s  |  18.36 GiB/s  |  剩余 9.28s
+02:32:02  +00:44.0  [Engram]   22.1%  完整权重  ·  engram_payload  ·  L1  |  41.81 GiB / 188.84 GiB  |  用时 2.00s  |  20.85 GiB/s  |  剩余 7.05s
+02:32:03  +00:45.0  [Engram]   33.3%  完整权重  ·  engram_payload  ·  L1  |  62.81 GiB / 188.84 GiB  |  用时 3.01s  |  20.89 GiB/s  |  剩余 6.03s
+02:32:04  +00:46.0  [Engram]   44.2%  完整权重  ·  engram_payload  ·  L14  |  83.51 GiB / 188.84 GiB  |  用时 4.01s  |  20.84 GiB/s  |  剩余 5.05s
+02:32:05  +00:47.0  [Engram]   55.7%  完整权重  ·  engram_payload  ·  L1  |  105.11 GiB / 188.84 GiB  |  用时 5.01s  |  20.97 GiB/s  |  剩余 3.99s
+02:32:06  +00:48.0  [Engram]   67.7%  完整权重  ·  engram_payload  ·  L14  |  127.81 GiB / 188.84 GiB  |  用时 6.02s  |  21.24 GiB/s  |  剩余 2.87s
+02:32:07  +00:49.0  [Engram]   79.4%  完整权重  ·  engram_payload  ·  L14  |  149.88 GiB / 188.84 GiB  |  用时 7.02s  |  21.35 GiB/s  |  剩余 1.82s
+02:32:08  +00:50.0  [Engram]   89.7%  完整权重  ·  engram_payload  ·  L14  |  169.39 GiB / 188.84 GiB  |  用时 8.02s  |  21.12 GiB/s  |  剩余 0.92s
+02:32:09  +00:51.0  [Engram]   95.3%  完整权重  ·  engram_payload  ·  L14  |  180.04 GiB / 188.84 GiB  |  用时 9.02s  |  19.95 GiB/s  |  剩余 0.44s
+02:32:10  +00:51.6  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.63s  |  19.02 GiB/s  |  剩余 0.30s
+02:32:10  +00:52.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.13s  |  18.64 GiB/s
+02:32:10  +00:52.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.14s，总带宽 18.62 GiB/s。
+02:32:11  +00:52.2  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+02:32:11  +00:53.1  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.88s，总带宽 13.92 GiB/s。
+02:32:11  +00:53.1  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+02:32:12  +00:53.6  [会话]  词嵌入上传完成，用时 0.47s。正在分配草稿缓存和解码缓冲区…
+02:32:12  +00:53.8  [服务端]  模型注册完成，用时 46.38s。
+02:32:12  +00:53.9  [预填充]  正在检查并恢复预填充断点…
+02:32:13  +00:55.2  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+02:32:14  +00:55.2  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+02:32:14  +00:55.7  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+02:32:14  +00:55.8  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+02:32:14  +00:55.8  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+02:32:14  +00:55.8  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+02:32:14  +00:55.9  [预填充]  已恢复预填充进度 129,024/131,072，用时 1.99s。
+02:32:14  +00:55.9  [预填充]  开始预填充，每条请求还需处理 2,048 个 token，分块上限 2,048。
+02:32:17  [预填充]  等待下一条进度 3s
+02:32:20  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+02:32:21  +01:02.6  [预填充]  100.0%  分块 [129,024, 131,072)  |  131072/131072  |  全局 1865 tok/s  ·  本块 6.71s  ·  总用时 59.36s
+02:32:21  +01:02.6  [预填充]  正在初始化解码请求槽位与锚点…
+02:32:21  +01:02.6  [预填充]  预填充完成，共 8 个请求，每个请求 131,072 个 token，本次用时 8.79s。
+02:32:21  +01:03.1  [预热]  解码预热完成 1/2，首个序列长度为 131,076。
+02:32:22  +01:03.2  [预热]  解码预热完成 2/2，首个序列长度为 131,078。
+02:32:22  +01:03.2  [KV 缓存]  开始保存 6 个 KV 缓存池与 DSpark 状态，按块压缩并写入 CRC32。
+02:32:22  +01:03.3  [KV 缓存]  [1/6] 已保存 window_cache_pool  |  形状 [8, 160, 128, 1, 528]  |  原始 0.08 GiB，LZ4 压缩后 0.04 GiB（2.00 倍），用时 0.06s。
+02:32:22  +01:03.6  [KV 缓存]  [2/6] 已保存 compressed_cache_pool  |  形状 [8, 5145, 64, 1, 288]  |  原始 0.71 GiB，LZ4 压缩后 0.70 GiB（1.01 倍），用时 0.37s。
+02:32:22  +01:03.7  [KV 缓存]  [3/6] 已保存 index_cache_pool  |  形状 [8, 5145, 64, 1, 64]  |  原始 0.16 GiB，LZ4 压缩后 0.15 GiB（1.08 倍），用时 0.11s。
+02:32:22  +01:03.8  [KV 缓存]  [4/6] 已保存 index_cache_scale_pool  |  形状 [8, 5145, 64, 1, 4]  |  原始 0.01 GiB，LZ4 压缩后 0.00 GiB（2.95 倍），用时 0.02s。
+02:32:22  +01:03.8  [KV 缓存]  [5/6] 已保存 state_cache_pool  |  形状 [8, 6, 8, 1024]  |  原始 0.00 GiB，LZ4 压缩后 0.00 GiB（1.98 倍），用时 0.01s。
+02:32:22  +01:03.8  [KV 缓存]  [6/6] 已保存 draft_window_cache  |  形状 [8, 3, 48, 128, 1, 528]  |  原始 0.07 GiB，LZ4 压缩后 0.00 GiB（39.05 倍），用时 0.04s。
+02:32:22  +01:03.9  [KV 缓存]  快照已保存至 $OUTPUT/snapshots/full_128k_r1/_snapshot_next  |  原始 1.03 GiB，压缩后 0.89 GiB（1.15 倍），用时 0.67s。
+02:32:22  +01:03.9  [参考轨迹]  开始记录 40 步自然解码，包含首步隐藏状态和各步 MTP 数据。
+02:32:22  +01:04.0  [参考轨迹]    2.5%  记录参考解码输出  |  1/40  |  用时 0.18s  |  剩余 6.85s  |  平均接受 2.75，首序列长度 131,079
+02:32:23  +01:04.5  [参考轨迹]   10.0%  记录参考解码输出  |  4/40  |  用时 0.62s  |  剩余 5.57s  |  平均接受 2.38，首序列长度 131,089
+02:32:23  +01:05.1  [参考轨迹]   17.5%  记录参考解码输出  |  7/40  |  用时 1.19s  |  剩余 5.61s  |  平均接受 2.75，首序列长度 131,095
+02:32:24  +01:05.2  [参考轨迹]   20.0%  记录参考解码输出  |  8/40  |  用时 1.33s  |  剩余 5.33s  |  平均接受 2.75，首序列长度 131,098
+02:32:24  +01:05.8  [参考轨迹]   30.0%  记录参考解码输出  |  12/40  |  用时 1.92s  |  剩余 4.49s  |  平均接受 3.25，首序列长度 131,109
+02:32:25  +01:06.4  [参考轨迹]   37.5%  记录参考解码输出  |  15/40  |  用时 2.49s  |  剩余 4.14s  |  平均接受 1.75，首序列长度 131,112
+02:32:25  +01:06.5  [参考轨迹]   40.0%  记录参考解码输出  |  16/40  |  用时 2.63s  |  剩余 3.94s  |  平均接受 1.88，首序列长度 131,113
+02:32:25  +01:07.1  [参考轨迹]   50.0%  记录参考解码输出  |  20/40  |  用时 3.19s  |  剩余 3.19s  |  平均接受 2.25，首序列长度 131,121
+02:32:26  +01:07.6  [参考轨迹]   57.5%  记录参考解码输出  |  23/40  |  用时 3.74s  |  剩余 2.77s  |  平均接受 2.50，首序列长度 131,124
+02:32:26  +01:07.7  [参考轨迹]   60.0%  记录参考解码输出  |  24/40  |  用时 3.88s  |  剩余 2.59s  |  平均接受 1.88，首序列长度 131,126
+02:32:27  +01:08.3  [参考轨迹]   70.0%  记录参考解码输出  |  28/40  |  用时 4.44s  |  剩余 1.90s  |  平均接受 2.50，首序列长度 131,133
+02:32:27  +01:08.8  [参考轨迹]   77.5%  记录参考解码输出  |  31/40  |  用时 4.98s  |  剩余 1.45s  |  平均接受 2.00，首序列长度 131,137
+02:32:27  +01:09.0  [参考轨迹]   80.0%  记录参考解码输出  |  32/40  |  用时 5.12s  |  剩余 1.28s  |  平均接受 2.50，首序列长度 131,140
+02:32:28  +01:09.5  [参考轨迹]   87.5%  记录参考解码输出  |  35/40  |  用时 5.62s  |  剩余 0.80s  |  平均接受 1.50，首序列长度 131,145
+02:32:28  +01:09.6  [参考轨迹]   90.0%  记录参考解码输出  |  36/40  |  用时 5.77s  |  剩余 0.64s  |  平均接受 2.88，首序列长度 131,148
+02:32:29  +01:10.2  [参考轨迹]   97.5%  记录参考解码输出  |  39/40  |  用时 6.37s  |  剩余 0.16s  |  平均接受 2.75，首序列长度 131,158
+02:32:29  +01:10.4  [参考轨迹]  100.0%  记录参考解码输出  |  40/40  |  用时 6.53s  |  平均接受 2.38，首序列长度 131,161
+02:32:29  +01:10.4  [参考轨迹]  已记录 40 步，正在写入参考轨迹并发布快照。
+02:32:29  +01:10.6  [服务端]  快照和参考轨迹已保存至 $OUTPUT/snapshots/full_128k_r1  |  共 40 步，自然接受率 2.344 token/步，总用时 1m07.3s。
+02:32:29  +01:10.6  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+02:32:31  +01:12.6  [会话]  服务端会话已关闭，用时 2.01s
+02:32:33  +01:15.1  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+02:32:33  +01:15.1  [数据]  已确认评测快照可用  $OUTPUT/snapshots/full_128k_r1
+02:32:33  +01:15.1  [执行]  进入精度阶段，使用真实权重和自然接受策略。
+02:32:33  +01:15.1  [精度]  读取快照元数据、请求槽位与 MTP 状态
+02:32:33  +01:15.2  [精度]  核验参考轨迹的快照标识、步数与顺序
+02:32:35  +01:16.2  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+02:32:35  +01:16.6  [检查]  精度入口与快照配置一致  ·  TP8  ·  device-full  ·  40 步
+────────────────────────────────────────────────────────────────────────────────────────
+02:32:35  +01:16.6  [阶段]  精度校验  ·  原生 EP8，真实权重
+  模型配置   EPLB 关闭  ·  LM-head TP8  ·  Engram device-full
+  输入长度   131,072 tokens
+  每卡请求   1
+  校验步数   40  ·  conf_atol=1.0e-04
+  状态覆盖   活跃槽位与 MTP 行
+  快照       $OUTPUT/snapshots/full_128k_r1
+  编译产物   $OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682
+  设备       [0, 1, 2, 3, 4, 5, 6, 7]
+────────────────────────────────────────────────────────────────────────────────────────
+02:32:35  +01:16.6  [会话]  正在核验程序入口、工具链和编译选项…
+02:32:35  +01:16.7  [会话]  已解析 144 个参数，最大序列长度 131,584，用时 0.01s。
+02:32:35  +01:16.7  [Engram]  准备词表映射与哈希参数  ·  device-full
+02:32:35  +01:16.7  [会话]  已准备 27 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+02:32:35  +01:16.7  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark  |  主机编排优化开启
+02:32:35  +01:16.7  [权重]  核对 checkpoint 并映射共享及分卡权重…
+02:32:35  +01:16.7  [会话]  正在启动分布式工作进程，绑定 38 个共享张量…
+$SUITE/scripts/v41_dspark_eval/runtime.py:1355: RuntimeWarning: DistributedWorker: 11 of 38 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  self.compiled.prepare(
+02:32:40  [会话]  等待下一条进度 3s
+02:32:42  +01:23.3  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 6.63s。
+02:32:42  +01:23.3  [Engram]  初始化 Engram 通信域  ·  device-full
+02:32:42  +01:23.4  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+02:32:45  [Engram]  等待下一条进度 3s
+02:32:48  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.16s
+02:32:50  +01:31.6  [Engram]    9.6%  完整权重  ·  engram_payload  ·  L1  |  18.06 GiB / 188.84 GiB  |  用时 1.00s  |  18.03 GiB/s  |  剩余 9.47s
+02:32:51  +01:32.6  [Engram]   20.7%  完整权重  ·  engram_payload  ·  L1  |  39.00 GiB / 188.84 GiB  |  用时 2.00s  |  19.48 GiB/s  |  剩余 7.69s
+02:32:52  +01:33.6  [Engram]   32.1%  完整权重  ·  engram_payload  ·  L1  |  60.62 GiB / 188.84 GiB  |  用时 3.00s  |  20.18 GiB/s  |  剩余 6.35s
+02:32:53  +01:34.6  [Engram]   44.4%  完整权重  ·  engram_payload  ·  L1  |  83.83 GiB / 188.84 GiB  |  用时 4.01s  |  20.93 GiB/s  |  剩余 5.02s
+02:32:54  +01:35.6  [Engram]   56.3%  完整权重  ·  engram_payload  ·  L14  |  106.30 GiB / 188.84 GiB  |  用时 5.01s  |  21.24 GiB/s  |  剩余 3.89s
+02:32:55  +01:36.7  [Engram]   69.3%  完整权重  ·  engram_payload  ·  L14  |  130.81 GiB / 188.84 GiB  |  用时 6.01s  |  21.76 GiB/s  |  剩余 2.67s
+02:32:56  +01:37.7  [Engram]   81.9%  完整权重  ·  engram_payload  ·  L14  |  154.74 GiB / 188.84 GiB  |  用时 7.01s  |  22.07 GiB/s  |  剩余 1.54s
+02:32:57  +01:38.7  [Engram]   92.1%  完整权重  ·  engram_payload  ·  L14  |  173.90 GiB / 188.84 GiB  |  用时 8.01s  |  21.70 GiB/s  |  剩余 0.69s
+02:32:58  +01:39.7  [Engram]   96.5%  完整权重  ·  engram_payload  ·  L14  |  182.29 GiB / 188.84 GiB  |  用时 9.02s  |  20.20 GiB/s  |  剩余 0.32s
+02:32:58  +01:40.0  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.36s  |  19.56 GiB/s  |  剩余 0.29s
+02:32:59  +01:40.5  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.88s  |  19.11 GiB/s
+02:32:59  +01:40.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.89s，总带宽 19.09 GiB/s。
+02:32:59  +01:40.6  [权重]  正在上传真实权重 ep8_eplb0_t384x48_d128x16（MAP_SHARED-DMA, page_cache=100.0%），共 83 个张量，每卡 43.43 GiB，8 卡合计 347.47 GiB。
+02:33:00  +01:41.4  [权重]    4.0%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 347.47 GiB  |  用时 0.81s  |  17.10 GiB/s  |  剩余 19.50s  |  本阶段 0.77s (17.94 GiB/s)
+02:33:01  +01:42.6  [权重]    4.3%  LM-Head BF16-NZ  |  14.79 GiB / 347.47 GiB  |  用时 2.00s  |  7.41 GiB/s  |  剩余 44.90s
+02:33:01  +01:43.0  [权重]    4.4%  [2/6] LM-Head BF16-NZ (TP=8)  |  15.12 GiB / 347.47 GiB  |  用时 2.44s  |  6.20 GiB/s  |  剩余 53.64s  |  本阶段 1.63s (775.08 MiB/s)
+02:33:02  +01:44.0  [权重]    9.3%  MAP_SHARED-DMA  ·  wo_b  |  32.31 GiB / 347.47 GiB  |  用时 3.44s  |  9.38 GiB/s  |  剩余 33.61s
+02:33:03  +01:45.0  [权重]   14.7%  MAP_SHARED-DMA  ·  wqkv  |  51.18 GiB / 347.47 GiB  |  用时 4.47s  |  11.44 GiB/s  |  剩余 25.90s
+02:33:04  +01:45.6  [权重]   19.2%  [3/6] 目标模型共享权重（40 层）  |  66.72 GiB / 347.47 GiB  |  用时 5.02s  |  13.28 GiB/s  |  剩余 21.13s  |  本阶段 2.58s (19.99 GiB/s)
+02:33:04  +01:46.0  [权重]   20.3%  [4/6] 草稿模型共享权重（3 层）  |  70.60 GiB / 347.47 GiB  |  用时 5.41s  |  13.06 GiB/s  |  剩余 21.21s  |  本阶段 0.38s (10.09 GiB/s)
+02:33:05  +01:46.9  [权重]   20.7%  [6/6] 目标模型门控与偏置（8 卡并行）  |  71.77 GiB / 347.47 GiB  |  用时 6.35s  |  11.30 GiB/s  |  剩余 24.41s  |  本阶段 0.04s (28.63 GiB/s)
+02:33:06  +01:47.9  [权重]   32.8%  MAP_SHARED-DMA  ·  routed_w1  |  114.02 GiB / 347.47 GiB  |  用时 7.36s  |  15.49 GiB/s  |  剩余 15.07s
+02:33:07  +01:48.9  [权重]   44.7%  MAP_SHARED-DMA  ·  routed_w1  |  155.39 GiB / 347.47 GiB  |  用时 8.37s  |  18.56 GiB/s  |  剩余 10.35s
+02:33:08  +01:49.3  [权重]   46.5%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  161.42 GiB / 347.47 GiB  |  用时 8.72s  |  18.50 GiB/s  |  剩余 10.06s  |  本阶段 2.37s (37.83 GiB/s)
+02:33:09  +01:50.3  [权重]   59.3%  MAP_SHARED-DMA  ·  routed_w2  |  205.92 GiB / 347.47 GiB  |  用时 9.73s  |  21.17 GiB/s  |  剩余 6.69s
+02:33:10  +01:51.3  [权重]   71.8%  MAP_SHARED-DMA  ·  routed_w2_scale  |  249.59 GiB / 347.47 GiB  |  用时 10.74s  |  23.24 GiB/s  |  剩余 4.21s
+02:33:10  +01:51.4  [权重]   72.3%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  251.07 GiB / 347.47 GiB  |  用时 10.83s  |  23.19 GiB/s  |  剩余 4.16s  |  本阶段 2.10s (42.61 GiB/s)
+02:33:11  +01:52.4  [权重]   86.1%  MAP_SHARED-DMA  ·  routed_w3  |  299.07 GiB / 347.47 GiB  |  用时 11.83s  |  25.28 GiB/s  |  剩余 1.91s
+02:33:12  +01:53.4  [权重]   97.2%  MAP_SHARED-DMA  ·  routed_w3  |  337.90 GiB / 347.47 GiB  |  用时 12.84s  |  26.32 GiB/s  |  剩余 0.36s
+02:33:12  +01:53.6  [权重]   98.1%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  340.72 GiB / 347.47 GiB  |  用时 13.05s  |  26.10 GiB/s  |  剩余 0.26s  |  本阶段 2.22s (40.30 GiB/s)
+02:33:12  +01:53.8  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  347.47 GiB / 347.47 GiB  |  用时 13.24s  |  26.24 GiB/s  |  本阶段 0.19s (35.99 GiB/s)
+02:33:12  +01:53.8  [权重]  已上传 83 个权重张量（MAP_SHARED-DMA），每卡 43.43 GiB，合计 347.47 GiB，用时 13.24s。总带宽 26.24 GiB/s，每卡 3.28 GiB/s。
+02:33:12  +01:53.9  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+02:33:13  +01:54.7  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+02:33:13  +01:54.7  [显存]  window_cache_pool  ·  0.01 GiB / 卡
+02:33:13  +01:54.7  [显存]  compressed_cache_pool  ·  0.09 GiB / 卡
+02:33:13  +01:54.7  [显存]  index_cache_pool  ·  0.02 GiB / 卡
+02:33:13  +01:54.7  [显存]  index_cache_scale_pool  ·  0.00 GiB / 卡
+02:33:13  +01:54.7  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+02:33:13  +01:54.8  [显存]  draft_window_cache  ·  0.01 GiB / 卡
+02:33:13  +01:54.8  [显存]  每卡权重 43.43 GiB  |  Engram 23.60 GiB  |  KV 缓存 0.13 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 67.27 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 38.14s
+02:33:13  +01:54.8  [会话]  会话就绪，已绑定 144 个参数。
+02:33:13  +01:54.8  [KV 缓存]  正在从 $OUTPUT/snapshots/full_128k_r1 原样恢复 KV 缓存  |  输入 131072 个 token  |  6 个缓存池每卡 0.13 GiB，合计 1.03 GiB。
+02:33:13  +01:54.8  [KV 缓存]  [1/6] 正在解压并校验 window_cache_pool，恢复 0.08 GiB…
+02:33:13  +01:54.9  [KV 缓存]    7.8%  [1/6] window_cache_pool（每卡 0.01 GiB，24 个块通过 CRC32）  |  82.50 MiB / 1.03 GiB  |  用时 0.06s  |  1.34 GiB/s  |  剩余 0.71s  |  本阶段 0.06s
+02:33:13  +01:54.9  [KV 缓存]  [2/6] 正在解压并校验 compressed_cache_pool，恢复 0.71 GiB…
+02:33:14  +01:55.3  [KV 缓存]   76.6%  [2/6] compressed_cache_pool（每卡 0.09 GiB，184 个块通过 CRC32）  |  806.02 MiB / 1.03 GiB  |  用时 0.50s  |  1.57 GiB/s  |  剩余 0.15s  |  本阶段 0.44s
+02:33:14  +01:55.3  [KV 缓存]  [3/6] 正在解压并校验 index_cache_pool，恢复 0.16 GiB…
+02:33:14  +01:55.4  [KV 缓存]   91.8%  [3/6] index_cache_pool（每卡 0.02 GiB，48 个块通过 CRC32）  |  966.80 MiB / 1.03 GiB  |  用时 0.61s  |  1.55 GiB/s  |  剩余 0.05s  |  本阶段 0.11s
+02:33:14  +01:55.4  [KV 缓存]  [4/6] 正在解压并校验 index_cache_scale_pool，恢复 0.01 GiB…
+02:33:14  +01:55.4  [KV 缓存]   92.8%  [4/6] index_cache_scale_pool（每卡 0.00 GiB，8 个块通过 CRC32）  |  976.85 MiB / 1.03 GiB  |  用时 0.62s  |  1.54 GiB/s  |  剩余 0.05s  |  本阶段 0.01s
+02:33:14  +01:55.4  [KV 缓存]  [5/6] 正在解压并校验 state_cache_pool，恢复 0.00 GiB…
+02:33:14  +01:55.4  [KV 缓存]   92.9%  [5/6] state_cache_pool（每卡 0.00 GiB，8 个块通过 CRC32）  |  978.35 MiB / 1.03 GiB  |  用时 0.63s  |  1.52 GiB/s  |  剩余 0.05s  |  本阶段 0.01s
+02:33:14  +01:55.4  [KV 缓存]  [6/6] 正在解压并校验 draft_window_cache，恢复 0.07 GiB…
+02:33:14  +01:55.5  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.01 GiB，24 个块通过 CRC32）  |  1.03 GiB / 1.03 GiB  |  用时 0.67s  |  1.53 GiB/s  |  本阶段 0.04s
+02:33:14  +01:55.5  [KV 缓存]  同步 DSpark 状态、MTP 提议和采样参数…
+02:33:14  +01:55.5  [KV 缓存]  KV 快照与 6 个 DSpark 状态张量已恢复，用时 0.71s，总带宽 1.45 GiB/s，全部通过 CRC32 校验。
+02:33:14  +01:55.5  [输入]  rank 0 / 请求 0 · 问题  请用两句话解释 KV 缓存为什么能加快语言模型的解码速度。
+02:33:14  +01:55.5  [精度]  输入已就绪，开始逐步比对 token、草稿和置信度。
+02:33:14  +01:55.5  [精度]  每步还会核对活跃槽位和四个 MTP 缓冲区。
+02:33:14  +01:56.0  [精度]  首步核对 target_hidden_padded  max_abs_err=0.000e+00 | mean_abs_err=0.000e+00 | cosine_sim=1.00000000
+02:33:14  +01:56.0  [精度]  首步核对 draft_head_hidden  max_abs_err=0.000e+00 | mean_abs_err=0.000e+00 | cosine_sim=1.00000000
+02:33:14  +01:56.0  [输出]  第 1 步 · 新增文本  KV 缓存保存了此前 token
+02:33:14  +01:56.0  [精度]    2.5%  逐位一致  ·  平均接受数 2.750  ·  置信度误差 0.00e+00  |  1/40  |  用时 0.50s  |  剩余 19.62s  |  412.46 ms
+02:33:15  +01:56.2  [输出]  第 3 步 · 新增文本   的键和值张
+02:33:15  +01:56.3  [精度]   10.0%  逐位一致  ·  平均接受数 2.375  ·  置信度误差 0.00e+00  |  4/40  |  用时 0.78s  |  剩余 7.00s  |  35.83 ms
+02:33:15  +01:56.5  [输出]  第 6 步 · 新增文本  量，因此解码新 token 时无需
+02:33:15  +01:56.6  [输出]  第 8 步 · 新增文本  重新计算整个前缀
+02:33:15  +01:56.6  [精度]   20.0%  逐位一致  ·  平均接受数 2.750  ·  置信度误差 0.00e+00  |  8/40  |  用时 1.10s  |  剩余 4.39s  |  27.18 ms
+02:33:15  +01:56.7  [输出]  第 9 步 · 新增文本  的注意力投影
+02:33:15  +01:56.9  [输出]  第 12 步 · 新增文本  ，只需计算当前 token 的查询
+02:33:15  +01:56.9  [精度]   30.0%  逐位一致  ·  平均接受数 3.250  ·  置信度误差 0.00e+00  |  12/40  |  用时 1.40s  |  剩余 3.27s  |  35.47 ms
+02:33:15  +01:57.1  [输出]  第 15 步 · 新增文本  并与缓存中的
+02:33:16  +01:57.2  [精度]   40.0%  逐位一致  ·  平均接受数 1.875  ·  置信度误差 0.00e+00  |  16/40  |  用时 1.71s  |  剩余 2.56s  |  28.38 ms
+02:33:16  +01:57.4  [输出]  第 18 步 · 新增文本  键值做注意力。这样
+02:33:16  +01:57.5  [精度]   50.0%  逐位一致  ·  平均接受数 2.250  ·  置信度误差 0.00e+00  |  20/40  |  用时 2.00s  |  剩余 2.00s  |  28.73 ms
+02:33:16  +01:57.6  [输出]  第 21 步 · 新增文本  每步解码从
+02:33:16  +01:57.8  [输出]  第 24 步 · 新增文本  随上下文长度平方
+02:33:16  +01:57.8  [精度]   60.0%  逐位一致  ·  平均接受数 1.875  ·  置信度误差 0.00e+00  |  24/40  |  用时 2.29s  |  剩余 1.53s  |  25.83 ms
+02:33:16  +01:58.0  [输出]  第 27 步 · 新增文本  增长的计算降为线性读取
+02:33:16  +01:58.1  [精度]   70.0%  逐位一致  ·  平均接受数 2.500  ·  置信度误差 0.00e+00  |  28/40  |  用时 2.60s  |  剩余 1.11s  |  26.14 ms
+02:33:17  +01:58.3  [输出]  第 30 步 · 新增文本  缓存，显著减少
+02:33:17  +01:58.4  [精度]   80.0%  逐位一致  ·  平均接受数 2.500  ·  置信度误差 0.00e+00  |  32/40  |  用时 2.91s  |  剩余 0.73s  |  32.35 ms
+02:33:17  +01:58.5  [输出]  第 33 步 · 新增文本  重复计算和延迟。
+02:33:17  +01:58.7  [精度]   90.0%  逐位一致  ·  平均接受数 2.875  ·  置信度误差 0.00e+00  |  36/40  |  用时 3.22s  |  剩余 0.36s  |  29.14 ms
+02:33:17  +01:59.0  [精度]  100.0%  逐位一致  ·  平均接受数 2.375  ·  置信度误差 0.00e+00  |  40/40  |  用时 3.52s  |  35.02 ms
+02:33:17  +01:59.0  [输出]  rank 0 / 请求 0 · 模型回答 (device-full)  KV 缓存保存了此前 token 的键和值张量，因此解码新 token 时无需重新计算整个前缀的注意力投影，只需计算当前 token 的查询并与缓存中的键值做注意力。这样每步解码从随上下文长度平方增长的计算降为线性读取缓存，显著减少重复计算和延迟。
+02:33:17  +01:59.0  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+02:33:19  +02:00.9  [会话]  会话已关闭，用时 1.89s
+02:33:19  +02:01.0  [报告]  精度记录已保存  $OUTPUT/accuracy/accuracy_result.json
+02:33:19  +02:01.0  [结果]  精度通过  ·  40/40 步通过，40 步逐位一致  ·  含循环状态与 MTP  ·  45.77s
+02:33:19  +02:01.1  [报告]  整理指标口径、测量环境和结果表格。
+02:33:19  +02:01.1  [报告]  JSON 与 Markdown 已保存。
+────────────────────────────────────────────────────────────────────────────────────────
+02:33:19  +02:01.1  [阶段]  本次评测结果  ·  v41_dspark_eval_20261213_023233
+────────────────────────────────────────────────────────────────────────────────────────
+02:33:19  +02:01.1  [结果]  精度通过  ·  40/40 步通过，40 步逐位一致  ·  含循环状态与 MTP
+02:33:19  +02:01.1  [精度]  首步目标隐藏状态最大绝对误差 0.000000e+00
+02:33:19  +02:01.1  [输入]  请用两句话解释 KV 缓存为什么能加快语言模型的解码速度。
+02:33:19  +02:01.1  [输出]  模型回答  KV 缓存保存了此前 token 的键和值张量，因此解码新 token 时无需重新计算整个前缀的注意力投影，只需计算当前 token 的查询并与缓存中的键值做注意力。这样每步解码从随上下文长度平方增长的计算降为线性读取缓存，显著减少重复计算和延迟。
+02:33:19  +02:01.1  [报告]  MARKDOWN  $OUTPUT/v41_dspark_eval_report_20261213_023233.md
+02:33:19  +02:01.1  [报告]  JSON      $OUTPUT/v41_dspark_eval_report_20261213_023233.json
+02:33:19  +02:01.1  [结果]  命令已结束  ·  run  ·  2m01.1s
+终端日志已保存  main/run-zh.log
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:07  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   perf
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:07  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+03:00:07  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+03:00:07  +00:01.1  [环境]  检查源码和编译工具
+03:00:07  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+03:00:07  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+03:00:07  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+03:00:07  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+03:00:07  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+03:00:07  +00:01.4  [版本]  PTOAS           0.80          已匹配
+03:00:07  +00:01.5  [检查]  simpler 原生扩展与源码一致
+03:00:07  +00:01.5  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+03:00:07  +00:01.5  [配置]  共 3 个性能用例，逐项核验输入和编译产物。
+03:00:08  +00:02.4  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:00:08  +00:02.7  [性能]  [1/3] 启动测量  等效 EP64  ·  GB 8  ·  每卡请求 1
+03:00:11  +00:05.0  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:00:11  +00:05.0  [KV 缓存]  规划每卡 1 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:11  +00:05.2  [阶段]  性能测试  ·  等效 EP64  ·  GB 8
+  每卡请求 / 验证行   1 / 4
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:11  +00:05.2  [配置]  测量计划覆盖 80 个请求步，预计接受 280 个 token。
+03:00:11  +00:05.2  [检查]  第二个槽位停用，每轮检查是否意外提交 token。
+03:00:11  +00:05.2  [会话]  正在核验程序入口、工具链和编译选项…
+03:00:11  +00:05.2  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:00:11  +00:05.2  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:00:11  +00:05.2  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:00:11  +00:05.2  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:00:11  +00:05.2  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:00:11  +00:05.3  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:00:14  [会话]  等待下一条进度 3s
+03:00:14  +00:08.3  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 3.03s。
+03:00:14  +00:08.3  [Engram]  初始化 Engram 通信域  ·  device-full
+03:00:14  +00:08.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:00:17  [Engram]  等待下一条进度 3s
+03:00:20  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.15s
+03:00:23  +00:16.9  [Engram]    9.4%  完整权重  ·  engram_payload  ·  L1  |  17.75 GiB / 188.84 GiB  |  用时 1.00s  |  17.75 GiB/s  |  剩余 9.64s
+03:00:24  +00:17.9  [Engram]   20.8%  完整权重  ·  engram_payload  ·  L1  |  39.19 GiB / 188.84 GiB  |  用时 2.00s  |  19.58 GiB/s  |  剩余 7.64s
+03:00:25  +00:18.9  [Engram]   31.6%  完整权重  ·  engram_payload  ·  L1  |  59.62 GiB / 188.84 GiB  |  用时 3.00s  |  19.85 GiB/s  |  剩余 6.51s
+03:00:26  +00:19.9  [Engram]   40.9%  完整权重  ·  engram_payload  ·  L1  |  77.26 GiB / 188.84 GiB  |  用时 4.00s  |  19.29 GiB/s  |  剩余 5.78s
+03:00:27  +00:20.9  [Engram]   51.6%  完整权重  ·  engram_payload  ·  L1  |  97.47 GiB / 188.84 GiB  |  用时 5.01s  |  19.47 GiB/s  |  剩余 4.69s
+03:00:28  +00:21.9  [Engram]   61.8%  完整权重  ·  engram_payload  ·  L14  |  116.74 GiB / 188.84 GiB  |  用时 6.01s  |  19.41 GiB/s  |  剩余 3.71s
+03:00:29  +00:22.9  [Engram]   71.2%  完整权重  ·  engram_payload  ·  L14  |  134.43 GiB / 188.84 GiB  |  用时 7.02s  |  19.16 GiB/s  |  剩余 2.84s
+03:00:30  +00:23.9  [Engram]   78.8%  完整权重  ·  engram_payload  ·  L14  |  148.75 GiB / 188.84 GiB  |  用时 8.02s  |  18.55 GiB/s  |  剩余 2.16s
+03:00:31  +00:24.9  [Engram]   85.3%  完整权重  ·  engram_payload  ·  L14  |  161.01 GiB / 188.84 GiB  |  用时 9.02s  |  17.85 GiB/s  |  剩余 1.56s
+03:00:32  +00:25.9  [Engram]   89.6%  完整权重  ·  engram_payload  ·  L14  |  169.15 GiB / 188.84 GiB  |  用时 10.03s  |  16.87 GiB/s  |  剩余 1.17s
+03:00:33  +00:26.9  [Engram]   90.9%  完整权重  ·  engram_payload  ·  L14  |  171.66 GiB / 188.84 GiB  |  用时 11.04s  |  15.55 GiB/s  |  剩余 1.10s
+03:00:34  +00:28.0  [Engram]   91.4%  完整权重  ·  engram_payload  ·  L14  |  172.54 GiB / 188.84 GiB  |  用时 12.09s  |  14.28 GiB/s  |  剩余 1.14s
+03:00:35  +00:29.0  [Engram]   91.8%  完整权重  ·  engram_payload  ·  L14  |  173.41 GiB / 188.84 GiB  |  用时 13.12s  |  13.22 GiB/s  |  剩余 1.17s
+03:00:36  +00:30.1  [Engram]   92.3%  完整权重  ·  engram_payload  ·  L14  |  174.35 GiB / 188.84 GiB  |  用时 14.15s  |  12.32 GiB/s  |  剩余 1.18s
+03:00:37  +00:31.1  [Engram]   93.2%  完整权重  ·  engram_payload  ·  L14  |  175.91 GiB / 188.84 GiB  |  用时 15.17s  |  11.60 GiB/s  |  剩余 1.11s
+03:00:38  +00:32.1  [Engram]   94.7%  完整权重  ·  engram_payload  ·  L14  |  178.91 GiB / 188.84 GiB  |  用时 16.17s  |  11.06 GiB/s  |  剩余 0.90s
+03:00:39  +00:33.1  [Engram]   96.2%  完整权重  ·  engram_payload  ·  L14  |  181.61 GiB / 188.84 GiB  |  用时 17.17s  |  10.57 GiB/s  |  剩余 0.68s
+03:00:40  +00:34.1  [Engram]   96.6%  完整权重  ·  engram_payload  ·  L14  |  182.36 GiB / 188.84 GiB  |  用时 18.24s  |  10.00 GiB/s  |  剩余 0.65s
+03:00:40  +00:34.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 18.63s  |  9.83 GiB/s  |  剩余 0.58s
+03:00:41  +00:35.0  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 19.14s  |  9.87 GiB/s
+03:00:41  +00:35.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 19.15s，总带宽 9.86 GiB/s。
+03:00:41  +00:35.1  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:00:42  +00:35.9  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.79s  |  17.63 GiB/s  |  剩余 6.01s  |  本阶段 0.75s (18.55 GiB/s)
+03:00:43  +00:36.9  [权重]   17.4%  LM-Head BF16-NZ  |  20.89 GiB / 119.86 GiB  |  用时 1.80s  |  11.61 GiB/s  |  剩余 8.53s
+03:00:43  +00:37.2  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.09s  |  11.36 GiB/s  |  剩余 8.46s  |  本阶段 1.30s (7.57 GiB/s)
+03:00:44  +00:38.2  [权重]   35.2%  MAP_SHARED-DMA  ·  wo_b  |  42.19 GiB / 119.86 GiB  |  用时 3.10s  |  13.62 GiB/s  |  剩余 5.70s
+03:00:45  +00:39.2  [权重]   49.7%  MAP_SHARED-DMA  ·  wqkv  |  59.56 GiB / 119.86 GiB  |  用时 4.12s  |  14.47 GiB/s  |  剩余 4.17s
+03:00:46  +00:39.9  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.78s  |  15.76 GiB/s  |  剩余 2.83s  |  本阶段 2.69s (19.18 GiB/s)
+03:00:46  +00:40.2  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 5.18s  |  15.31 GiB/s  |  剩余 2.65s  |  本阶段 0.39s (9.87 GiB/s)
+03:00:46  +00:40.3  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 5.18s  |  15.29 GiB/s  |  剩余 2.66s  |  本阶段 0.01s (79.60 MiB/s)
+03:00:46  +00:40.5  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.45s  |  14.56 GiB/s  |  剩余 2.78s  |  本阶段 0.01s (22.69 GiB/s)
+03:00:47  +00:40.9  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.87s  |  15.76 GiB/s  |  剩余 1.74s  |  本阶段 0.42s (31.46 GiB/s)
+03:00:47  +00:41.3  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 6.27s  |  16.82 GiB/s  |  剩余 0.85s  |  本阶段 0.41s (32.02 GiB/s)
+03:00:48  +00:41.8  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.70s  |  17.70 GiB/s  |  剩余 0.07s  |  本阶段 0.43s (30.54 GiB/s)
+03:00:48  +00:41.8  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.74s  |  17.78 GiB/s  |  本阶段 0.04s (31.77 GiB/s)
+03:00:48  +00:41.8  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.74s。总带宽 17.78 GiB/s，每卡 2.22 GiB/s。
+03:00:48  +00:41.9  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:00:48  +00:42.6  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:00:48  +00:42.6  [显存]  window_cache_pool  ·  0.01 GiB / 卡
+03:00:48  +00:42.6  [显存]  compressed_cache_pool  ·  0.09 GiB / 卡
+03:00:48  +00:42.6  [显存]  index_cache_pool  ·  0.02 GiB / 卡
+03:00:48  +00:42.6  [显存]  index_cache_scale_pool  ·  0.00 GiB / 卡
+03:00:48  +00:42.6  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:00:48  +00:42.6  [显存]  draft_window_cache  ·  0.00 GiB / 卡
+03:00:48  +00:42.7  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 0.12 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 38.80 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 37.45s
+03:00:48  +00:42.7  [会话]  会话就绪，已绑定 149 个参数。
+03:00:48  +00:42.7  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 1 个请求，全局 8 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 0.12 GiB，合计 0.96 GiB。
+03:00:48  +00:42.7  [KV 缓存]  页分配  |  窗口每层 4 页，每请求 3 页  |  C2A 每源 1029 页，每请求 1028 页  |  C1A 每源 1029 页，每请求 1028 页  |  状态每源 2 页，草稿模型每层 4 页
+03:00:48  +00:42.7  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 82.50 MiB
+03:00:49  +00:42.8  [KV 缓存]    8.4%  [1/6] window_cache_pool（每卡 0.01 GiB，CRC32 通过）  |  82.50 MiB / 984.53 MiB  |  用时 0.10s  |  817.92 MiB/s  |  剩余 1.10s  |  本阶段 0.10s
+03:00:49  +00:42.8  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 723.52 MiB
+03:00:50  +00:43.8  [KV 分块]   94.0%  LZ4 + CRC32  ·  compressed_cache_pool  |  680.00 MiB / 723.52 MiB  |  用时 1.00s  |  679.22 MiB/s  |  剩余 0.06s
+03:00:51  +00:44.8  [KV 缓存]   10.2%  扩展并上传  |  100.57 MiB / 984.53 MiB  |  用时 2.09s  |  48.13 MiB/s  |  剩余 18.37s
+03:00:51  +00:45.5  [KV 缓存]   81.9%  [2/6] compressed_cache_pool（每卡 0.09 GiB，CRC32 通过）  |  806.02 MiB / 984.53 MiB  |  用时 2.87s  |  280.83 MiB/s  |  剩余 0.64s  |  本阶段 2.77s
+03:00:51  +00:45.5  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 160.78 MiB
+03:00:52  +00:46.3  [KV 缓存]   98.2%  [3/6] index_cache_pool（每卡 0.02 GiB，CRC32 通过）  |  966.80 MiB / 984.53 MiB  |  用时 3.66s  |  264.48 MiB/s  |  剩余 0.07s  |  本阶段 0.79s
+03:00:52  +00:46.3  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 10.05 MiB
+03:00:53  +00:47.0  [KV 缓存]   99.2%  [4/6] index_cache_scale_pool（每卡 0.00 GiB，CRC32 通过）  |  976.85 MiB / 984.53 MiB  |  用时 4.38s  |  223.23 MiB/s  |  剩余 0.03s  |  本阶段 0.72s
+03:00:53  +00:47.0  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 1.50 MiB
+03:00:53  +00:47.0  [KV 缓存]   99.4%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  978.35 MiB / 984.53 MiB  |  用时 4.38s  |  223.35 MiB/s  |  剩余 0.03s  |  本阶段 0.00s
+03:00:53  +00:47.0  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 6.19 MiB
+03:00:53  +00:47.1  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.00 GiB，CRC32 通过）  |  984.53 MiB / 984.53 MiB  |  用时 4.39s  |  224.32 MiB/s  |  本阶段 0.01s
+03:00:53  +00:47.2  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 0.12 GiB，合计 0.96 GiB，用时 4.49s，总带宽 0.21 GiB/s。
+03:00:53  +00:47.2  [KV 缓存]  正在为每卡 1 个请求同步扩展后的 DSpark 状态和采样参数。
+03:00:53  +00:47.2  [KV 缓存]  缓存与状态均已就绪，每卡验证 4 个 token。
+03:00:53  +00:47.2  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:00:53  +00:47.6  [预热]  1/3  主机耗时 414.03 ms  ·  接受数 3.500
+03:00:54  +00:47.7  [预热]  2/3  主机耗时 112.69 ms  ·  接受数 3.500
+03:00:54  +00:47.8  [预热]  3/3  主机耗时 91.15 ms  ·  接受数 3.500
+03:00:54  +00:47.8  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:00:54  +00:47.9  [性能]   10.0%  GB8  测量 1/10  |  1/10  |  用时 0.06s  |  剩余 0.52s  |  主机 57.96 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:47.9  [性能]   20.0%  GB8  测量 2/10  |  2/10  |  用时 0.12s  |  剩余 0.48s  |  主机 62.01 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.0  [性能]   30.0%  GB8  测量 3/10  |  3/10  |  用时 0.18s  |  剩余 0.41s  |  主机 56.75 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.0  [性能]   40.0%  GB8  测量 4/10  |  4/10  |  用时 0.23s  |  剩余 0.35s  |  主机 56.37 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.1  [性能]   50.0%  GB8  测量 5/10  |  5/10  |  用时 0.29s  |  剩余 0.29s  |  主机 56.31 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.1  [性能]   60.0%  GB8  测量 6/10  |  6/10  |  用时 0.32s  |  剩余 0.21s  |  主机 25.15 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.2  [性能]   70.0%  GB8  测量 7/10  |  7/10  |  用时 0.37s  |  剩余 0.16s  |  主机 55.54 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.2  [性能]   80.0%  GB8  测量 8/10  |  8/10  |  用时 0.43s  |  剩余 0.11s  |  主机 55.77 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.3  [性能]   90.0%  GB8  测量 9/10  |  9/10  |  用时 0.46s  |  剩余 0.05s  |  主机 33.60 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.3  [性能]  100.0%  GB8  测量 10/10  |  10/10  |  用时 0.49s  |  主机 33.67 ms  ·  接受数 3.500  ·  s=4.00
+03:00:54  +00:48.3  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:00:56  +00:50.0  [会话]  会话已关闭，用时 1.69s
+03:00:56  +00:50.0  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:00:56  +00:50.0  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=12.212  R1=12.161  R2=12.024  R3=13.027  R4=12.006  R5=12.865  R6=11.524  R7=12.386
+03:00:56  +00:50.0  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 11.290 / 13.133 / 13.920 ms
+03:00:56  +00:50.0  [计时]  启动偏差中位数 0.181 ms
+03:00:56  +00:50.0  [汇总]  等效 EP64  GB 8  ·  接受数 3.50000  ·  最快 / 最慢卡 11.524 / 13.027 ms  ·  TPOT 3.7219 ms  ·  八卡 2,149.4 tok/s  ·  aicore_wall_us
+03:00:56  +00:50.4  [报告]  用例结果已写入  $OUTPUT/perf/gb8.json
+03:00:56  +00:50.4  [性能]  [2/3] 启动测量  等效 EP64  ·  GB 16  ·  每卡请求 2
+03:00:59  +00:52.8  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:00:59  +00:52.8  [KV 缓存]  规划每卡 2 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:59  +00:53.0  [阶段]  性能测试  ·  等效 EP64  ·  GB 16
+  每卡请求 / 验证行   2 / 8
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:00:59  +00:53.0  [配置]  测量计划覆盖 160 个请求步，预计接受 560 个 token。
+03:00:59  +00:53.0  [会话]  正在核验程序入口、工具链和编译选项…
+03:00:59  +00:53.0  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:00:59  +00:53.0  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:00:59  +00:53.0  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:00:59  +00:53.0  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:00:59  +00:53.0  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:00:59  +00:53.0  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:01:02  [会话]  等待下一条进度 3s
+03:01:05  [会话]  等待下一条进度 6s  ·  进程 CPU +1.25s
+03:01:05  +00:59.5  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 6.43s。
+03:01:05  +00:59.5  [Engram]  初始化 Engram 通信域  ·  device-full
+03:01:05  +00:59.5  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:01:08  [Engram]  等待下一条进度 3s
+03:01:11  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+03:01:14  +01:07.8  [Engram]    9.4%  完整权重  ·  engram_payload  ·  L1  |  17.69 GiB / 188.84 GiB  |  用时 1.00s  |  17.67 GiB/s  |  剩余 9.68s
+03:01:15  +01:08.8  [Engram]   21.0%  完整权重  ·  engram_payload  ·  L1  |  39.56 GiB / 188.84 GiB  |  用时 2.00s  |  19.77 GiB/s  |  剩余 7.55s
+03:01:16  +01:09.8  [Engram]   32.3%  完整权重  ·  engram_payload  ·  L1  |  61.00 GiB / 188.84 GiB  |  用时 3.00s  |  20.32 GiB/s  |  剩余 6.29s
+03:01:17  +01:10.8  [Engram]   44.3%  完整权重  ·  engram_payload  ·  L1  |  83.69 GiB / 188.84 GiB  |  用时 4.00s  |  20.90 GiB/s  |  剩余 5.03s
+03:01:18  +01:11.8  [Engram]   56.3%  完整权重  ·  engram_payload  ·  L14  |  106.36 GiB / 188.84 GiB  |  用时 5.01s  |  21.25 GiB/s  |  剩余 3.88s
+03:01:19  +01:12.8  [Engram]   68.1%  完整权重  ·  engram_payload  ·  L14  |  128.62 GiB / 188.84 GiB  |  用时 6.01s  |  21.42 GiB/s  |  剩余 2.81s
+03:01:20  +01:13.8  [Engram]   79.6%  完整权重  ·  engram_payload  ·  L14  |  150.38 GiB / 188.84 GiB  |  用时 7.01s  |  21.45 GiB/s  |  剩余 1.79s
+03:01:21  +01:14.8  [Engram]   89.7%  完整权重  ·  engram_payload  ·  L14  |  169.31 GiB / 188.84 GiB  |  用时 8.01s  |  21.13 GiB/s  |  剩余 0.92s
+03:01:22  +01:15.8  [Engram]   95.1%  完整权重  ·  engram_payload  ·  L14  |  179.54 GiB / 188.84 GiB  |  用时 9.01s  |  19.92 GiB/s  |  剩余 0.47s
+03:01:23  +01:16.8  [Engram]   96.7%  完整权重  ·  engram_payload  ·  L14  |  182.54 GiB / 188.84 GiB  |  用时 10.03s  |  18.20 GiB/s  |  剩余 0.35s
+03:01:23  +01:17.1  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 10.28s  |  17.82 GiB/s  |  剩余 0.32s
+03:01:23  +01:17.6  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.83s  |  17.44 GiB/s
+03:01:23  +01:17.6  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.84s，总带宽 17.43 GiB/s。
+03:01:23  +01:17.7  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:01:24  +01:18.5  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.82s  |  16.99 GiB/s  |  剩余 6.24s  |  本阶段 0.78s (17.88 GiB/s)
+03:01:25  +01:19.5  [权重]   16.6%  LM-Head BF16-NZ  |  19.89 GiB / 119.86 GiB  |  用时 1.84s  |  10.82 GiB/s  |  剩余 9.24s
+03:01:26  +01:19.8  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.21s  |  10.76 GiB/s  |  剩余 8.93s  |  本阶段 1.39s (7.09 GiB/s)
+03:01:27  +01:20.9  [权重]   34.4%  MAP_SHARED-DMA  ·  wo_b  |  41.19 GiB / 119.86 GiB  |  用时 3.22s  |  12.78 GiB/s  |  剩余 6.16s
+03:01:28  +01:21.9  [权重]   49.9%  MAP_SHARED-DMA  ·  wqkv  |  59.81 GiB / 119.86 GiB  |  用时 4.25s  |  14.09 GiB/s  |  剩余 4.26s
+03:01:28  +01:22.5  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.88s  |  15.43 GiB/s  |  剩余 2.89s  |  本阶段 2.68s (19.28 GiB/s)
+03:01:29  +01:22.9  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 5.29s  |  14.98 GiB/s  |  剩余 2.71s  |  本阶段 0.40s (9.60 GiB/s)
+03:01:29  +01:22.9  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 5.29s  |  14.96 GiB/s  |  剩余 2.72s  |  本阶段 0.01s (90.34 MiB/s)
+03:01:29  +01:23.2  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.57s  |  14.25 GiB/s  |  剩余 2.84s  |  本阶段 0.01s (23.41 GiB/s)
+03:01:29  +01:23.6  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.96s  |  15.50 GiB/s  |  剩余 1.77s  |  本阶段 0.39s (33.37 GiB/s)
+03:01:30  +01:24.0  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 6.35s  |  16.63 GiB/s  |  剩余 0.86s  |  本阶段 0.38s (34.27 GiB/s)
+03:01:30  +01:24.4  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.73s  |  17.62 GiB/s  |  剩余 0.07s  |  本阶段 0.39s (33.78 GiB/s)
+03:01:30  +01:24.4  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.77s  |  17.72 GiB/s  |  本阶段 0.03s (37.86 GiB/s)
+03:01:30  +01:24.4  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.77s。总带宽 17.72 GiB/s，每卡 2.21 GiB/s。
+03:01:30  +01:24.5  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:01:31  +01:25.3  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:01:31  +01:25.3  [显存]  window_cache_pool  ·  0.02 GiB / 卡
+03:01:31  +01:25.3  [显存]  compressed_cache_pool  ·  0.18 GiB / 卡
+03:01:31  +01:25.3  [显存]  index_cache_pool  ·  0.04 GiB / 卡
+03:01:31  +01:25.3  [显存]  index_cache_scale_pool  ·  0.00 GiB / 卡
+03:01:31  +01:25.3  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:01:31  +01:25.3  [显存]  draft_window_cache  ·  0.00 GiB / 卡
+03:01:31  +01:25.4  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 0.24 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 38.92 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 32.39s
+03:01:31  +01:25.4  [会话]  会话就绪，已绑定 149 个参数。
+03:01:31  +01:25.4  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 2 个请求，全局 16 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 0.24 GiB，合计 1.90 GiB。
+03:01:31  +01:25.4  [KV 缓存]  页分配  |  窗口每层 7 页，每请求 3 页  |  C2A 每源 2057 页，每请求 1028 页  |  C1A 每源 2057 页，每请求 1028 页  |  状态每源 3 页，草稿模型每层 7 页
+03:01:31  +01:25.4  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 144.38 MiB
+03:01:31  +01:25.5  [KV 缓存]    7.4%  [1/6] window_cache_pool（每卡 0.02 GiB，CRC32 通过）  |  144.38 MiB / 1.90 GiB  |  用时 0.12s  |  1.14 GiB/s  |  剩余 1.54s  |  本阶段 0.12s
+03:01:31  +01:25.5  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 1.41 GiB
+03:01:32  +01:26.5  [KV 缓存]   48.3%  扩展并上传  |  939.80 MiB / 1.90 GiB  |  用时 1.13s  |  832.74 MiB/s  |  剩余 1.21s
+03:01:33  +01:26.8  [KV 缓存]   81.8%  [2/6] compressed_cache_pool（每卡 0.18 GiB，CRC32 通过）  |  1.55 GiB / 1.90 GiB  |  用时 1.46s  |  1.06 GiB/s  |  剩余 0.33s  |  本阶段 1.34s
+03:01:33  +01:26.8  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 321.41 MiB
+03:01:34  +01:27.9  [KV 缓存]   95.4%  扩展并上传  |  1.81 GiB / 1.90 GiB  |  用时 2.51s  |  740.73 MiB/s  |  剩余 0.12s
+03:01:34  +01:27.9  [KV 缓存]   98.3%  [3/6] index_cache_pool（每卡 0.04 GiB，CRC32 通过）  |  1.87 GiB / 1.90 GiB  |  用时 2.55s  |  750.32 MiB/s  |  剩余 0.04s  |  本阶段 1.09s
+03:01:34  +01:27.9  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 20.09 MiB
+03:01:35  +01:28.9  [KV 缓存]   99.2%  扩展并上传  |  1.88 GiB / 1.90 GiB  |  用时 3.55s  |  543.81 MiB/s  |  剩余 0.03s
+03:01:35  +01:28.9  [KV 缓存]   99.3%  [4/6] index_cache_scale_pool（每卡 0.00 GiB，CRC32 通过）  |  1.89 GiB / 1.90 GiB  |  用时 3.56s  |  543.21 MiB/s  |  剩余 0.02s  |  本阶段 1.01s
+03:01:35  +01:28.9  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 2.25 MiB
+03:01:35  +01:28.9  [KV 缓存]   99.4%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  1.89 GiB / 1.90 GiB  |  用时 3.56s  |  543.32 MiB/s  |  剩余 0.02s  |  本阶段 0.00s
+03:01:35  +01:28.9  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 10.83 MiB
+03:01:35  +01:28.9  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.00 GiB，CRC32 通过）  |  1.90 GiB / 1.90 GiB  |  用时 3.57s  |  545.18 MiB/s  |  本阶段 0.01s
+03:01:35  +01:29.1  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 0.24 GiB，合计 1.90 GiB，用时 3.68s，总带宽 0.52 GiB/s。
+03:01:35  +01:29.1  [KV 缓存]  正在为每卡 2 个请求同步扩展后的 DSpark 状态和采样参数。
+03:01:35  +01:29.1  [KV 缓存]  缓存与状态均已就绪，每卡验证 8 个 token。
+03:01:35  +01:29.1  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:01:35  +01:29.5  [预热]  1/3  主机耗时 414.26 ms  ·  接受数 3.500
+03:01:35  +01:29.6  [预热]  2/3  主机耗时 111.63 ms  ·  接受数 3.500
+03:01:36  +01:29.7  [预热]  3/3  主机耗时 95.05 ms  ·  接受数 3.500
+03:01:36  +01:29.7  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:01:36  +01:29.8  [性能]   10.0%  GB16  测量 1/10  |  1/10  |  用时 0.07s  |  剩余 0.62s  |  主机 68.27 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:29.8  [性能]   20.0%  GB16  测量 2/10  |  2/10  |  用时 0.13s  |  剩余 0.50s  |  主机 56.49 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:29.9  [性能]   30.0%  GB16  测量 3/10  |  3/10  |  用时 0.16s  |  剩余 0.37s  |  主机 32.83 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:29.9  [性能]   40.0%  GB16  测量 4/10  |  4/10  |  用时 0.21s  |  剩余 0.32s  |  主机 56.27 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.0  [性能]   50.0%  GB16  测量 5/10  |  5/10  |  用时 0.27s  |  剩余 0.27s  |  主机 56.34 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.0  [性能]   60.0%  GB16  测量 6/10  |  6/10  |  用时 0.33s  |  剩余 0.22s  |  主机 55.53 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.1  [性能]   70.0%  GB16  测量 7/10  |  7/10  |  用时 0.36s  |  剩余 0.15s  |  主机 33.67 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.1  [性能]   80.0%  GB16  测量 8/10  |  8/10  |  用时 0.39s  |  剩余 0.10s  |  主机 24.71 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.1  [性能]   90.0%  GB16  测量 9/10  |  9/10  |  用时 0.41s  |  剩余 0.05s  |  主机 24.63 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.1  [性能]  100.0%  GB16  测量 10/10  |  10/10  |  用时 0.44s  |  主机 24.65 ms  ·  接受数 3.500  ·  s=4.00
+03:01:36  +01:30.1  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:01:37  +01:31.7  [会话]  会话已关闭，用时 1.52s
+03:01:37  +01:31.7  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:01:38  +01:31.7  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=12.366  R1=11.568  R2=11.258  R3=11.177  R4=11.130  R5=11.313  R6=11.282  R7=10.639
+03:01:38  +01:31.7  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 10.937 / 12.379 / 14.302 ms
+03:01:38  +01:31.7  [计时]  启动偏差中位数 0.169 ms
+03:01:38  +01:31.7  [汇总]  等效 EP64  GB 16  ·  接受数 3.50000  ·  最快 / 最慢卡 10.639 / 12.366 ms  ·  TPOT 3.5332 ms  ·  八卡 4,528.5 tok/s  ·  aicore_wall_us
+03:01:38  +01:32.2  [报告]  用例结果已写入  $OUTPUT/perf/gb16.json
+03:01:38  +01:32.2  [性能]  [3/3] 启动测量  等效 EP64  ·  GB 32  ·  每卡请求 4
+03:01:40  +01:34.6  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:01:40  +01:34.6  [KV 缓存]  规划每卡 4 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:01:41  +01:34.8  [阶段]  性能测试  ·  等效 EP64  ·  GB 32
+  每卡请求 / 验证行   4 / 16
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb32_rb4_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:01:41  +01:34.8  [配置]  测量计划覆盖 320 个请求步，预计接受 1120 个 token。
+03:01:41  +01:34.8  [会话]  正在核验程序入口、工具链和编译选项…
+03:01:41  +01:34.8  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:01:41  +01:34.8  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:01:41  +01:34.8  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:01:41  +01:34.8  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb32_rb4_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:01:41  +01:34.8  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:01:41  +01:34.8  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:01:44  [会话]  等待下一条进度 3s
+03:01:47  [会话]  等待下一条进度 6s  ·  进程 CPU +6.67s
+03:01:47  +01:40.9  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 6.12s。
+03:01:47  +01:40.9  [Engram]  初始化 Engram 通信域  ·  device-full
+03:01:47  +01:41.0  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:01:50  [Engram]  等待下一条进度 3s
+03:01:53  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+03:01:55  +01:49.3  [Engram]    9.8%  完整权重  ·  engram_payload  ·  L1  |  18.50 GiB / 188.84 GiB  |  用时 1.00s  |  18.49 GiB/s  |  剩余 9.21s
+03:01:56  +01:50.3  [Engram]   21.6%  完整权重  ·  engram_payload  ·  L1  |  40.88 GiB / 188.84 GiB  |  用时 2.00s  |  20.39 GiB/s  |  剩余 7.26s
+03:01:57  +01:51.3  [Engram]   33.3%  完整权重  ·  engram_payload  ·  L1  |  62.94 GiB / 188.84 GiB  |  用时 3.00s  |  20.94 GiB/s  |  剩余 6.01s
+03:01:58  +01:52.3  [Engram]   45.8%  完整权重  ·  engram_payload  ·  L1  |  86.52 GiB / 188.84 GiB  |  用时 4.01s  |  21.57 GiB/s  |  剩余 4.74s
+03:01:59  +01:53.3  [Engram]   58.1%  完整权重  ·  engram_payload  ·  L14  |  109.74 GiB / 188.84 GiB  |  用时 5.01s  |  21.89 GiB/s  |  剩余 3.61s
+03:02:00  +01:54.3  [Engram]   70.7%  完整权重  ·  engram_payload  ·  L14  |  133.49 GiB / 188.84 GiB  |  用时 6.01s  |  22.20 GiB/s  |  剩余 2.49s
+03:02:01  +01:55.3  [Engram]   82.7%  完整权重  ·  engram_payload  ·  L14  |  156.13 GiB / 188.84 GiB  |  用时 7.02s  |  22.25 GiB/s  |  剩余 1.47s
+03:02:02  +01:56.3  [Engram]   91.8%  完整权重  ·  engram_payload  ·  L14  |  173.34 GiB / 188.84 GiB  |  用时 8.03s  |  21.58 GiB/s  |  剩余 0.72s
+03:02:03  +01:57.3  [Engram]   96.0%  完整权重  ·  engram_payload  ·  L14  |  181.29 GiB / 188.84 GiB  |  用时 9.03s  |  20.07 GiB/s  |  剩余 0.38s
+03:02:04  +01:57.9  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.56s  |  19.15 GiB/s  |  剩余 0.30s
+03:02:04  +01:58.5  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.16s  |  18.58 GiB/s
+03:02:04  +01:58.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.17s，总带宽 18.57 GiB/s。
+03:02:04  +01:58.5  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:02:05  +01:59.2  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.76s  |  18.28 GiB/s  |  剩余 5.80s  |  本阶段 0.72s (19.26 GiB/s)
+03:02:06  +02:00.3  [权重]   17.4%  LM-Head BF16-NZ  |  20.89 GiB / 119.86 GiB  |  用时 1.81s  |  11.57 GiB/s  |  剩余 8.56s
+03:02:06  +02:00.6  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.13s  |  11.14 GiB/s  |  剩余 8.62s  |  本阶段 1.37s (7.19 GiB/s)
+03:02:07  +02:01.6  [权重]   37.3%  MAP_SHARED-DMA  ·  wo_b  |  44.75 GiB / 119.86 GiB  |  用时 3.14s  |  14.27 GiB/s  |  剩余 5.26s
+03:02:08  +02:02.6  [权重]   54.7%  MAP_SHARED-DMA  ·  wqkv  |  65.56 GiB / 119.86 GiB  |  用时 4.15s  |  15.82 GiB/s  |  剩余 3.43s
+03:02:09  +02:03.0  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.54s  |  16.60 GiB/s  |  剩余 2.68s  |  本阶段 2.41s (21.44 GiB/s)
+03:02:09  +02:03.4  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 4.92s  |  16.11 GiB/s  |  剩余 2.52s  |  本阶段 0.38s (10.26 GiB/s)
+03:02:09  +02:03.4  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 4.92s  |  16.10 GiB/s  |  剩余 2.52s  |  本阶段 0.01s (95.56 MiB/s)
+03:02:10  +02:03.7  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.19s  |  15.28 GiB/s  |  剩余 2.65s  |  本阶段 0.01s (25.60 GiB/s)
+03:02:10  +02:04.0  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.52s  |  16.73 GiB/s  |  剩余 1.64s  |  本阶段 0.33s (39.45 GiB/s)
+03:02:10  +02:04.3  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 5.86s  |  18.01 GiB/s  |  剩余 0.80s  |  本阶段 0.33s (39.16 GiB/s)
+03:02:11  +02:04.7  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.20s  |  19.14 GiB/s  |  剩余 0.07s  |  本阶段 0.34s (38.73 GiB/s)
+03:02:11  +02:04.7  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.23s  |  19.24 GiB/s  |  本阶段 0.03s (38.94 GiB/s)
+03:02:11  +02:04.7  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.23s。总带宽 19.24 GiB/s，每卡 2.41 GiB/s。
+03:02:11  +02:04.8  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:02:11  +02:05.5  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:02:11  +02:05.5  [显存]  window_cache_pool  ·  0.03 GiB / 卡
+03:02:11  +02:05.6  [显存]  compressed_cache_pool  ·  0.35 GiB / 卡
+03:02:11  +02:05.6  [显存]  index_cache_pool  ·  0.08 GiB / 卡
+03:02:11  +02:05.6  [显存]  index_cache_scale_pool  ·  0.00 GiB / 卡
+03:02:11  +02:05.6  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:02:11  +02:05.6  [显存]  draft_window_cache  ·  0.00 GiB / 卡
+03:02:11  +02:05.6  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 0.47 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 39.16 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 30.85s
+03:02:11  +02:05.6  [会话]  会话就绪，已绑定 149 个参数。
+03:02:11  +02:05.6  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 4 个请求，全局 32 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 0.47 GiB，合计 3.78 GiB。
+03:02:11  +02:05.6  [KV 缓存]  页分配  |  窗口每层 13 页，每请求 3 页  |  C2A 每源 4113 页，每请求 1028 页  |  C1A 每源 4113 页，每请求 1028 页  |  状态每源 5 页，草稿模型每层 13 页
+03:02:11  +02:05.6  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 268.12 MiB
+03:02:12  +02:05.8  [KV 缓存]    6.9%  [1/6] window_cache_pool（每卡 0.03 GiB，CRC32 通过）  |  268.12 MiB / 3.78 GiB  |  用时 0.20s  |  1.30 GiB/s  |  剩余 2.70s  |  本阶段 0.20s
+03:02:12  +02:05.8  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 2.82 GiB
+03:02:13  +02:06.9  [KV 缓存]   22.8%  扩展并上传  |  882.66 MiB / 3.78 GiB  |  用时 1.26s  |  699.95 MiB/s  |  剩余 4.26s
+03:02:14  +02:07.9  [KV 缓存]   42.0%  扩展并上传  |  1.59 GiB / 3.78 GiB  |  用时 2.28s  |  712.51 MiB/s  |  剩余 3.15s
+03:02:15  +02:09.0  [KV 缓存]   76.1%  扩展并上传  |  2.87 GiB / 3.78 GiB  |  用时 3.36s  |  875.90 MiB/s  |  剩余 1.05s
+03:02:15  +02:09.1  [KV 缓存]   81.7%  [2/6] compressed_cache_pool（每卡 0.35 GiB，CRC32 通过）  |  3.09 GiB / 3.78 GiB  |  用时 3.43s  |  921.14 MiB/s  |  剩余 0.77s  |  本阶段 3.23s
+03:02:15  +02:09.1  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 642.66 MiB
+03:02:16  +02:10.1  [KV 缓存]   86.0%  扩展并上传  |  3.25 GiB / 3.78 GiB  |  用时 4.47s  |  744.18 MiB/s  |  剩余 0.73s
+03:02:17  +02:11.2  [KV 缓存]   91.0%  扩展并上传  |  3.44 GiB / 3.78 GiB  |  用时 5.52s  |  637.31 MiB/s  |  剩余 0.55s
+03:02:18  +02:12.0  [KV 缓存]   98.3%  [3/6] index_cache_pool（每卡 0.08 GiB，CRC32 通过）  |  3.71 GiB / 3.78 GiB  |  用时 6.33s  |  601.11 MiB/s  |  剩余 0.11s  |  本阶段 2.90s
+03:02:18  +02:12.0  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 40.17 MiB
+03:02:19  +02:13.1  [KV 缓存]   98.6%  扩展并上传  |  3.72 GiB / 3.78 GiB  |  用时 7.45s  |  511.95 MiB/s  |  剩余 0.10s
+03:02:20  +02:14.2  [KV 缓存]   98.9%  扩展并上传  |  3.74 GiB / 3.78 GiB  |  用时 8.55s  |  447.35 MiB/s  |  剩余 0.09s
+03:02:21  +02:15.0  [KV 缓存]   99.4%  [4/6] index_cache_scale_pool（每卡 0.00 GiB，CRC32 通过）  |  3.75 GiB / 3.78 GiB  |  用时 9.36s  |  410.65 MiB/s  |  剩余 0.06s  |  本阶段 3.03s
+03:02:21  +02:15.0  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 3.75 MiB
+03:02:21  +02:15.0  [KV 缓存]   99.5%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  3.76 GiB / 3.78 GiB  |  用时 9.36s  |  410.81 MiB/s  |  剩余 0.05s  |  本阶段 0.01s
+03:02:21  +02:15.0  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 20.11 MiB
+03:02:21  +02:15.0  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.00 GiB，CRC32 通过）  |  3.78 GiB / 3.78 GiB  |  用时 9.38s  |  412.29 MiB/s  |  本阶段 0.02s
+03:02:21  +02:15.1  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 0.47 GiB，合计 3.78 GiB，用时 9.48s，总带宽 0.40 GiB/s。
+03:02:21  +02:15.1  [KV 缓存]  正在为每卡 4 个请求同步扩展后的 DSpark 状态和采样参数。
+03:02:21  +02:15.1  [KV 缓存]  缓存与状态均已就绪，每卡验证 16 个 token。
+03:02:21  +02:15.1  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:02:21  +02:15.5  [预热]  1/3  主机耗时 404.57 ms  ·  接受数 3.500
+03:02:21  +02:15.7  [预热]  2/3  主机耗时 113.01 ms  ·  接受数 3.500
+03:02:22  +02:15.7  [预热]  3/3  主机耗时 65.94 ms  ·  接受数 3.500
+03:02:22  +02:15.7  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:02:22  +02:15.8  [性能]   10.0%  GB32  测量 1/10  |  1/10  |  用时 0.07s  |  剩余 0.59s  |  主机 65.96 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:15.9  [性能]   20.0%  GB32  测量 2/10  |  2/10  |  用时 0.13s  |  剩余 0.53s  |  主机 65.67 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:15.9  [性能]   30.0%  GB32  测量 3/10  |  3/10  |  用时 0.16s  |  剩余 0.37s  |  主机 25.01 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:15.9  [性能]   40.0%  GB32  测量 4/10  |  4/10  |  用时 0.21s  |  剩余 0.32s  |  主机 56.70 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.0  [性能]   50.0%  GB32  测量 5/10  |  5/10  |  用时 0.27s  |  剩余 0.27s  |  主机 56.86 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.1  [性能]   60.0%  GB32  测量 6/10  |  6/10  |  用时 0.33s  |  剩余 0.22s  |  主机 57.28 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.1  [性能]   70.0%  GB32  测量 7/10  |  7/10  |  用时 0.35s  |  剩余 0.15s  |  主机 24.94 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.1  [性能]   80.0%  GB32  测量 8/10  |  8/10  |  用时 0.41s  |  剩余 0.10s  |  主机 56.63 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.2  [性能]   90.0%  GB32  测量 9/10  |  9/10  |  用时 0.47s  |  剩余 0.05s  |  主机 56.94 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.2  [性能]  100.0%  GB32  测量 10/10  |  10/10  |  用时 0.49s  |  主机 24.61 ms  ·  接受数 3.500  ·  s=4.00
+03:02:22  +02:16.2  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:02:24  +02:17.8  [会话]  会话已关闭，用时 1.60s
+03:02:24  +02:17.8  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:02:24  +02:17.9  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=12.238  R1=12.533  R2=13.514  R3=13.478  R4=13.141  R5=13.238  R6=12.843  R7=11.986
+03:02:24  +02:17.9  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 11.217 / 13.519 / 14.482 ms
+03:02:24  +02:17.9  [计时]  启动偏差中位数 0.155 ms
+03:02:24  +02:17.9  [汇总]  等效 EP64  GB 32  ·  接受数 3.50000  ·  最快 / 最慢卡 11.986 / 13.514 ms  ·  TPOT 3.8612 ms  ·  八卡 8,287.6 tok/s  ·  aicore_wall_us
+03:02:24  +02:18.2  [报告]  用例结果已写入  $OUTPUT/perf/gb32.json
+03:02:24  +02:18.2  [结果]  命令已结束  ·  perf  ·  2m18.2s
+终端日志已保存  main/run-zh.log
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:02  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   perf
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:02  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+03:03:02  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+03:03:02  +00:01.1  [环境]  检查源码和编译工具
+03:03:02  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+03:03:02  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+03:03:02  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+03:03:02  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+03:03:02  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+03:03:02  +00:01.4  [版本]  PTOAS           0.80          已匹配
+03:03:02  +00:01.6  [检查]  simpler 原生扩展与源码一致
+03:03:02  +00:01.6  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+03:03:02  +00:01.6  [配置]  共 3 个性能用例，逐项核验输入和编译产物。
+03:03:03  +00:02.4  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:03:04  +00:02.7  [性能]  [1/3] 启动测量  等效 EP64  ·  GB 64  ·  每卡请求 8
+03:03:06  +00:05.1  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:03:06  +00:05.1  [KV 缓存]  规划每卡 8 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:06  +00:05.3  [阶段]  性能测试  ·  等效 EP64  ·  GB 64
+  每卡请求 / 验证行   8 / 32
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:06  +00:05.3  [配置]  测量计划覆盖 640 个请求步，预计接受 2240 个 token。
+03:03:06  +00:05.3  [会话]  正在核验程序入口、工具链和编译选项…
+03:03:06  +00:05.3  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:03:06  +00:05.3  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:03:06  +00:05.3  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:03:06  +00:05.3  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:03:06  +00:05.3  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:03:06  +00:05.3  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:03:08  +00:07.3  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 1.94s。
+03:03:08  +00:07.3  [Engram]  初始化 Engram 通信域  ·  device-full
+03:03:08  +00:07.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:03:11  [Engram]  等待下一条进度 3s
+03:03:14  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.12s
+03:03:16  +00:15.1  [Engram]   10.7%  完整权重  ·  engram_payload  ·  L1  |  20.12 GiB / 188.84 GiB  |  用时 1.00s  |  20.03 GiB/s  |  剩余 8.42s
+03:03:17  +00:16.1  [Engram]   21.9%  完整权重  ·  engram_payload  ·  L1  |  41.31 GiB / 188.84 GiB  |  用时 2.01s  |  20.57 GiB/s  |  剩余 7.17s
+03:03:18  +00:17.1  [Engram]   32.6%  完整权重  ·  engram_payload  ·  L1  |  61.56 GiB / 188.84 GiB  |  用时 3.01s  |  20.44 GiB/s  |  剩余 6.23s
+03:03:19  +00:18.1  [Engram]   43.3%  完整权重  ·  engram_payload  ·  L1  |  81.69 GiB / 188.84 GiB  |  用时 4.01s  |  20.35 GiB/s  |  剩余 5.26s
+03:03:20  +00:19.1  [Engram]   53.7%  完整权重  ·  engram_payload  ·  L14  |  101.37 GiB / 188.84 GiB  |  用时 5.02s  |  20.20 GiB/s  |  剩余 4.33s
+03:03:21  +00:20.1  [Engram]   64.3%  完整权重  ·  engram_payload  ·  L14  |  121.43 GiB / 188.84 GiB  |  用时 6.02s  |  20.17 GiB/s  |  剩余 3.34s
+03:03:22  +00:21.1  [Engram]   75.0%  完整权重  ·  engram_payload  ·  L14  |  141.62 GiB / 188.84 GiB  |  用时 7.03s  |  20.16 GiB/s  |  剩余 2.34s
+03:03:23  +00:22.1  [Engram]   85.8%  完整权重  ·  engram_payload  ·  L14  |  161.93 GiB / 188.84 GiB  |  用时 8.03s  |  20.18 GiB/s  |  剩余 1.33s
+03:03:24  +00:23.1  [Engram]   95.5%  完整权重  ·  engram_payload  ·  L14  |  180.27 GiB / 188.84 GiB  |  用时 9.04s  |  19.95 GiB/s  |  剩余 0.43s
+03:03:24  +00:23.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.42s  |  19.44 GiB/s  |  剩余 0.29s
+03:03:25  +00:24.0  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.99s  |  18.90 GiB/s
+03:03:25  +00:24.0  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.00s，总带宽 18.89 GiB/s。
+03:03:25  +00:24.1  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:03:26  +00:24.8  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.69s  |  20.18 GiB/s  |  剩余 5.25s  |  本阶段 0.65s (21.36 GiB/s)
+03:03:27  +00:25.8  [权重]   16.6%  LM-Head BF16-NZ  |  19.89 GiB / 119.86 GiB  |  用时 1.73s  |  11.52 GiB/s  |  剩余 8.68s
+03:03:27  +00:26.2  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.10s  |  11.33 GiB/s  |  剩余 8.48s  |  本阶段 1.41s (7.00 GiB/s)
+03:03:28  +00:27.2  [权重]   37.9%  MAP_SHARED-DMA  ·  wo_b  |  45.44 GiB / 119.86 GiB  |  用时 3.10s  |  14.64 GiB/s  |  剩余 5.08s
+03:03:29  +00:28.2  [权重]   54.9%  MAP_SHARED-DMA  ·  wqkv  |  65.81 GiB / 119.86 GiB  |  用时 4.11s  |  16.02 GiB/s  |  剩余 3.37s
+03:03:29  +00:28.6  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.50s  |  16.73 GiB/s  |  剩余 2.66s  |  本阶段 2.41s (21.43 GiB/s)
+03:03:30  +00:29.0  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 4.89s  |  16.21 GiB/s  |  剩余 2.51s  |  本阶段 0.38s (10.11 GiB/s)
+03:03:30  +00:29.0  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 4.89s  |  16.19 GiB/s  |  剩余 2.51s  |  本阶段 0.01s (95.12 MiB/s)
+03:03:30  +00:29.2  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.17s  |  15.34 GiB/s  |  剩余 2.64s  |  本阶段 0.01s (24.47 GiB/s)
+03:03:31  +00:29.6  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.58s  |  16.56 GiB/s  |  剩余 1.66s  |  本阶段 0.41s (31.92 GiB/s)
+03:03:31  +00:30.0  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 5.98s  |  17.65 GiB/s  |  剩余 0.81s  |  本阶段 0.40s (33.09 GiB/s)
+03:03:31  +00:30.4  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.37s  |  18.62 GiB/s  |  剩余 0.07s  |  本阶段 0.39s (33.43 GiB/s)
+03:03:31  +00:30.5  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.41s  |  18.71 GiB/s  |  本阶段 0.03s (36.45 GiB/s)
+03:03:31  +00:30.5  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.41s。总带宽 18.71 GiB/s，每卡 2.34 GiB/s。
+03:03:31  +00:30.5  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:03:32  +00:31.3  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:03:32  +00:31.3  [显存]  window_cache_pool  ·  0.06 GiB / 卡
+03:03:32  +00:31.3  [显存]  compressed_cache_pool  ·  0.71 GiB / 卡
+03:03:32  +00:31.3  [显存]  index_cache_pool  ·  0.16 GiB / 卡
+03:03:32  +00:31.3  [显存]  index_cache_scale_pool  ·  0.01 GiB / 卡
+03:03:32  +00:31.3  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:03:32  +00:31.4  [显存]  draft_window_cache  ·  0.00 GiB / 卡
+03:03:32  +00:31.4  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 0.94 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 39.63 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 26.11s
+03:03:32  +00:31.4  [会话]  会话就绪，已绑定 149 个参数。
+03:03:32  +00:31.4  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 8 个请求，全局 64 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 0.94 GiB，合计 7.53 GiB。
+03:03:32  +00:31.4  [KV 缓存]  页分配  |  窗口每层 25 页，每请求 3 页  |  C2A 每源 8225 页，每请求 1028 页  |  C1A 每源 8225 页，每请求 1028 页  |  状态每源 9 页，草稿模型每层 25 页
+03:03:32  +00:31.4  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 515.62 MiB
+03:03:33  +00:31.7  [KV 缓存]    6.7%  [1/6] window_cache_pool（每卡 0.06 GiB，CRC32 通过）  |  515.62 MiB / 7.53 GiB  |  用时 0.32s  |  1.55 GiB/s  |  剩余 4.53s  |  本阶段 0.32s
+03:03:33  +00:31.7  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 5.65 GiB
+03:03:34  +00:32.8  [KV 缓存]   14.7%  扩展并上传  |  1.10 GiB / 7.53 GiB  |  用时 1.36s  |  832.55 MiB/s  |  剩余 7.90s
+03:03:35  +00:33.8  [KV 缓存]   24.0%  扩展并上传  |  1.81 GiB / 7.53 GiB  |  用时 2.36s  |  785.17 MiB/s  |  剩余 7.46s
+03:03:36  +00:34.8  [KV 缓存]   33.6%  扩展并上传  |  2.53 GiB / 7.53 GiB  |  用时 3.37s  |  768.96 MiB/s  |  剩余 6.65s
+03:03:37  +00:35.8  [KV 缓存]   43.5%  扩展并上传  |  3.27 GiB / 7.53 GiB  |  用时 4.44s  |  755.77 MiB/s  |  剩余 5.76s
+03:03:38  +00:36.9  [KV 缓存]   54.5%  扩展并上传  |  4.10 GiB / 7.53 GiB  |  用时 5.51s  |  762.74 MiB/s  |  剩余 4.60s
+03:03:39  +00:37.9  [KV 缓存]   73.7%  扩展并上传  |  5.55 GiB / 7.53 GiB  |  用时 6.53s  |  870.16 MiB/s  |  剩余 2.33s
+03:03:39  +00:38.3  [KV 缓存]   81.7%  [2/6] compressed_cache_pool（每卡 0.71 GiB，CRC32 通过）  |  6.15 GiB / 7.53 GiB  |  用时 6.86s  |  918.08 MiB/s  |  剩余 1.54s  |  本阶段 6.54s
+03:03:39  +00:38.3  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 1.26 GiB
+03:03:40  +00:39.3  [KV 缓存]   83.8%  扩展并上传  |  6.31 GiB / 7.53 GiB  |  用时 7.91s  |  817.56 MiB/s  |  剩余 1.52s
+03:03:41  +00:40.3  [KV 缓存]   86.3%  扩展并上传  |  6.50 GiB / 7.53 GiB  |  用时 8.91s  |  746.72 MiB/s  |  剩余 1.41s
+03:03:42  +00:41.3  [KV 缓存]   88.6%  扩展并上传  |  6.67 GiB / 7.53 GiB  |  用时 9.92s  |  688.23 MiB/s  |  剩余 1.28s
+03:03:43  +00:42.4  [KV 缓存]   91.0%  扩展并上传  |  6.85 GiB / 7.53 GiB  |  用时 10.99s  |  638.39 MiB/s  |  剩余 1.09s
+03:03:44  +00:43.4  [KV 缓存]   95.1%  扩展并上传  |  7.16 GiB / 7.53 GiB  |  用时 12.02s  |  610.05 MiB/s  |  剩余 0.61s
+03:03:45  +00:44.0  [KV 缓存]   98.4%  [3/6] index_cache_pool（每卡 0.16 GiB，CRC32 通过）  |  7.41 GiB / 7.53 GiB  |  用时 12.60s  |  601.70 MiB/s  |  剩余 0.21s  |  本阶段 5.74s
+03:03:45  +00:44.0  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 80.32 MiB
+03:03:46  +00:45.0  [KV 缓存]   98.5%  扩展并上传  |  7.42 GiB / 7.53 GiB  |  用时 13.62s  |  557.52 MiB/s  |  剩余 0.21s
+03:03:47  +00:46.1  [KV 缓存]   98.7%  扩展并上传  |  7.43 GiB / 7.53 GiB  |  用时 14.65s  |  519.07 MiB/s  |  剩余 0.20s
+03:03:48  +00:47.1  [KV 缓存]   98.8%  扩展并上传  |  7.44 GiB / 7.53 GiB  |  用时 15.67s  |  486.26 MiB/s  |  剩余 0.19s
+03:03:49  +00:48.1  [KV 缓存]   98.9%  扩展并上传  |  7.45 GiB / 7.53 GiB  |  用时 16.70s  |  456.93 MiB/s  |  剩余 0.18s
+03:03:50  +00:49.1  [KV 缓存]   99.2%  扩展并上传  |  7.47 GiB / 7.53 GiB  |  用时 17.70s  |  431.95 MiB/s  |  剩余 0.14s
+03:03:51  +00:49.8  [KV 缓存]   99.4%  [4/6] index_cache_scale_pool（每卡 0.01 GiB，CRC32 通过）  |  7.48 GiB / 7.53 GiB  |  用时 18.36s  |  417.43 MiB/s  |  剩余 0.11s  |  本阶段 5.76s
+03:03:51  +00:49.8  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 6.75 MiB
+03:03:51  +00:49.8  [KV 缓存]   99.5%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  7.49 GiB / 7.53 GiB  |  用时 18.37s  |  417.62 MiB/s  |  剩余 0.09s  |  本阶段 0.01s
+03:03:51  +00:49.8  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 38.67 MiB
+03:03:51  +00:49.8  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.00 GiB，CRC32 通过）  |  7.53 GiB / 7.53 GiB  |  用时 18.39s  |  419.16 MiB/s  |  本阶段 0.02s
+03:03:51  +00:49.9  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 0.94 GiB，合计 7.53 GiB，用时 18.51s，总带宽 0.41 GiB/s。
+03:03:51  +00:49.9  [KV 缓存]  正在为每卡 8 个请求同步扩展后的 DSpark 状态和采样参数。
+03:03:51  +00:49.9  [KV 缓存]  缓存与状态均已就绪，每卡验证 32 个 token。
+03:03:51  +00:49.9  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:03:51  +00:50.4  [预热]  1/3  主机耗时 425.25 ms  ·  接受数 3.500
+03:03:51  +00:50.5  [预热]  2/3  主机耗时 118.36 ms  ·  接受数 3.500
+03:03:51  +00:50.5  [预热]  3/3  主机耗时 64.47 ms  ·  接受数 3.500
+03:03:51  +00:50.5  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:03:52  +00:50.6  [性能]   10.0%  GB64  测量 1/10  |  1/10  |  用时 0.06s  |  剩余 0.54s  |  主机 59.95 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.7  [性能]   20.0%  GB64  测量 2/10  |  2/10  |  用时 0.12s  |  剩余 0.48s  |  主机 60.08 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.7  [性能]   30.0%  GB64  测量 3/10  |  3/10  |  用时 0.18s  |  剩余 0.42s  |  主机 60.39 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.7  [性能]   40.0%  GB64  测量 4/10  |  4/10  |  用时 0.21s  |  剩余 0.31s  |  主机 26.24 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.8  [性能]   50.0%  GB64  测量 5/10  |  5/10  |  用时 0.27s  |  剩余 0.27s  |  主机 59.83 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.9  [性能]   60.0%  GB64  测量 6/10  |  6/10  |  用时 0.33s  |  剩余 0.22s  |  主机 60.22 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:50.9  [性能]   70.0%  GB64  测量 7/10  |  7/10  |  用时 0.39s  |  剩余 0.17s  |  主机 60.05 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:51.0  [性能]   80.0%  GB64  测量 8/10  |  8/10  |  用时 0.45s  |  剩余 0.11s  |  主机 59.82 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:51.0  [性能]   90.0%  GB64  测量 9/10  |  9/10  |  用时 0.47s  |  剩余 0.05s  |  主机 25.98 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:51.0  [性能]  100.0%  GB64  测量 10/10  |  10/10  |  用时 0.50s  |  主机 25.89 ms  ·  接受数 3.500  ·  s=4.00
+03:03:52  +00:51.0  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:03:54  +00:52.7  [会话]  会话已关闭，用时 1.66s
+03:03:54  +00:52.7  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:03:54  +00:52.7  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=13.620  R1=13.607  R2=12.889  R3=14.523  R4=12.698  R5=14.332  R6=12.611  R7=13.112
+03:03:54  +00:52.7  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 12.235 / 14.959 / 15.054 ms
+03:03:54  +00:52.7  [计时]  启动偏差中位数 0.174 ms
+03:03:54  +00:52.7  [汇总]  等效 EP64  GB 64  ·  接受数 3.50000  ·  最快 / 最慢卡 12.611 / 14.523 ms  ·  TPOT 4.1493 ms  ·  八卡 15,424.1 tok/s  ·  aicore_wall_us
+03:03:54  +00:53.1  [报告]  用例结果已写入  $OUTPUT/perf/gb64.json
+03:03:54  +00:53.1  [性能]  [2/3] 启动测量  等效 EP64  ·  GB 128  ·  每卡请求 16
+03:03:56  +00:55.5  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:03:56  +00:55.5  [KV 缓存]  规划每卡 16 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:57  +00:55.7  [阶段]  性能测试  ·  等效 EP64  ·  GB 128
+  每卡请求 / 验证行   16 / 64
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:03:57  +00:55.7  [配置]  测量计划覆盖 1280 个请求步，预计接受 4480 个 token。
+03:03:57  +00:55.7  [会话]  正在核验程序入口、工具链和编译选项…
+03:03:57  +00:55.7  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:03:57  +00:55.7  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:03:57  +00:55.7  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:03:57  +00:55.7  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:03:57  +00:55.7  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:03:57  +00:55.7  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:04:00  [会话]  等待下一条进度 3s
+03:04:03  [会话]  等待下一条进度 6s  ·  进程 CPU +0.16s
+03:04:03  +01:02.0  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 6.30s。
+03:04:03  +01:02.0  [Engram]  初始化 Engram 通信域  ·  device-full
+03:04:03  +01:02.1  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:04:06  [Engram]  等待下一条进度 3s
+03:04:09  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.14s
+03:04:11  +01:09.8  [Engram]   10.8%  完整权重  ·  engram_payload  ·  L1  |  20.31 GiB / 188.84 GiB  |  用时 1.00s  |  20.30 GiB/s  |  剩余 8.30s
+03:04:12  +01:10.8  [Engram]   21.2%  完整权重  ·  engram_payload  ·  L1  |  40.12 GiB / 188.84 GiB  |  用时 2.00s  |  20.03 GiB/s  |  剩余 7.42s
+03:04:13  +01:11.8  [Engram]   31.8%  完整权重  ·  engram_payload  ·  L1  |  60.12 GiB / 188.84 GiB  |  用时 3.01s  |  20.00 GiB/s  |  剩余 6.44s
+03:04:14  +01:12.8  [Engram]   42.4%  完整权重  ·  engram_payload  ·  L1  |  80.00 GiB / 188.84 GiB  |  用时 4.02s  |  19.92 GiB/s  |  剩余 5.46s
+03:04:15  +01:13.8  [Engram]   52.6%  完整权重  ·  engram_payload  ·  L14  |  99.31 GiB / 188.84 GiB  |  用时 5.02s  |  19.80 GiB/s  |  剩余 4.52s
+03:04:16  +01:14.8  [Engram]   62.7%  完整权重  ·  engram_payload  ·  L14  |  118.43 GiB / 188.84 GiB  |  用时 6.02s  |  19.68 GiB/s  |  剩余 3.58s
+03:04:17  +01:15.8  [Engram]   73.0%  完整权重  ·  engram_payload  ·  L14  |  137.81 GiB / 188.84 GiB  |  用时 7.02s  |  19.63 GiB/s  |  剩余 2.60s
+03:04:18  +01:16.8  [Engram]   83.1%  完整权重  ·  engram_payload  ·  L14  |  156.93 GiB / 188.84 GiB  |  用时 8.02s  |  19.57 GiB/s  |  剩余 1.63s
+03:04:19  +01:17.8  [Engram]   92.8%  完整权重  ·  engram_payload  ·  L14  |  175.25 GiB / 188.84 GiB  |  用时 9.02s  |  19.43 GiB/s  |  剩余 0.70s
+03:04:19  +01:18.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.66s  |  18.95 GiB/s  |  剩余 0.30s
+03:04:20  +01:19.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.26s  |  18.40 GiB/s
+03:04:20  +01:19.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.27s，总带宽 18.39 GiB/s。
+03:04:20  +01:19.1  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:04:21  +01:19.9  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.80s  |  17.41 GiB/s  |  剩余 6.09s  |  本阶段 0.76s (18.28 GiB/s)
+03:04:22  +01:20.9  [权重]   16.6%  LM-Head BF16-NZ  |  19.89 GiB / 119.86 GiB  |  用时 1.80s  |  11.03 GiB/s  |  剩余 9.07s
+03:04:22  +01:21.3  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.18s  |  10.89 GiB/s  |  剩余 8.83s  |  本阶段 1.38s (7.13 GiB/s)
+03:04:23  +01:22.3  [权重]   35.4%  MAP_SHARED-DMA  ·  wo_b  |  42.44 GiB / 119.86 GiB  |  用时 3.18s  |  13.33 GiB/s  |  剩余 5.81s
+03:04:24  +01:23.3  [权重]   53.0%  MAP_SHARED-DMA  ·  wqkv  |  63.56 GiB / 119.86 GiB  |  用时 4.19s  |  15.17 GiB/s  |  剩余 3.71s
+03:04:25  +01:23.7  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.64s  |  16.25 GiB/s  |  剩余 2.74s  |  本阶段 2.45s (21.02 GiB/s)
+03:04:25  +01:24.1  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 5.02s  |  15.79 GiB/s  |  剩余 2.57s  |  本阶段 0.38s (10.16 GiB/s)
+03:04:25  +01:24.1  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 5.02s  |  15.77 GiB/s  |  剩余 2.58s  |  本阶段 0.01s (92.45 MiB/s)
+03:04:25  +01:24.4  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.30s  |  14.98 GiB/s  |  剩余 2.70s  |  本阶段 0.01s (24.21 GiB/s)
+03:04:26  +01:24.8  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.68s  |  16.27 GiB/s  |  剩余 1.69s  |  本阶段 0.39s (33.92 GiB/s)
+03:04:26  +01:25.1  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 6.07s  |  17.40 GiB/s  |  剩余 0.82s  |  本阶段 0.38s (34.19 GiB/s)
+03:04:26  +01:25.5  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.44s  |  18.41 GiB/s  |  剩余 0.07s  |  本阶段 0.38s (34.67 GiB/s)
+03:04:26  +01:25.6  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.48s  |  18.51 GiB/s  |  本阶段 0.03s (37.97 GiB/s)
+03:04:26  +01:25.6  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.48s。总带宽 18.51 GiB/s，每卡 2.31 GiB/s。
+03:04:27  +01:25.6  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:04:27  +01:26.4  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:04:27  +01:26.4  [显存]  window_cache_pool  ·  0.12 GiB / 卡
+03:04:27  +01:26.5  [显存]  compressed_cache_pool  ·  1.41 GiB / 卡
+03:04:27  +01:26.5  [显存]  index_cache_pool  ·  0.31 GiB / 卡
+03:04:27  +01:26.5  [显存]  index_cache_scale_pool  ·  0.02 GiB / 卡
+03:04:27  +01:26.5  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:04:27  +01:26.5  [显存]  draft_window_cache  ·  0.01 GiB / 卡
+03:04:27  +01:26.6  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 1.88 GiB  |  RoPE、状态及临时缓冲区 0.10 GiB  |  常驻合计 40.57 GiB，另预留环形堆 5.50 GiB  |  会话初始化用时 30.87s
+03:04:27  +01:26.6  [会话]  会话就绪，已绑定 149 个参数。
+03:04:27  +01:26.6  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 16 个请求，全局 128 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 1.88 GiB，合计 15.03 GiB。
+03:04:27  +01:26.6  [KV 缓存]  页分配  |  窗口每层 49 页，每请求 3 页  |  C2A 每源 16449 页，每请求 1028 页  |  C1A 每源 16449 页，每请求 1028 页  |  状态每源 17 页，草稿模型每层 49 页
+03:04:27  +01:26.6  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 1010.62 MiB
+03:04:28  +01:27.2  [KV 缓存]    6.6%  [1/6] window_cache_pool（每卡 0.12 GiB，CRC32 通过）  |  1010.62 MiB / 15.03 GiB  |  用时 0.61s  |  1.62 GiB/s  |  剩余 8.67s  |  本阶段 0.61s
+03:04:28  +01:27.2  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 11.29 GiB
+03:04:29  +01:28.3  [KV 缓存]   10.6%  扩展并上传  |  1.59 GiB / 15.03 GiB  |  用时 1.72s  |  946.98 MiB/s  |  剩余 14.54s
+03:04:30  +01:29.3  [KV 缓存]   15.2%  扩展并上传  |  2.29 GiB / 15.03 GiB  |  用时 2.72s  |  861.78 MiB/s  |  剩余 15.14s
+03:04:31  +01:30.3  [KV 缓存]   19.9%  扩展并上传  |  3.00 GiB / 15.03 GiB  |  用时 3.76s  |  817.58 MiB/s  |  剩余 15.08s
+03:04:32  +01:31.4  [KV 缓存]   24.6%  扩展并上传  |  3.70 GiB / 15.03 GiB  |  用时 4.82s  |  787.55 MiB/s  |  剩余 14.73s
+03:04:33  +01:32.4  [KV 缓存]   29.6%  扩展并上传  |  4.45 GiB / 15.03 GiB  |  用时 5.86s  |  777.04 MiB/s  |  剩余 13.95s
+03:04:34  +01:33.4  [KV 缓存]   34.3%  扩展并上传  |  5.15 GiB / 15.03 GiB  |  用时 6.86s  |  769.06 MiB/s  |  剩余 13.16s
+03:04:35  +01:34.4  [KV 缓存]   38.7%  扩展并上传  |  5.82 GiB / 15.03 GiB  |  用时 7.88s  |  756.89 MiB/s  |  剩余 12.46s
+03:04:36  +01:35.5  [KV 缓存]   43.0%  扩展并上传  |  6.46 GiB / 15.03 GiB  |  用时 8.95s  |  739.05 MiB/s  |  剩余 11.88s
+03:04:37  +01:36.5  [KV 缓存]   45.8%  扩展并上传  |  6.88 GiB / 15.03 GiB  |  用时 9.97s  |  706.65 MiB/s  |  剩余 11.82s
+03:04:38  +01:37.6  [KV 缓存]   49.8%  扩展并上传  |  7.48 GiB / 15.03 GiB  |  用时 10.99s  |  696.87 MiB/s  |  剩余 11.10s
+03:04:39  +01:38.6  [KV 缓存]   55.9%  扩展并上传  |  8.40 GiB / 15.03 GiB  |  用时 11.99s  |  717.03 MiB/s  |  剩余 9.48s
+03:04:41  +01:39.6  [KV 缓存]   66.2%  扩展并上传  |  9.95 GiB / 15.03 GiB  |  用时 13.02s  |  782.47 MiB/s  |  剩余 6.65s
+03:04:42  +01:40.6  [KV 缓存]   74.6%  扩展并上传  |  11.22 GiB / 15.03 GiB  |  用时 14.06s  |  817.48 MiB/s  |  剩余 4.78s
+03:04:42  +01:41.4  [KV 缓存]   81.7%  [2/6] compressed_cache_pool（每卡 1.41 GiB，CRC32 通过）  |  12.28 GiB / 15.03 GiB  |  用时 14.79s  |  850.44 MiB/s  |  剩余 3.32s  |  本阶段 14.18s
+03:04:42  +01:41.4  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 2.51 GiB
+03:04:43  +01:42.4  [KV 缓存]   82.7%  扩展并上传  |  12.43 GiB / 15.03 GiB  |  用时 15.80s  |  805.80 MiB/s  |  剩余 3.31s
+03:04:44  +01:43.4  [KV 缓存]   83.8%  扩展并上传  |  12.60 GiB / 15.03 GiB  |  用时 16.82s  |  766.97 MiB/s  |  剩余 3.26s
+03:04:45  +01:44.4  [KV 缓存]   84.9%  扩展并上传  |  12.76 GiB / 15.03 GiB  |  用时 17.82s  |  733.38 MiB/s  |  剩余 3.17s
+03:04:46  +01:45.4  [KV 缓存]   86.0%  扩展并上传  |  12.93 GiB / 15.03 GiB  |  用时 18.83s  |  703.26 MiB/s  |  剩余 3.06s
+03:04:47  +01:46.4  [KV 缓存]   87.2%  扩展并上传  |  13.11 GiB / 15.03 GiB  |  用时 19.86s  |  675.58 MiB/s  |  剩余 2.92s
+03:04:48  +01:47.5  [KV 缓存]   88.4%  扩展并上传  |  13.30 GiB / 15.03 GiB  |  用时 20.91s  |  651.04 MiB/s  |  剩余 2.73s
+03:04:49  +01:48.5  [KV 缓存]   89.7%  扩展并上传  |  13.49 GiB / 15.03 GiB  |  用时 21.94s  |  629.51 MiB/s  |  剩余 2.51s
+03:04:50  +01:49.5  [KV 缓存]   91.0%  扩展并上传  |  13.68 GiB / 15.03 GiB  |  用时 22.94s  |  610.47 MiB/s  |  剩余 2.28s
+03:04:51  +01:50.5  [KV 缓存]   92.7%  扩展并上传  |  13.94 GiB / 15.03 GiB  |  用时 23.94s  |  596.03 MiB/s  |  剩余 1.89s
+03:04:52  +01:51.5  [KV 缓存]   95.1%  扩展并上传  |  14.31 GiB / 15.03 GiB  |  用时 24.97s  |  586.54 MiB/s  |  剩余 1.27s
+03:04:53  +01:52.6  [KV 缓存]   97.6%  扩展并上传  |  14.67 GiB / 15.03 GiB  |  用时 26.00s  |  577.95 MiB/s  |  剩余 0.64s
+03:04:54  +01:52.7  [KV 缓存]   98.4%  [3/6] index_cache_pool（每卡 0.31 GiB，CRC32 通过）  |  14.79 GiB / 15.03 GiB  |  用时 26.16s  |  579.03 MiB/s  |  剩余 0.43s  |  本阶段 11.37s
+03:04:54  +01:52.7  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 160.63 MiB
+03:04:55  +01:53.7  [KV 缓存]   98.5%  扩展并上传  |  14.80 GiB / 15.03 GiB  |  用时 27.17s  |  558.03 MiB/s  |  剩余 0.42s
+03:04:56  +01:54.7  [KV 缓存]   98.6%  扩展并上传  |  14.82 GiB / 15.03 GiB  |  用时 28.18s  |  538.48 MiB/s  |  剩余 0.41s
+03:04:57  +01:55.8  [KV 缓存]   98.7%  扩展并上传  |  14.83 GiB / 15.03 GiB  |  用时 29.19s  |  520.29 MiB/s  |  剩余 0.40s
+03:04:58  +01:56.8  [KV 缓存]   98.7%  扩展并上传  |  14.84 GiB / 15.03 GiB  |  用时 30.21s  |  503.18 MiB/s  |  剩余 0.39s
+03:04:59  +01:57.8  [KV 缓存]   98.8%  扩展并上传  |  14.86 GiB / 15.03 GiB  |  用时 31.21s  |  487.40 MiB/s  |  剩余 0.37s
+03:05:00  +01:58.8  [KV 缓存]   98.9%  扩展并上传  |  14.87 GiB / 15.03 GiB  |  用时 32.24s  |  472.30 MiB/s  |  剩余 0.36s
+03:05:01  +01:59.8  [KV 缓存]   99.0%  扩展并上传  |  14.88 GiB / 15.03 GiB  |  用时 33.24s  |  458.34 MiB/s  |  剩余 0.35s
+03:05:02  +02:00.8  [KV 缓存]   99.1%  扩展并上传  |  14.90 GiB / 15.03 GiB  |  用时 34.28s  |  444.92 MiB/s  |  剩余 0.32s
+03:05:03  +02:01.9  [KV 缓存]   99.2%  扩展并上传  |  14.92 GiB / 15.03 GiB  |  用时 35.30s  |  432.78 MiB/s  |  剩余 0.27s
+03:05:04  +02:02.9  [KV 缓存]   99.4%  扩展并上传  |  14.94 GiB / 15.03 GiB  |  用时 36.30s  |  421.46 MiB/s  |  剩余 0.23s
+03:05:04  +02:03.1  [KV 缓存]   99.4%  [4/6] index_cache_scale_pool（每卡 0.02 GiB，CRC32 通过）  |  14.95 GiB / 15.03 GiB  |  用时 36.49s  |  419.47 MiB/s  |  剩余 0.21s  |  本阶段 10.33s
+03:05:04  +02:03.1  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 12.75 MiB
+03:05:04  +02:03.1  [KV 缓存]   99.5%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  14.96 GiB / 15.03 GiB  |  用时 36.50s  |  419.68 MiB/s  |  剩余 0.18s  |  本阶段 0.01s
+03:05:04  +02:03.1  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 75.80 MiB
+03:05:04  +02:03.1  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.01 GiB，CRC32 通过）  |  15.03 GiB / 15.03 GiB  |  用时 36.54s  |  421.29 MiB/s  |  本阶段 0.04s
+03:05:04  +02:03.2  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 1.88 GiB，合计 15.03 GiB，用时 36.66s，总带宽 0.41 GiB/s。
+03:05:04  +02:03.2  [KV 缓存]  正在为每卡 16 个请求同步扩展后的 DSpark 状态和采样参数。
+03:05:04  +02:03.2  [KV 缓存]  缓存与状态均已就绪，每卡验证 64 个 token。
+03:05:04  +02:03.2  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:05:05  +02:03.7  [预热]  1/3  主机耗时 462.01 ms  ·  接受数 3.500
+03:05:05  +02:03.8  [预热]  2/3  主机耗时 134.04 ms  ·  接受数 3.500
+03:05:05  +02:03.9  [预热]  3/3  主机耗时 77.81 ms  ·  接受数 3.500
+03:05:05  +02:03.9  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:05:05  +02:04.0  [性能]   10.0%  GB128  测量 1/10  |  1/10  |  用时 0.06s  |  剩余 0.58s  |  主机 64.22 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.1  [性能]   20.0%  GB128  测量 2/10  |  2/10  |  用时 0.13s  |  剩余 0.53s  |  主机 69.03 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.1  [性能]   30.0%  GB128  测量 3/10  |  3/10  |  用时 0.16s  |  剩余 0.38s  |  主机 28.74 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.2  [性能]   40.0%  GB128  测量 4/10  |  4/10  |  用时 0.23s  |  剩余 0.35s  |  主机 69.06 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.2  [性能]   50.0%  GB128  测量 5/10  |  5/10  |  用时 0.30s  |  剩余 0.30s  |  主机 68.28 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.3  [性能]   60.0%  GB128  测量 6/10  |  6/10  |  用时 0.37s  |  剩余 0.25s  |  主机 68.98 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.4  [性能]   70.0%  GB128  测量 7/10  |  7/10  |  用时 0.44s  |  剩余 0.19s  |  主机 68.46 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.4  [性能]   80.0%  GB128  测量 8/10  |  8/10  |  用时 0.47s  |  剩余 0.12s  |  主机 28.39 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.5  [性能]   90.0%  GB128  测量 9/10  |  9/10  |  用时 0.54s  |  剩余 0.06s  |  主机 68.28 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.5  [性能]  100.0%  GB128  测量 10/10  |  10/10  |  用时 0.60s  |  主机 68.54 ms  ·  接受数 3.500  ·  s=4.00
+03:05:05  +02:04.5  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:05:07  +02:06.2  [会话]  会话已关闭，用时 1.70s
+03:05:07  +02:06.2  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:05:07  +02:06.3  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=18.146  R1=18.000  R2=16.917  R3=17.564  R4=17.475  R5=17.043  R6=15.910  R7=17.366
+03:05:07  +02:06.3  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 14.702 / 18.146 / 18.762 ms
+03:05:07  +02:06.3  [计时]  启动偏差中位数 0.175 ms
+03:05:07  +02:06.3  [汇总]  等效 EP64  GB 128  ·  接受数 3.50000  ·  最快 / 最慢卡 15.910 / 18.146 ms  ·  TPOT 5.1845 ms  ·  八卡 24,689.2 tok/s  ·  aicore_wall_us
+03:05:08  +02:06.7  [报告]  用例结果已写入  $OUTPUT/perf/gb128.json
+03:05:08  +02:06.7  [性能]  [3/3] 启动测量  等效 EP64  ·  GB 256  ·  每卡请求 32
+03:05:10  +02:09.0  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:05:10  +02:09.0  [KV 缓存]  规划每卡 32 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:05:10  +02:09.2  [阶段]  性能测试  ·  等效 EP64  ·  GB 256
+  每卡请求 / 验证行   32 / 128
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:05:10  +02:09.2  [配置]  测量计划覆盖 2560 个请求步，预计接受 8960 个 token。
+03:05:10  +02:09.2  [会话]  正在核验程序入口、工具链和编译选项…
+03:05:10  +02:09.2  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:05:10  +02:09.2  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:05:10  +02:09.2  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:05:10  +02:09.2  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:05:10  +02:09.2  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:05:10  +02:09.3  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:05:13  [会话]  等待下一条进度 3s
+03:05:16  [会话]  等待下一条进度 6s  ·  进程 CPU +3.22s
+03:05:16  +02:15.6  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 6.29s。
+03:05:16  +02:15.6  [Engram]  初始化 Engram 通信域  ·  device-full
+03:05:17  +02:15.6  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:05:20  [Engram]  等待下一条进度 3s
+03:05:23  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.14s
+03:05:25  +02:23.8  [Engram]   10.6%  完整权重  ·  engram_payload  ·  L1  |  19.94 GiB / 188.84 GiB  |  用时 1.00s  |  19.91 GiB/s  |  剩余 8.48s
+03:05:26  +02:24.8  [Engram]   21.6%  完整权重  ·  engram_payload  ·  L1  |  40.88 GiB / 188.84 GiB  |  用时 2.01s  |  20.38 GiB/s  |  剩余 7.26s
+03:05:27  +02:25.8  [Engram]   32.0%  完整权重  ·  engram_payload  ·  L1  |  60.50 GiB / 188.84 GiB  |  用时 3.01s  |  20.10 GiB/s  |  剩余 6.39s
+03:05:28  +02:26.8  [Engram]   42.3%  完整权重  ·  engram_payload  ·  L1  |  79.81 GiB / 188.84 GiB  |  用时 4.02s  |  19.88 GiB/s  |  剩余 5.48s
+03:05:29  +02:27.9  [Engram]   52.3%  完整权重  ·  engram_payload  ·  L14  |  98.81 GiB / 188.84 GiB  |  用时 5.02s  |  19.70 GiB/s  |  剩余 4.57s
+03:05:30  +02:28.9  [Engram]   62.9%  完整权重  ·  engram_payload  ·  L14  |  118.74 GiB / 188.84 GiB  |  用时 6.02s  |  19.73 GiB/s  |  剩余 3.55s
+03:05:31  +02:29.9  [Engram]   73.1%  完整权重  ·  engram_payload  ·  L14  |  138.06 GiB / 188.84 GiB  |  用时 7.02s  |  19.66 GiB/s  |  剩余 2.58s
+03:05:32  +02:30.9  [Engram]   83.5%  完整权重  ·  engram_payload  ·  L14  |  157.68 GiB / 188.84 GiB  |  用时 8.03s  |  19.64 GiB/s  |  剩余 1.59s
+03:05:33  +02:31.9  [Engram]   93.2%  完整权重  ·  engram_payload  ·  L14  |  176.00 GiB / 188.84 GiB  |  用时 9.03s  |  19.49 GiB/s  |  剩余 0.66s
+03:05:33  +02:32.6  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.73s  |  18.81 GiB/s  |  剩余 0.30s
+03:05:34  +02:33.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.30s  |  18.33 GiB/s
+03:05:34  +02:33.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.31s，总带宽 18.31 GiB/s。
+03:05:34  +02:33.2  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:05:35  +02:33.9  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.69s  |  20.03 GiB/s  |  剩余 5.29s  |  本阶段 0.65s (21.25 GiB/s)
+03:05:36  +02:34.9  [权重]   17.4%  LM-Head BF16-NZ  |  20.89 GiB / 119.86 GiB  |  用时 1.70s  |  12.29 GiB/s  |  剩余 8.05s
+03:05:36  +02:35.2  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.00s  |  11.88 GiB/s  |  剩余 8.09s  |  本阶段 1.31s (7.56 GiB/s)
+03:05:37  +02:36.2  [权重]   37.1%  MAP_SHARED-DMA  ·  wo_b  |  44.44 GiB / 119.86 GiB  |  用时 3.01s  |  14.78 GiB/s  |  剩余 5.10s
+03:05:38  +02:37.2  [权重]   56.8%  MAP_SHARED-DMA  ·  wqkv  |  68.06 GiB / 119.86 GiB  |  用时 4.01s  |  16.96 GiB/s  |  剩余 3.05s
+03:05:38  +02:37.5  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.37s  |  17.24 GiB/s  |  剩余 2.58s  |  本阶段 2.37s (21.75 GiB/s)
+03:05:39  +02:37.9  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 4.70s  |  16.86 GiB/s  |  剩余 2.41s  |  本阶段 0.33s (11.86 GiB/s)
+03:05:39  +02:37.9  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 4.70s  |  16.84 GiB/s  |  剩余 2.41s  |  本阶段 0.01s (87.65 MiB/s)
+03:05:39  +02:38.1  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 4.97s  |  15.97 GiB/s  |  剩余 2.53s  |  本阶段 0.01s (23.52 GiB/s)
+03:05:39  +02:38.5  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.37s  |  17.22 GiB/s  |  剩余 1.59s  |  本阶段 0.40s (32.87 GiB/s)
+03:05:40  +02:38.9  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 5.75s  |  18.36 GiB/s  |  剩余 0.78s  |  本阶段 0.38s (34.36 GiB/s)
+03:05:40  +02:39.3  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.13s  |  19.35 GiB/s  |  剩余 0.07s  |  本阶段 0.38s (34.49 GiB/s)
+03:05:40  +02:39.3  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.16s  |  19.45 GiB/s  |  本阶段 0.03s (36.23 GiB/s)
+03:05:40  +02:39.3  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.16s。总带宽 19.45 GiB/s，每卡 2.43 GiB/s。
+03:05:40  +02:39.4  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:05:41  +02:40.1  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:05:41  +02:40.1  [显存]  window_cache_pool  ·  0.24 GiB / 卡
+03:05:41  +02:40.2  [显存]  compressed_cache_pool  ·  2.82 GiB / 卡
+03:05:41  +02:40.2  [显存]  index_cache_pool  ·  0.63 GiB / 卡
+03:05:41  +02:40.2  [显存]  index_cache_scale_pool  ·  0.04 GiB / 卡
+03:05:41  +02:40.3  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:05:41  +02:40.3  [显存]  draft_window_cache  ·  0.02 GiB / 卡
+03:05:41  +02:40.3  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 3.76 GiB  |  RoPE、状态及临时缓冲区 0.11 GiB  |  常驻合计 42.45 GiB，另预留环形堆 7.50 GiB  |  会话初始化用时 31.10s
+03:05:41  +02:40.3  [会话]  会话就绪，已绑定 149 个参数。
+03:05:41  +02:40.3  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 32 个请求，全局 256 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 3.76 GiB，合计 30.05 GiB。
+03:05:41  +02:40.3  [KV 缓存]  页分配  |  窗口每层 97 页，每请求 3 页  |  C2A 每源 32897 页，每请求 1028 页  |  C1A 每源 32897 页，每请求 1028 页  |  状态每源 33 页，草稿模型每层 97 页
+03:05:41  +02:40.3  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 1.95 GiB
+03:05:42  +02:41.3  [KV 缓存]    5.2%  扩展并上传  |  1.57 GiB / 30.05 GiB  |  用时 1.00s  |  1.57 GiB/s  |  剩余 18.15s
+03:05:42  +02:41.6  [KV 缓存]    6.5%  [1/6] window_cache_pool（每卡 0.24 GiB，CRC32 通过）  |  1.95 GiB / 30.05 GiB  |  用时 1.22s  |  1.60 GiB/s  |  剩余 17.59s  |  本阶段 1.22s
+03:05:42  +02:41.6  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 22.59 GiB
+03:05:44  +02:42.6  [KV 缓存]    8.1%  扩展并上传  |  2.45 GiB / 30.05 GiB  |  用时 2.26s  |  1.09 GiB/s  |  剩余 25.43s
+03:05:45  +02:43.6  [KV 缓存]   10.4%  扩展并上传  |  3.12 GiB / 30.05 GiB  |  用时 3.28s  |  974.62 MiB/s  |  剩余 28.29s
+03:05:46  +02:44.6  [KV 缓存]   12.9%  扩展并上传  |  3.88 GiB / 30.05 GiB  |  用时 4.29s  |  924.42 MiB/s  |  剩余 28.99s
+03:05:47  +02:45.6  [KV 缓存]   14.8%  扩展并上传  |  4.44 GiB / 30.05 GiB  |  用时 5.31s  |  857.11 MiB/s  |  剩余 30.59s
+03:05:48  +02:46.7  [KV 缓存]   16.9%  扩展并上传  |  5.08 GiB / 30.05 GiB  |  用时 6.31s  |  824.07 MiB/s  |  剩余 31.03s
+03:05:49  +02:47.7  [KV 缓存]   19.2%  扩展并上传  |  5.77 GiB / 30.05 GiB  |  用时 7.32s  |  806.34 MiB/s  |  剩余 30.84s
+03:05:50  +02:48.7  [KV 缓存]   21.2%  扩展并上传  |  6.38 GiB / 30.05 GiB  |  用时 8.32s  |  785.33 MiB/s  |  剩余 30.85s
+03:05:51  +02:49.7  [KV 缓存]   23.5%  扩展并上传  |  7.05 GiB / 30.05 GiB  |  用时 9.37s  |  771.18 MiB/s  |  剩余 30.53s
+03:05:52  +02:50.7  [KV 缓存]   24.7%  扩展并上传  |  7.42 GiB / 30.05 GiB  |  用时 10.38s  |  732.11 MiB/s  |  剩余 31.64s
+03:05:53  +02:51.8  [KV 缓存]   26.1%  扩展并上传  |  7.83 GiB / 30.05 GiB  |  用时 11.42s  |  702.04 MiB/s  |  剩余 32.40s
+03:05:54  +02:52.8  [KV 缓存]   27.8%  扩展并上传  |  8.36 GiB / 30.05 GiB  |  用时 12.44s  |  688.16 MiB/s  |  剩余 32.27s
+03:05:55  +02:53.8  [KV 缓存]   29.3%  扩展并上传  |  8.82 GiB / 30.05 GiB  |  用时 13.49s  |  669.63 MiB/s  |  剩余 32.46s
+03:05:56  +02:54.8  [KV 缓存]   31.3%  扩展并上传  |  9.40 GiB / 30.05 GiB  |  用时 14.49s  |  664.55 MiB/s  |  剩余 31.81s
+03:05:57  +02:55.9  [KV 缓存]   33.2%  扩展并上传  |  9.98 GiB / 30.05 GiB  |  用时 15.52s  |  658.83 MiB/s  |  剩余 31.18s
+03:05:58  +02:56.9  [KV 缓存]   35.5%  扩展并上传  |  10.65 GiB / 30.05 GiB  |  用时 16.54s  |  659.63 MiB/s  |  剩余 30.10s
+03:05:59  +02:57.9  [KV 缓存]   37.3%  扩展并上传  |  11.22 GiB / 30.05 GiB  |  用时 17.59s  |  653.21 MiB/s  |  剩余 29.52s
+[记录说明 / Log note] GB256 首次准备 KV 时到达设备时限。下段为独立的 GB256 任务。
+The first allocation ended during GB256 KV setup. The next transcript covers its separate run.
+记录本次运行  main/run-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+03:18:57  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   perf
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+03:18:57  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+03:18:57  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+03:18:57  +00:01.1  [环境]  检查源码和编译工具
+03:18:57  +00:01.4  [版本]  pypto-lib       2c802cff6fa9  已匹配
+03:18:57  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+03:18:57  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+03:18:57  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+03:18:57  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+03:18:57  +00:01.4  [版本]  PTOAS           0.80          已匹配
+03:18:57  +00:01.5  [检查]  simpler 原生扩展与源码一致
+03:18:57  +00:01.5  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+03:18:57  +00:01.5  [配置]  共 1 个性能用例，逐项核验输入和编译产物。
+03:18:58  +00:02.4  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:18:58  +00:02.7  [性能]  [1/1] 启动测量  等效 EP64  ·  GB 256  ·  每卡请求 32
+03:18:59  +00:03.5  [Engram]  完整表校验通过，两个 Engram 层的 48 个哈希列与快照一致  ·  78bc1e066534
+03:18:59  +00:03.5  [KV 缓存]  规划每卡 32 个请求的独立 KV 页面
+────────────────────────────────────────────────────────────────────────────────────────
+03:18:59  +00:03.5  [阶段]  性能测试  ·  等效 EP64  ·  GB 256
+  每卡请求 / 验证行   32 / 128
+  专家与路由          EPLB 开启  ·  目标 48/7  ·  草稿 16/3  ·  real
+  权重                真实
+  Engram / LM-head    device-full / TP1
+  每步接受数          目标 / 计划 3.50000 / 3.50000
+  输入                131,072 tokens  ·  $OUTPUT/snapshots/full_128k_r1
+  预热 / 测量         3 / 10
+  设备                [0, 1, 2, 3, 4, 5, 6, 7]
+  编译产物            $OUTPUT/artifacts/ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+────────────────────────────────────────────────────────────────────────────────────────
+03:18:59  +00:03.5  [配置]  测量计划覆盖 2560 个请求步，预计接受 8960 个 token。
+03:18:59  +00:03.5  [会话]  正在核验程序入口、工具链和编译选项…
+03:18:59  +00:03.5  [会话]  已解析 149 个参数，最大序列长度 131,584，用时 0.01s。
+03:18:59  +00:03.5  [Engram]  准备词表映射与哈希参数  ·  device-full
+03:18:59  +00:03.5  [会话]  已准备 28 个主机输入输出缓冲区，Engram 每个分片 48,002,086 行。
+03:18:59  +00:03.5  [会话]  正在初始化 8 卡 A5 会话  |  设备 [0, 1, 2, 3, 4, 5, 6, 7]  |  ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682  |  入口 l3_decode_fwd_dspark_eval  |  主机编排优化开启
+03:18:59  +00:03.5  [权重]  核对 checkpoint 并映射共享及分卡权重…
+03:18:59  +00:03.6  [会话]  正在启动分布式工作进程，绑定 39 个共享张量…
+03:19:01  +00:05.5  [会话]  分布式工作进程就绪，设备 [0, 1, 2, 3, 4, 5, 6, 7]，用时 1.94s。
+03:19:01  +00:05.5  [Engram]  初始化 Engram 通信域  ·  device-full
+03:19:01  +00:05.6  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+03:19:04  [Engram]  等待下一条进度 3s
+03:19:07  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+03:19:09  +00:13.7  [Engram]    9.1%  完整权重  ·  engram_payload  ·  L1  |  17.25 GiB / 188.84 GiB  |  用时 1.00s  |  17.19 GiB/s  |  剩余 9.98s
+03:19:10  +00:14.7  [Engram]   19.9%  完整权重  ·  engram_payload  ·  L1  |  37.62 GiB / 188.84 GiB  |  用时 2.00s  |  18.77 GiB/s  |  剩余 8.06s
+03:19:11  +00:15.7  [Engram]   31.4%  完整权重  ·  engram_payload  ·  L1  |  59.31 GiB / 188.84 GiB  |  用时 3.01s  |  19.72 GiB/s  |  剩余 6.57s
+03:19:12  +00:16.7  [Engram]   43.5%  完整权重  ·  engram_payload  ·  L1  |  82.19 GiB / 188.84 GiB  |  用时 4.01s  |  20.50 GiB/s  |  剩余 5.20s
+03:19:13  +00:17.7  [Engram]   55.3%  完整权重  ·  engram_payload  ·  L14  |  104.43 GiB / 188.84 GiB  |  用时 5.01s  |  20.85 GiB/s  |  剩余 4.05s
+03:19:14  +00:18.7  [Engram]   67.3%  完整权重  ·  engram_payload  ·  L14  |  127.06 GiB / 188.84 GiB  |  用时 6.01s  |  21.14 GiB/s  |  剩余 2.92s
+03:19:15  +00:19.7  [Engram]   78.8%  完整权重  ·  engram_payload  ·  L14  |  148.74 GiB / 188.84 GiB  |  用时 7.01s  |  21.21 GiB/s  |  剩余 1.89s
+03:19:16  +00:20.7  [Engram]   89.1%  完整权重  ·  engram_payload  ·  L14  |  168.32 GiB / 188.84 GiB  |  用时 8.02s  |  21.00 GiB/s  |  剩余 0.98s
+03:19:17  +00:21.7  [Engram]   96.4%  完整权重  ·  engram_payload  ·  L14  |  182.09 GiB / 188.84 GiB  |  用时 9.02s  |  20.19 GiB/s  |  剩余 0.33s
+03:19:18  +00:22.0  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.28s  |  19.74 GiB/s  |  剩余 0.29s
+03:19:18  +00:22.5  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.78s  |  19.30 GiB/s
+03:19:18  +00:22.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.79s，总带宽 19.29 GiB/s。
+03:19:18  +00:22.6  [权重]  正在上传真实权重 ep64_eplb1_t48x7_d16x3（MAP_SHARED-DMA, page_cache=100.0%），共 87 个张量，每卡 14.98 GiB，8 卡合计 119.86 GiB。
+03:19:19  +00:23.3  [权重]   11.6%  [1/6] 嵌入、归一化、Engram 与 Markov 头  |  13.89 GiB / 119.86 GiB  |  用时 0.79s  |  17.62 GiB/s  |  剩余 6.02s  |  本阶段 0.75s (18.53 GiB/s)
+03:19:20  +00:24.4  [权重]   17.4%  LM-Head BF16-NZ  |  20.89 GiB / 119.86 GiB  |  用时 1.83s  |  11.42 GiB/s  |  剩余 8.67s
+03:19:20  +00:24.7  [权重]   19.8%  [2/6] LM-Head BF16-NZ (TP=1)  |  23.75 GiB / 119.86 GiB  |  用时 2.14s  |  11.08 GiB/s  |  剩余 8.67s  |  本阶段 1.35s (7.28 GiB/s)
+03:19:21  +00:25.7  [权重]   36.4%  MAP_SHARED-DMA  ·  wo_b  |  43.69 GiB / 119.86 GiB  |  用时 3.15s  |  13.89 GiB/s  |  剩余 5.48s
+03:19:22  +00:26.7  [权重]   49.7%  MAP_SHARED-DMA  ·  wqkv  |  59.56 GiB / 119.86 GiB  |  用时 4.16s  |  14.31 GiB/s  |  剩余 4.21s
+03:19:23  +00:27.4  [权重]   62.9%  [3/6] 目标模型共享权重（40 层）  |  75.35 GiB / 119.86 GiB  |  用时 4.82s  |  15.64 GiB/s  |  剩余 2.85s  |  本阶段 2.67s (19.29 GiB/s)
+03:19:23  +00:27.8  [权重]   66.1%  [4/6] 草稿模型共享权重（3 层）  |  79.23 GiB / 119.86 GiB  |  用时 5.23s  |  15.15 GiB/s  |  剩余 2.68s  |  本阶段 0.41s (9.45 GiB/s)
+03:19:23  +00:27.8  [权重]   66.1%  [5/6] EPLB 副本映射表  |  79.23 GiB / 119.86 GiB  |  用时 5.24s  |  15.13 GiB/s  |  剩余 2.69s  |  本阶段 0.01s (72.49 MiB/s)
+03:19:24  +00:28.0  [权重]   66.2%  [6/6] 目标模型门控与偏置（8 卡并行）  |  79.38 GiB / 119.86 GiB  |  用时 5.49s  |  14.46 GiB/s  |  剩余 2.80s  |  本阶段 0.01s (21.81 GiB/s)
+03:19:24  +00:28.4  [权重]   77.1%  [6/6] 目标模型路由专家 FP4 W1（8 卡并行）  |  92.45 GiB / 119.86 GiB  |  用时 5.84s  |  15.84 GiB/s  |  剩余 1.73s  |  本阶段 0.35s (37.75 GiB/s)
+03:19:24  +00:28.7  [权重]   88.0%  [6/6] 目标模型路由专家 FP4 W2（8 卡并行）  |  105.52 GiB / 119.86 GiB  |  用时 6.17s  |  17.09 GiB/s  |  剩余 0.84s  |  本阶段 0.34s (38.65 GiB/s)
+03:19:25  +00:29.1  [权重]   98.9%  [6/6] 目标模型路由专家 FP4 W3（8 卡并行）  |  118.60 GiB / 119.86 GiB  |  用时 6.52s  |  18.18 GiB/s  |  剩余 0.07s  |  本阶段 0.35s (37.56 GiB/s)
+03:19:25  +00:29.1  [权重]  100.0%  [6/6] 草稿模型门控与路由专家 FP4（8 卡并行）  |  119.86 GiB / 119.86 GiB  |  用时 6.56s  |  18.28 GiB/s  |  本阶段 0.03s (37.89 GiB/s)
+03:19:25  +00:29.1  [权重]  已上传 87 个权重张量（MAP_SHARED-DMA），每卡 14.98 GiB，合计 119.86 GiB，用时 6.56s。总带宽 18.28 GiB/s，每卡 2.29 GiB/s。
+03:19:25  +00:29.1  [会话]  正在构建并上传目标模型及草稿模型的 RoPE 表，覆盖 131,584 个位置。
+03:19:25  +00:29.9  [显存]  RoPE 表每卡 0.09 GiB。正在分配 KV 缓存、DSpark 状态与临时缓冲区…
+03:19:25  +00:30.0  [显存]  window_cache_pool  ·  0.24 GiB / 卡
+03:19:26  +00:30.0  [显存]  compressed_cache_pool  ·  2.82 GiB / 卡
+03:19:26  +00:30.0  [显存]  index_cache_pool  ·  0.63 GiB / 卡
+03:19:26  +00:30.1  [显存]  index_cache_scale_pool  ·  0.04 GiB / 卡
+03:19:26  +00:30.1  [显存]  state_cache_pool  ·  0.00 GiB / 卡
+03:19:26  +00:30.1  [显存]  draft_window_cache  ·  0.02 GiB / 卡
+03:19:26  +00:30.2  [显存]  每卡权重 14.98 GiB  |  Engram 23.60 GiB  |  KV 缓存 3.76 GiB  |  RoPE、状态及临时缓冲区 0.11 GiB  |  常驻合计 42.45 GiB，另预留环形堆 7.50 GiB  |  会话初始化用时 26.65s
+03:19:26  +00:30.2  [会话]  会话就绪，已绑定 149 个参数。
+03:19:26  +00:30.2  [KV 缓存]  扩展真实 KV 快照，每卡 1 → 32 个请求，全局 256 个请求，各自使用独立物理页。起始位置 131,080，最大序列长度 131,584。6 个缓存池每卡占用 3.76 GiB，合计 30.05 GiB。
+03:19:26  +00:30.2  [KV 缓存]  页分配  |  窗口每层 97 页，每请求 3 页  |  C2A 每源 32897 页，每请求 1028 页  |  C1A 每源 32897 页，每请求 1028 页  |  状态每源 33 页，草稿模型每层 97 页
+03:19:26  +00:30.2  [KV 缓存]  [1/6] window_cache_pool  ·  解压校验 82.50 MiB，扩展到 1.95 GiB
+03:19:27  +00:31.2  [KV 缓存]    6.2%  扩展并上传  |  1.86 GiB / 30.05 GiB  |  用时 1.00s  |  1.86 GiB/s  |  剩余 15.17s
+03:19:27  +00:31.2  [KV 缓存]    6.5%  [1/6] window_cache_pool（每卡 0.24 GiB，CRC32 通过）  |  1.95 GiB / 30.05 GiB  |  用时 1.03s  |  1.89 GiB/s  |  剩余 14.88s  |  本阶段 1.03s
+03:19:27  +00:31.2  [KV 缓存]  [2/6] compressed_cache_pool  ·  解压校验 723.52 MiB，扩展到 22.59 GiB
+03:19:28  +00:32.2  [KV 缓存]    8.9%  扩展并上传  |  2.66 GiB / 30.05 GiB  |  用时 2.07s  |  1.29 GiB/s  |  剩余 21.27s
+03:19:29  +00:33.4  [KV 缓存]   11.7%  扩展并上传  |  3.51 GiB / 30.05 GiB  |  用时 3.18s  |  1.10 GiB/s  |  剩余 24.09s
+03:19:30  +00:34.4  [KV 缓存]   14.1%  扩展并上传  |  4.25 GiB / 30.05 GiB  |  用时 4.19s  |  1.01 GiB/s  |  剩余 25.44s
+03:19:31  +00:35.4  [KV 缓存]   16.7%  扩展并上传  |  5.01 GiB / 30.05 GiB  |  用时 5.20s  |  985.13 MiB/s  |  剩余 26.03s
+03:19:32  +00:36.4  [KV 缓存]   19.7%  扩展并上传  |  5.91 GiB / 30.05 GiB  |  用时 6.21s  |  973.79 MiB/s  |  剩余 25.38s
+03:19:33  +00:37.4  [KV 缓存]   22.5%  扩展并上传  |  6.77 GiB / 30.05 GiB  |  用时 7.21s  |  961.51 MiB/s  |  剩余 24.79s
+03:19:34  +00:38.4  [KV 缓存]   25.9%  扩展并上传  |  7.79 GiB / 30.05 GiB  |  用时 8.23s  |  969.82 MiB/s  |  剩余 23.49s
+03:19:35  +00:39.4  [KV 缓存]   28.9%  扩展并上传  |  8.69 GiB / 30.05 GiB  |  用时 9.23s  |  964.22 MiB/s  |  剩余 22.68s
+03:19:36  +00:40.4  [KV 缓存]   31.7%  扩展并上传  |  9.52 GiB / 30.05 GiB  |  用时 10.25s  |  951.29 MiB/s  |  剩余 22.09s
+03:19:37  +00:41.4  [KV 缓存]   34.9%  扩展并上传  |  10.49 GiB / 30.05 GiB  |  用时 11.26s  |  954.16 MiB/s  |  剩余 20.98s
+03:19:38  +00:42.5  [KV 缓存]   37.5%  扩展并上传  |  11.27 GiB / 30.05 GiB  |  用时 12.30s  |  938.75 MiB/s  |  剩余 20.48s
+03:19:39  +00:43.5  [KV 缓存]   40.0%  扩展并上传  |  12.01 GiB / 30.05 GiB  |  用时 13.35s  |  921.48 MiB/s  |  剩余 20.04s
+03:19:40  +00:44.5  [KV 缓存]   42.5%  扩展并上传  |  12.77 GiB / 30.05 GiB  |  用时 14.36s  |  911.00 MiB/s  |  剩余 19.42s
+03:19:41  +00:45.5  [KV 缓存]   45.1%  扩展并上传  |  13.55 GiB / 30.05 GiB  |  用时 15.37s  |  902.88 MiB/s  |  剩余 18.71s
+03:19:42  +00:46.6  [KV 缓存]   48.0%  扩展并上传  |  14.43 GiB / 30.05 GiB  |  用时 16.38s  |  902.09 MiB/s  |  剩余 17.73s
+03:19:43  +00:47.6  [KV 缓存]   50.8%  扩展并上传  |  15.28 GiB / 30.05 GiB  |  用时 17.39s  |  899.71 MiB/s  |  剩余 16.81s
+03:19:44  +00:48.6  [KV 缓存]   55.4%  扩展并上传  |  16.64 GiB / 30.05 GiB  |  用时 18.39s  |  926.29 MiB/s  |  剩余 14.82s
+03:19:45  +00:49.6  [KV 缓存]   61.2%  扩展并上传  |  18.40 GiB / 30.05 GiB  |  用时 19.41s  |  970.69 MiB/s  |  剩余 12.29s
+03:19:46  +00:50.6  [KV 缓存]   66.8%  扩展并上传  |  20.06 GiB / 30.05 GiB  |  用时 20.43s  |  1005.34 MiB/s  |  剩余 10.17s
+03:19:47  +00:51.6  [KV 缓存]   72.3%  扩展并上传  |  21.72 GiB / 30.05 GiB  |  用时 21.45s  |  1.01 GiB/s  |  剩余 8.22s
+03:19:48  +00:52.6  [KV 缓存]   77.8%  扩展并上传  |  23.38 GiB / 30.05 GiB  |  用时 22.45s  |  1.04 GiB/s  |  剩余 6.40s
+03:19:49  +00:53.3  [KV 缓存]   81.7%  [2/6] compressed_cache_pool（每卡 2.82 GiB，CRC32 通过）  |  24.54 GiB / 30.05 GiB  |  用时 23.18s  |  1.06 GiB/s  |  剩余 5.20s  |  本阶段 22.14s
+03:19:49  +00:53.3  [KV 缓存]  [3/6] index_cache_pool  ·  解压校验 160.78 MiB，扩展到 5.02 GiB
+03:19:50  +00:54.4  [KV 缓存]   82.2%  扩展并上传  |  24.70 GiB / 30.05 GiB  |  用时 24.18s  |  1.02 GiB/s  |  剩余 5.23s
+03:19:51  +00:55.4  [KV 缓存]   83.0%  扩展并上传  |  24.95 GiB / 30.05 GiB  |  用时 25.18s  |  1014.41 MiB/s  |  剩余 5.15s
+03:19:52  +00:56.4  [KV 缓存]   83.9%  扩展并上传  |  25.20 GiB / 30.05 GiB  |  用时 26.22s  |  984.20 MiB/s  |  剩余 5.05s
+03:19:53  +00:57.4  [KV 缓存]   84.7%  扩展并上传  |  25.46 GiB / 30.05 GiB  |  用时 27.22s  |  957.68 MiB/s  |  剩余 4.91s
+03:19:54  +00:58.4  [KV 缓存]   85.5%  扩展并上传  |  25.68 GiB / 30.05 GiB  |  用时 28.23s  |  931.65 MiB/s  |  剩余 4.80s
+03:19:55  +00:59.4  [KV 缓存]   86.3%  扩展并上传  |  25.93 GiB / 30.05 GiB  |  用时 29.25s  |  908.02 MiB/s  |  剩余 4.64s
+03:19:56  +01:00.4  [KV 缓存]   87.0%  扩展并上传  |  26.14 GiB / 30.05 GiB  |  用时 30.27s  |  884.22 MiB/s  |  剩余 4.53s
+03:19:57  +01:01.5  [KV 缓存]   87.8%  扩展并上传  |  26.38 GiB / 30.05 GiB  |  用时 31.30s  |  862.96 MiB/s  |  剩余 4.35s
+03:19:58  +01:02.5  [KV 缓存]   88.4%  扩展并上传  |  26.57 GiB / 30.05 GiB  |  用时 32.35s  |  841.11 MiB/s  |  剩余 4.23s
+03:19:59  +01:03.5  [KV 缓存]   89.1%  扩展并上传  |  26.77 GiB / 30.05 GiB  |  用时 33.35s  |  821.88 MiB/s  |  剩余 4.09s
+03:20:00  +01:04.5  [KV 缓存]   89.9%  扩展并上传  |  27.01 GiB / 30.05 GiB  |  用时 34.36s  |  804.73 MiB/s  |  剩余 3.87s
+03:20:01  +01:05.5  [KV 缓存]   90.5%  扩展并上传  |  27.21 GiB / 30.05 GiB  |  用时 35.37s  |  787.61 MiB/s  |  剩余 3.69s
+03:20:02  +01:06.6  [KV 缓存]   91.4%  扩展并上传  |  27.45 GiB / 30.05 GiB  |  用时 36.41s  |  772.11 MiB/s  |  剩余 3.44s
+03:20:03  +01:07.6  [KV 缓存]   92.5%  扩展并上传  |  27.78 GiB / 30.05 GiB  |  用时 37.43s  |  760.14 MiB/s  |  剩余 3.05s
+03:20:04  +01:08.6  [KV 缓存]   93.8%  扩展并上传  |  28.19 GiB / 30.05 GiB  |  用时 38.44s  |  751.01 MiB/s  |  剩余 2.53s
+03:20:05  +01:09.6  [KV 缓存]   95.4%  扩展并上传  |  28.68 GiB / 30.05 GiB  |  用时 39.44s  |  744.48 MiB/s  |  剩余 1.89s
+03:20:06  +01:10.6  [KV 缓存]   97.1%  扩展并上传  |  29.18 GiB / 30.05 GiB  |  用时 40.46s  |  738.51 MiB/s  |  剩余 1.20s
+03:20:07  +01:11.2  [KV 缓存]   98.4%  [3/6] index_cache_pool（每卡 0.63 GiB，CRC32 通过）  |  29.56 GiB / 30.05 GiB  |  用时 41.07s  |  737.04 MiB/s  |  剩余 0.67s  |  本阶段 17.90s
+03:20:07  +01:11.2  [KV 缓存]  [4/6] index_cache_scale_pool  ·  解压校验 10.05 MiB，扩展到 321.26 MiB
+03:20:08  +01:12.3  [KV 缓存]   98.4%  扩展并上传  |  29.57 GiB / 30.05 GiB  |  用时 42.11s  |  719.19 MiB/s  |  剩余 0.67s
+03:20:09  +01:13.3  [KV 缓存]   98.5%  扩展并上传  |  29.59 GiB / 30.05 GiB  |  用时 43.11s  |  702.69 MiB/s  |  剩余 0.67s
+03:20:10  +01:14.3  [KV 缓存]   98.5%  扩展并上传  |  29.60 GiB / 30.05 GiB  |  用时 44.13s  |  686.83 MiB/s  |  剩余 0.67s
+03:20:11  +01:15.3  [KV 缓存]   98.5%  扩展并上传  |  29.61 GiB / 30.05 GiB  |  用时 45.15s  |  671.47 MiB/s  |  剩余 0.67s
+03:20:12  +01:16.3  [KV 缓存]   98.6%  扩展并上传  |  29.62 GiB / 30.05 GiB  |  用时 46.16s  |  657.11 MiB/s  |  剩余 0.66s
+03:20:13  +01:17.4  [KV 缓存]   98.6%  扩展并上传  |  29.64 GiB / 30.05 GiB  |  用时 47.19s  |  643.21 MiB/s  |  剩余 0.65s
+03:20:14  +01:18.4  [KV 缓存]   98.7%  扩展并上传  |  29.66 GiB / 30.05 GiB  |  用时 48.21s  |  629.95 MiB/s  |  剩余 0.63s
+03:20:15  +01:19.4  [KV 缓存]   98.8%  扩展并上传  |  29.67 GiB / 30.05 GiB  |  用时 49.23s  |  617.24 MiB/s  |  剩余 0.62s
+03:20:16  +01:20.4  [KV 缓存]   98.8%  扩展并上传  |  29.69 GiB / 30.05 GiB  |  用时 50.24s  |  605.11 MiB/s  |  剩余 0.60s
+03:20:17  +01:21.4  [KV 缓存]   98.9%  扩展并上传  |  29.71 GiB / 30.05 GiB  |  用时 51.25s  |  593.53 MiB/s  |  剩余 0.59s
+03:20:18  +01:22.4  [KV 缓存]   98.9%  扩展并上传  |  29.72 GiB / 30.05 GiB  |  用时 52.26s  |  582.40 MiB/s  |  剩余 0.57s
+03:20:19  +01:23.4  [KV 缓存]   99.0%  扩展并上传  |  29.74 GiB / 30.05 GiB  |  用时 53.27s  |  571.69 MiB/s  |  剩余 0.55s
+03:20:20  +01:24.4  [KV 缓存]   99.0%  扩展并上传  |  29.75 GiB / 30.05 GiB  |  用时 54.27s  |  561.43 MiB/s  |  剩余 0.53s
+03:20:21  +01:25.5  [KV 缓存]   99.1%  扩展并上传  |  29.78 GiB / 30.05 GiB  |  用时 55.35s  |  551.03 MiB/s  |  剩余 0.49s
+03:20:22  +01:26.5  [KV 缓存]   99.2%  扩展并上传  |  29.80 GiB / 30.05 GiB  |  用时 56.36s  |  541.52 MiB/s  |  剩余 0.46s
+03:20:23  +01:27.6  [KV 缓存]   99.3%  扩展并上传  |  29.82 GiB / 30.05 GiB  |  用时 57.42s  |  531.90 MiB/s  |  剩余 0.43s
+03:20:24  +01:28.6  [KV 缓存]   99.3%  扩展并上传  |  29.84 GiB / 30.05 GiB  |  用时 58.46s  |  522.69 MiB/s  |  剩余 0.40s
+03:20:25  +01:29.7  [KV 缓存]   99.4%  扩展并上传  |  29.86 GiB / 30.05 GiB  |  用时 59.50s  |  514.00 MiB/s  |  剩余 0.36s
+03:20:26  +01:30.1  [KV 缓存]   99.4%  [4/6] index_cache_scale_pool（每卡 0.04 GiB，CRC32 通过）  |  29.88 GiB / 30.05 GiB  |  用时 59.97s  |  510.16 MiB/s  |  剩余 0.34s  |  本阶段 18.90s
+03:20:26  +01:30.1  [KV 缓存]  [5/6] state_cache_pool  ·  解压校验 1.50 MiB，扩展到 24.75 MiB
+03:20:26  +01:30.2  [KV 缓存]   99.5%  [5/6] state_cache_pool（每卡 0.00 GiB，CRC32 通过）  |  29.90 GiB / 30.05 GiB  |  用时 59.99s  |  510.36 MiB/s  |  剩余 0.29s  |  本阶段 0.02s
+03:20:26  +01:30.2  [KV 缓存]  [6/6] draft_window_cache  ·  解压校验 74.25 MiB，扩展到 150.05 MiB
+03:20:26  +01:30.3  [KV 缓存]  100.0%  [6/6] draft_window_cache（每卡 0.02 GiB，CRC32 通过）  |  30.05 GiB / 30.05 GiB  |  用时 1m00.1s  |  512.11 MiB/s  |  本阶段 0.09s
+03:20:26  +01:30.4  [KV 缓存]  KV 扩展完成，6 个缓存池均通过 CRC32 校验。每卡 3.76 GiB，合计 30.05 GiB，用时 1m00.2s，总带宽 0.50 GiB/s。
+03:20:26  +01:30.4  [KV 缓存]  正在为每卡 32 个请求同步扩展后的 DSpark 状态和采样参数。
+03:20:26  +01:30.4  [KV 缓存]  缓存与状态均已就绪，每卡验证 128 个 token。
+03:20:26  +01:30.4  [执行]  输入已就绪，开始解码。预热轮不计入统计。
+03:20:26  +01:30.9  [预热]  1/3  主机耗时 517.61 ms  ·  接受数 3.500
+03:20:27  +01:31.1  [预热]  2/3  主机耗时 141.85 ms  ·  接受数 3.500
+03:20:27  +01:31.2  [预热]  3/3  主机耗时 129.51 ms  ·  接受数 3.500
+03:20:27  +01:31.2  [性能]  开始 10 轮正式测量，逐轮记录主机耗时和接受数。
+03:20:27  +01:31.3  [性能]   10.0%  GB256  测量 1/10  |  1/10  |  用时 0.12s  |  剩余 1.10s  |  主机 122.10 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.4  [性能]   20.0%  GB256  测量 2/10  |  2/10  |  用时 0.21s  |  剩余 0.84s  |  主机 87.87 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.5  [性能]   30.0%  GB256  测量 3/10  |  3/10  |  用时 0.29s  |  剩余 0.67s  |  主机 77.62 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.6  [性能]   40.0%  GB256  测量 4/10  |  4/10  |  用时 0.37s  |  剩余 0.55s  |  主机 80.75 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.6  [性能]   50.0%  GB256  测量 5/10  |  5/10  |  用时 0.45s  |  剩余 0.45s  |  主机 83.44 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.7  [性能]   60.0%  GB256  测量 6/10  |  6/10  |  用时 0.49s  |  剩余 0.33s  |  主机 36.20 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.7  [性能]   70.0%  GB256  测量 7/10  |  7/10  |  用时 0.53s  |  剩余 0.23s  |  主机 35.87 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.7  [性能]   80.0%  GB256  测量 8/10  |  8/10  |  用时 0.56s  |  剩余 0.14s  |  主机 35.56 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.8  [性能]   90.0%  GB256  测量 9/10  |  9/10  |  用时 0.60s  |  剩余 0.07s  |  主机 41.36 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.9  [性能]  100.0%  GB256  测量 10/10  |  10/10  |  用时 0.68s  |  主机 75.61 ms  ·  接受数 3.500  ·  s=4.00
+03:20:27  +01:31.9  [会话]  正在释放设备缓冲区、权重和通信域，关闭工作进程…
+03:20:29  +01:33.5  [会话]  会话已关闭，用时 1.61s
+03:20:29  +01:33.5  [计时]  解析设备轨迹，按逻辑卡序聚合各轮调度。
+03:20:29  +01:33.5  [计时]  aicore_wall_us  ·  10 轮各卡中位数（ms）  R0=22.995  R1=19.828  R2=19.883  R3=21.552  R4=20.773  R5=20.838  R6=20.354  R7=19.562
+03:20:29  +01:33.5  [计时]  10 轮集体完成时延，最小 / 中位 / 最大 20.036 / 23.065 / 24.268 ms
+03:20:29  +01:33.5  [计时]  启动偏差中位数 0.180 ms
+03:20:29  +01:33.5  [汇总]  等效 EP64  GB 256  ·  接受数 3.50000  ·  最快 / 最慢卡 19.562 / 22.995 ms  ·  TPOT 6.5699 ms  ·  八卡 38,965.5 tok/s  ·  aicore_wall_us
+03:20:29  +01:33.5  [报告]  用例结果已写入  $OUTPUT/perf/gb256.json
+03:20:29  +01:33.5  [结果]  命令已结束  ·  perf  ·  1m33.5s
+终端日志已保存  main/run-zh.log

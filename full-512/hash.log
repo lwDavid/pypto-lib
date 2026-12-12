@@ -1,6 +1,0 @@
-map_length 129280 shape torch.Size([2, 3, 8]) first and last 16000057 16000889
-device-full | 512-token prefill | native EP8 | 40 steps | 78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094
-CPU reconstruction using recorded anchor tokens and the previous three tokens | host-full | checkpoint reference IDs 15360 | differences 0
-CPU reconstruction using recorded anchor tokens and the previous three tokens | device-full | checkpoint reference IDs 15360 | differences 0
-Eight shards covered. Anchor/history transitions matched on all 320 request/step pairs.
-Rank 0 request 0 | prefill token count 1 | accepted tokens 62

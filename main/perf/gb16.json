@@ -1,0 +1,534 @@
+{
+  "accept_control": true,
+  "artifact_case_key": "ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+  "case_elapsed_sec": 39.76,
+  "case_key": "ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+  "collective_step_median_ms": 12.3789,
+  "compiled_per_rank_batch": 2,
+  "context_tokens": 131072,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "draft_local_physical_slots": 3,
+  "draft_logical_experts": 16,
+  "draft_weight_bank_size": 3,
+  "dump_seq_lens": [
+    131078,
+    131080,
+    131078,
+    131081,
+    131079,
+    131080,
+    131081,
+    131081
+  ],
+  "enable_chip_swimlane": 0,
+  "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+  "engram_layer_rows": [
+    384006168,
+    384016682
+  ],
+  "engram_mode": "device-full",
+  "environment": {
+    "cann_home": "$ASCEND_HOME_PATH",
+    "captured_at_local": "2026-12-13T03:00:08+08:00",
+    "captured_at_utc": "2026-12-12T19:00:08+00:00",
+    "hostname": "[host redacted]",
+    "model_dir": "$MODEL_DIR",
+    "model_dir_exists": true,
+    "os": "Linux (aarch64)",
+    "pins": {
+      "pto_isa": {
+        "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "path": "$PTO_ISA_ROOT",
+        "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "status": "ok"
+      },
+      "ptoas": {
+        "actual": "0.80",
+        "path": "$PTOAS_ROOT/ptoas.sh",
+        "requested": "0.80",
+        "status": "ok"
+      },
+      "pypto": {
+        "actual": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "extension_path": "$PYPTO_SRC/python/pypto/pypto_core.cpython-311-aarch64-linux-gnu.so",
+        "path": "$PYPTO_SRC",
+        "requested": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "status": "ok"
+      },
+      "pypto_lib": {
+        "actual": "2c802cff6fa9c5b9dd64777d0b70377080e2dc17",
+        "path": "$PYPTO_LIB_ROOT",
+        "requested": "2c802cff6fa9c5b9dd64777d0b70377080e2dc17",
+        "status": "ok",
+        "tree": "e9e9cb20a068710a91ceaf7276d2fd4ae9924c38"
+      },
+      "pypto_serving": {
+        "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "path": "$PYPTO_SERVING",
+        "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "status": "ok"
+      },
+      "simpler": {
+        "actual": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "extension_path": "$SIMPLER_ROOT/python/_task_interface.cpython-311-aarch64-linux-gnu.so",
+        "native_commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "path": "$SIMPLER_ROOT",
+        "requested": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "status": "ok"
+      }
+    },
+    "ptoas_root": "$PTOAS_ROOT",
+    "python_version": "3.11.6",
+    "repos": {
+      "pto_isa": {
+        "branch": "HEAD",
+        "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "dirty": false,
+        "path": "$PTO_ISA_ROOT",
+        "present": true
+      },
+      "pypto": {
+        "branch": "HEAD",
+        "commit": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "dirty": false,
+        "path": "$PYPTO_SRC",
+        "present": true
+      },
+      "pypto_lib": {
+        "branch": "fix/v41-decode-generation",
+        "commit": "2c802cff6fa9c5b9dd64777d0b70377080e2dc17",
+        "dirty": false,
+        "path": "$PYPTO_LIB_ROOT",
+        "present": true
+      },
+      "pypto_serving": {
+        "branch": "main",
+        "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "dirty": false,
+        "path": "$PYPTO_SERVING",
+        "present": true
+      },
+      "simpler": {
+        "branch": "HEAD",
+        "commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "dirty": false,
+        "path": "$SIMPLER_ROOT",
+        "present": true
+      },
+      "suite": {
+        "branch": "lwDavid/test-scripts",
+        "commit": "120bd5d8f4a1e321d92cd14d15693387fd8613f9",
+        "dirty": false,
+        "path": "$SUITE",
+        "present": true
+      }
+    },
+    "terminal_log": "main/run-zh.log",
+    "torch_version": "2.7.1+cpu",
+    "workdir": "$OUTPUT"
+  },
+  "ep_mode": 64,
+  "eplb": true,
+  "eplb_max_replicas": 8,
+  "equivalent_ep": true,
+  "fastest_rank_median_ms": 10.6393,
+  "global_batch": 16,
+  "global_tok_per_s_fastest": 5263.5,
+  "global_tok_per_s_slowest": 4528.51,
+  "host_launch_skew_median_ms": 0.1686,
+  "host_wall_median_ms": 44.597,
+  "input_identity": "7a862c02cb0cf88edeb1a7fa4cfbc7d5755acb1515bf80b53193a5e2d9f87d12",
+  "kv_source": "$OUTPUT/snapshots/full_128k_r1",
+  "lm_head_tp": 1,
+  "measured_accept_rate": 3.5,
+  "measured_active_width": 4.0,
+  "packed_routed_weights": true,
+  "per_card_tok_per_s_fastest": 657.94,
+  "per_card_tok_per_s_slowest": 566.06,
+  "per_rank_batch": 2,
+  "per_rank_verify_rows": 8,
+  "physical_ep": 8,
+  "planned_accept_rate": 3.5,
+  "rounds": 10,
+  "routing_mode": "real",
+  "run_identity": "07b15d2de293b843b5b4b91dd0e89f0befd685014bbc800770fed6b87b04b8f3",
+  "run_options": {
+    "accept_control": true,
+    "artifacts_root": "$OUTPUT/artifacts",
+    "device": "0,1,2,3,4,5,6,7",
+    "draft_weight_bank_size": 3,
+    "enable_chip_swimlane": 0,
+    "engram_mode": "device-full",
+    "ep_mode": 64,
+    "eplb": true,
+    "eplb_max_replicas": 8,
+    "global_batch": 16,
+    "lm_head_tp": 1,
+    "model_dir": "$MODEL_DIR",
+    "packed_routed_weights": true,
+    "prepacked_dir": "$EVAL_WORKDIR/prepacked",
+    "rounds": 10,
+    "routing_mode": "real",
+    "snapshot_dir": "$OUTPUT/snapshots/full_128k_r1",
+    "start_pos": 131072,
+    "synthetic_kv": false,
+    "synthetic_weights": false,
+    "target_accept_rate": 3.5,
+    "warmup": 3,
+    "weight_bank_size": 40,
+    "workdir": "$OUTPUT",
+    "zero_engram": false
+  },
+  "slowest_rank_median_ms": 12.3661,
+  "snapshot_engram_mode": "device-full",
+  "snapshot_id": "22adbe33ac954237b25c4330aae9e50f",
+  "snapshot_requests_per_rank": 1,
+  "strace": {
+    "collective_step_max_ms": 14.3015,
+    "collective_step_mean_ms": 12.3737,
+    "collective_step_median_ms": 12.3789,
+    "collective_step_min_ms": 10.9373,
+    "device_wall_per_rank_median_ms": {
+      "0": 12.4276,
+      "1": 11.6309,
+      "2": 11.3191,
+      "3": 11.2377,
+      "4": 11.1877,
+      "5": 11.3758,
+      "6": 11.3419,
+      "7": 10.699
+    },
+    "fastest_rank": 7,
+    "fastest_rank_median_ms": 10.6393,
+    "host_launch_skew_max_ms": 0.1924,
+    "host_launch_skew_median_ms": 0.1686,
+    "per_rank_median_ms": {
+      "0": 12.3661,
+      "1": 11.5681,
+      "2": 11.2579,
+      "3": 11.1768,
+      "4": 11.1303,
+      "5": 11.313,
+      "6": 11.2817,
+      "7": 10.6393
+    },
+    "per_rank_raw_us": {
+      "0": [
+        14274.46,
+        13563.506,
+        11522.366,
+        13133.088,
+        13270.786,
+        13217.724,
+        11599.168,
+        10988.311,
+        10883.889,
+        11044.547
+      ],
+      "1": [
+        11048.712,
+        12984.742,
+        11538.539,
+        13158.587,
+        13306.169,
+        13199.914,
+        11597.566,
+        10997.138,
+        10937.34,
+        11045.816
+      ],
+      "2": [
+        14219.795,
+        13634.715,
+        11526.448,
+        10616.511,
+        12703.479,
+        10565.402,
+        11566.055,
+        10989.343,
+        10925.449,
+        10959.806
+      ],
+      "3": [
+        14301.473,
+        10747.277,
+        11487.018,
+        13033.534,
+        10623.455,
+        13160.579,
+        11482.643,
+        10871.034,
+        10861.667,
+        10861.681
+      ],
+      "4": [
+        10538.581,
+        12638.663,
+        10739.617,
+        13025.623,
+        13075.926,
+        13126.747,
+        11418.137,
+        10815.972,
+        10765.195,
+        10842.431
+      ],
+      "5": [
+        11589.323,
+        10754.064,
+        11242.987,
+        12912.01,
+        13049.428,
+        12976.955,
+        11383.021,
+        10720.741,
+        10732.333,
+        10780.42
+      ],
+      "6": [
+        11435.704,
+        10588.481,
+        11274.55,
+        12931.134,
+        13019.358,
+        12934.241,
+        11288.904,
+        10648.953,
+        10667.998,
+        10785.44
+      ],
+      "7": [
+        11450.198,
+        10521.462,
+        10642.189,
+        12782.73,
+        12967.224,
+        12848.027,
+        10598.999,
+        10636.336,
+        10622.451,
+        10606.414
+      ]
+    },
+    "per_round_collective_ms": [
+      14.3015,
+      13.6347,
+      11.5385,
+      13.1586,
+      13.3062,
+      13.2177,
+      11.5992,
+      10.9971,
+      10.9373,
+      11.0458
+    ],
+    "slowest_rank": 0,
+    "slowest_rank_median_ms": 12.3661,
+    "source": "aicore_wall_us"
+  },
+  "synthetic_weights": false,
+  "target_accept_rate": 3.5,
+  "target_local_physical_slots": 7,
+  "target_logical_experts": 48,
+  "telemetry": {
+    "artifact_dir": "$OUTPUT/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+    "artifact_format": "v41_dspark_compiled_case_v3",
+    "build_identity": "4f4b6052d6d9ff1e0f3b0955bb2f0a6c820759ab026973b1c67f8856ed03b894",
+    "engram": {
+      "agg_gib_per_s": 17.43,
+      "bytes_per_card": 25345101408,
+      "checkpoint_layer_rows": [
+        384006168,
+        384016682
+      ],
+      "elapsed_sec": 10.836,
+      "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+      "mode": "device-full",
+      "parallel_size": 8,
+      "shard_rows": 48002086,
+      "storage": "device",
+      "table_rows": 384016688,
+      "total_bytes_8cards": 202760811264,
+      "zero_fill": false
+    },
+    "entry_name": "l3_decode_fwd_dspark_eval",
+    "hbm_per_card_bytes": {
+      "engram": 25345101408,
+      "estimated_total_with_ring": 47697111780,
+      "kv_cache_pools": 254971136,
+      "resident_tensors_total": 41791531748,
+      "ring_heap_reserved": 5905580032,
+      "rope_state_scratch": 103876796,
+      "weights": 16087582408
+    },
+    "host_orch_opt": {
+      "already_optimized": false,
+      "entry_digest_synced": true,
+      "entry_name": "l3_decode_fwd_dspark_eval",
+      "hoisted_invariant_tensors": 6,
+      "hoisted_rank_columns": 141,
+      "inlined_rank_columns": 141,
+      "loops_rewritten": 1,
+      "optimized": true,
+      "orig_path": "$OUTPUT/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682/compiled/orchestration/host_orch.py.orig",
+      "path": "$OUTPUT/artifacts/ep64_eplb1_gb16_rb2_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682/compiled/orchestration/host_orch.py"
+    },
+    "kv_cache": {
+      "agg_gib_per_s": 0.52,
+      "bytes_per_card": 254971136,
+      "crc32_verified": true,
+      "elapsed_sec": 3.676,
+      "max_seq_len": 131584,
+      "mode": "real_snapshot_expanded",
+      "pools": [
+        {
+          "bytes_8cards": 151388160,
+          "bytes_per_card": 18923520,
+          "crc32_verified": true,
+          "elapsed_sec": 0.123,
+          "pool": "window_cache_pool"
+        },
+        {
+          "bytes_8cards": 1516584960,
+          "bytes_per_card": 189573120,
+          "crc32_verified": true,
+          "elapsed_sec": 1.338,
+          "pool": "compressed_cache_pool"
+        },
+        {
+          "bytes_8cards": 337018880,
+          "bytes_per_card": 42127360,
+          "crc32_verified": true,
+          "elapsed_sec": 1.086,
+          "pool": "index_cache_pool"
+        },
+        {
+          "bytes_8cards": 21063680,
+          "bytes_per_card": 2632960,
+          "crc32_verified": true,
+          "elapsed_sec": 1.009,
+          "pool": "index_cache_scale_pool"
+        },
+        {
+          "bytes_8cards": 2359296,
+          "bytes_per_card": 294912,
+          "crc32_verified": true,
+          "elapsed_sec": 0.003,
+          "pool": "state_cache_pool"
+        },
+        {
+          "bytes_8cards": 11354112,
+          "bytes_per_card": 1419264,
+          "crc32_verified": true,
+          "elapsed_sec": 0.008,
+          "pool": "draft_window_cache"
+        }
+      ],
+      "snapshot_dir": "$OUTPUT/snapshots/full_128k_r1",
+      "source_anchor_tokens": 131080,
+      "source_requests_per_rank": 1,
+      "target_global_batch": 16,
+      "target_requests_per_rank": 2,
+      "total_bytes_8cards": 2039769088,
+      "zero_aliasing_verified": true
+    },
+    "weights": {
+      "agg_gib_per_s": 17.72,
+      "bytes_per_card": 16087582408,
+      "elapsed_sec": 6.766,
+      "per_card_gib_per_s": 2.21,
+      "phases": [
+        {
+          "agg_gib_per_s": 17.88,
+          "bytes_8cards": 14914818048,
+          "bytes_per_card": 1864352256,
+          "elapsed_sec": 0.777,
+          "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+        },
+        {
+          "agg_gib_per_s": 7.09,
+          "bytes_8cards": 10590617600,
+          "bytes_per_card": 1323827200,
+          "elapsed_sec": 1.391,
+          "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+        },
+        {
+          "agg_gib_per_s": 19.28,
+          "bytes_8cards": 55396830720,
+          "bytes_per_card": 6924603840,
+          "elapsed_sec": 2.676,
+          "phase": "[3/6] Target backbone shared weights (40 layers)"
+        },
+        {
+          "agg_gib_per_s": 9.6,
+          "bytes_8cards": 4169464896,
+          "bytes_per_card": 521183112,
+          "elapsed_sec": 0.404,
+          "phase": "[4/6] Drafter shared weights (3 layers)"
+        },
+        {
+          "agg_gib_per_s": 0.09,
+          "bytes_8cards": 566784,
+          "bytes_per_card": 70848,
+          "elapsed_sec": 0.006,
+          "phase": "[5/6] EPLB replica lookup tables (active)"
+        },
+        {
+          "agg_gib_per_s": 23.41,
+          "bytes_8cards": 157347840,
+          "bytes_per_card": 19668480,
+          "elapsed_sec": 0.006,
+          "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 33.37,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 0.392,
+          "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 34.27,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 0.382,
+          "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 33.78,
+          "bytes_8cards": 14037811200,
+          "bytes_per_card": 1754726400,
+          "elapsed_sec": 0.387,
+          "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 37.86,
+          "bytes_8cards": 1357579776,
+          "bytes_per_card": 169697472,
+          "elapsed_sec": 0.033,
+          "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+        }
+      ],
+      "tensor_count": 87,
+      "total_bytes_8cards": 128700659264,
+      "transfer_mode": "MAP_SHARED-DMA",
+      "weight_profile": "ep64_eplb1_t48x7_d16x3"
+    },
+    "worker_prepare_sec": 6.433
+  },
+  "timing_source": "aicore_wall_us",
+  "tpot_fastest_ms": 3.0398,
+  "tpot_slowest_ms": 3.5332,
+  "warmup": 3,
+  "weight_bank_size": 40,
+  "zero_engram": false
+}
