@@ -1,6 +1,18 @@
 # DeepSeek V4.1 Flash · DSpark · PR #2198
 
-[Source code](https://github.com/lwDavid/pypto-lib/tree/762a144da1c2eca0599a6ef63b8520ec2c308fef/scripts/v41_dspark_eval) · [PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [中文报告](zh/report.md) · [English report](en/report.md)
+[Source code](https://github.com/lwDavid/pypto-lib/tree/762a144da1c2eca0599a6ef63b8520ec2c308fef/scripts/v41_dspark_eval) · [PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [中文报告](full-512/zh/report.md) · [English report](full-512/en/report.md)
+
+## 512 tokens · 完整表实测 · Full-table run
+
+在 8 张 A5 上重新预填充，每卡 1 个请求，真实权重、原生 EP8、EPLB 关闭、LM-head TP8、自然接受。服务端和独立执行端核对的输出、逐步循环状态、MTP 缓存和首步隐藏张量均逐位一致，40/40 步通过。首个请求的中文问题生成了 1 个预填充 token 和 62 个后续 token，包含重复符号，未形成连贯回答。本次验证范围为执行一致性。尚未重测完整表 128K 性能。
+
+Fresh prefill on eight A5 devices used real weights, native EP8, one request per rank, EPLB off, LM-head TP8 and natural acceptance. The standalone and serving paths matched bit for bit at all 40 steps, including recurrent state, MTP buffers and the recorded first-step hidden tensors. The first request produced one initial token and 62 accepted tokens. It degenerated into repeated punctuation and did not give a coherent answer. This check establishes replay consistency. Full-table 128K performance remains unmeasured.
+
+- [中文报告](full-512/zh/report.md) · [English report](full-512/en/report.md) · [精度数据 / Recorded outputs](full-512/accuracy/accuracy_result.json)
+- [八卡现场打屏 / Device run](full-512/run-zh.log) · [中文回放](full-512/zh/report.log) · [English replay](full-512/en/report.log)
+- [实测轨迹哈希核验 / Hash cross-check](full-512/hash.log). 依据每步记录的锚点 token 和历史，在 CPU 上重建查表 ID。The CPU comparison reconstructs 15,360 addresses per placement from the recorded anchor tokens and their histories across 40 steps and eight ranks. Direct device memory addresses were not recorded.
+
+设备日志已隐藏主机路径、省略子进程编号和重复的 UDMA 版本文件诊断。The device transcript omits child process IDs and repeated UDMA version-file diagnostics. Machine paths are redacted. Only one device run was used for the two languages.
 
 ## 128K · 历史缩表记录 · Archived reduced-table measurements
 
