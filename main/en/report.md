@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-13T19:35:27+08:00 · 2026-12-13T11:35:27+00:00 UTC
+2026-12-14T01:40:55+08:00 · 2026-12-13T17:40:55+00:00 UTC
 
 ## Results at a glance
 
@@ -19,10 +19,10 @@ A dash indicates an unrecorded or inapplicable value.
 | Engram rows per layer | 384006168, 384016682 |
 | Engram hash identity | 78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094 |
 | Prompt tokens | 131072 |
-| Sequence lengths at capture | 131080, 131081, 131078, 131081, 131079, 131077, 131081, 131081 |
+| Sequence lengths at capture | 131080, 131081, 131078, 131081, 131079, 131077, 131081, 131079 |
 | Requests per card / total | 1, 8 |
 | KV snapshot | $OUTPUT/snapshots/full_128k_r1 |
-| Verification time | 49.14s |
+| Verification time | 50.72s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -39,46 +39,46 @@ Confidence error limit 1.00e-04
 
 | Step | Result | Width | Counts | Accepted IDs | Last sample | Draft IDs | Committed | Max confidence error | Max MTP error | State differences | Mean accepted |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 1 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 2 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
-| 3 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 4 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 5 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 6 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 7 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 0 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
+| 1 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
+| 2 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.125 |
+| 3 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
+| 4 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
+| 5 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
+| 6 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.500 |
+| 7 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
 | 8 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 9 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
-| 10 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
-| 11 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.250 |
-| 12 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 13 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 14 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 15 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
-| 16 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 17 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 18 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 19 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 20 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.250 |
-| 21 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 22 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 23 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 24 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 25 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 26 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 27 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
-| 28 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 29 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
-| 30 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
-| 31 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
-| 32 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 33 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 34 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 35 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 36 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 37 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 38 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 39 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
+| 9 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 10 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
+| 11 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
+| 12 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
+| 13 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
+| 14 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
+| 15 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
+| 16 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
+| 17 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
+| 18 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
+| 19 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 20 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 21 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
+| 22 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.625 |
+| 23 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
+| 24 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
+| 25 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
+| 26 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.375 |
+| 27 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
+| 28 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
+| 29 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 30 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
+| 31 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.125 |
+| 32 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
+| 33 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
+| 34 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
+| 35 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
+| 36 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
+| 37 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
+| 38 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
+| 39 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
 
 ## Decode performance
 
@@ -112,49 +112,49 @@ One decode call processes the entire batch per step. Verification covers every a
 
 | EP | B/card | GB | Verify rows/card | Calls/step | Panel bytes (target / draft) | Planned acceptance | Measured acceptance | Primary TPOT (ms) | Fastest TPOT (ms) | tok/s/card | 8-card tok/s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.5578 | 3.5070 | 2,248.6 | 17,988.8 |
-| EP8 native | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 4.1031 | 4.0535 | 3,899.5 | 31,196.0 |
-| EP8 native | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.4622 | 5.4246 | 5,858.5 | 46,867.8 |
-| EP8 native | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.6690 | 8.6323 | 7,382.6 | 59,061.0 |
-| EP8 native | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.7162 | 15.6780 | 8,144.4 | 65,155.6 |
-| EP64 equivalent | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 2.7889 | 2.7588 | 2,868.5 | 22,947.8 |
-| EP64 equivalent | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.5069 | 3.4827 | 4,562.5 | 36,499.9 |
-| EP64 equivalent | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.0447 | 5.0137 | 6,343.3 | 50,746.5 |
-| EP64 equivalent | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.2094 | 8.1835 | 7,795.9 | 62,367.5 |
-| EP64 equivalent | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.0314 | 15.0064 | 8,515.5 | 68,123.9 |
-| EP64 equivalent | 256 | 2048 | 1024 | 1 | 128, 128 | 3.50000 | 3.50000 | 28.8114 | 28.7975 | 8,885.4 | 71,083.0 |
+| EP8 native | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.4897 | 3.4636 | 2,292.4 | 18,339.5 |
+| EP8 native | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 4.0053 | 3.9841 | 3,994.7 | 31,957.5 |
+| EP8 native | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.3617 | 5.3433 | 5,968.3 | 47,746.4 |
+| EP8 native | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.6426 | 8.6059 | 7,405.2 | 59,241.6 |
+| EP8 native | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.6482 | 15.6238 | 8,179.8 | 65,438.7 |
+| EP64 equivalent | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 2.6705 | 2.6309 | 2,995.7 | 23,965.7 |
+| EP64 equivalent | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.3819 | 3.3594 | 4,731.1 | 37,849.0 |
+| EP64 equivalent | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 4.9043 | 4.8900 | 6,524.9 | 52,199.6 |
+| EP64 equivalent | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.1413 | 8.1218 | 7,861.2 | 62,889.6 |
+| EP64 equivalent | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 14.9733 | 14.9422 | 8,548.5 | 68,388.2 |
+| EP64 equivalent | 256 | 2048 | 1024 | 1 | 128, 128 | 3.50000 | 3.50000 | 28.3949 | 28.3303 | 9,015.7 | 72,125.7 |
 
 ### Step latency (ms)
 
 | EP | B/card | GB | Timing source | Fastest | Slowest | Collective | Host | Launch skew |
 |---|---|---|---|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | aicore_wall_us | 12.275 | 12.452 | 12.452 | 40.740 | 0.165 |
-| EP8 native | 16 | 128 | aicore_wall_us | 14.187 | 14.361 | 14.373 | 44.763 | 0.225 |
-| EP8 native | 32 | 256 | aicore_wall_us | 18.986 | 19.118 | 19.118 | 49.748 | 0.235 |
-| EP8 native | 64 | 512 | aicore_wall_us | 30.213 | 30.341 | 30.341 | 60.816 | 0.240 |
-| EP8 native | 128 | 1024 | aicore_wall_us | 54.873 | 55.007 | 55.008 | 88.600 | 0.139 |
-| EP64 equivalent | 8 | 64 | aicore_wall_us | 9.656 | 9.761 | 9.761 | 37.272 | 0.123 |
-| EP64 equivalent | 16 | 128 | aicore_wall_us | 12.190 | 12.274 | 12.295 | 44.472 | 0.327 |
-| EP64 equivalent | 32 | 256 | aicore_wall_us | 17.548 | 17.656 | 17.660 | 47.700 | 0.177 |
-| EP64 equivalent | 64 | 512 | aicore_wall_us | 28.642 | 28.733 | 28.733 | 58.188 | 0.199 |
-| EP64 equivalent | 128 | 1024 | aicore_wall_us | 52.522 | 52.610 | 52.613 | 83.777 | 0.182 |
-| EP64 equivalent | 256 | 2048 | aicore_wall_us | 100.791 | 100.840 | 100.840 | 133.814 | 0.170 |
+| EP8 native | 8 | 64 | aicore_wall_us | 12.123 | 12.214 | 12.214 | 50.343 | 0.135 |
+| EP8 native | 16 | 128 | aicore_wall_us | 13.944 | 14.019 | 14.019 | 51.797 | 0.196 |
+| EP8 native | 32 | 256 | aicore_wall_us | 18.701 | 18.766 | 18.768 | 57.179 | 0.202 |
+| EP8 native | 64 | 512 | aicore_wall_us | 30.121 | 30.249 | 30.250 | 70.200 | 0.180 |
+| EP8 native | 128 | 1024 | aicore_wall_us | 54.683 | 54.769 | 54.769 | 94.542 | 0.209 |
+| EP64 equivalent | 8 | 64 | aicore_wall_us | 9.208 | 9.347 | 9.347 | 46.241 | 0.163 |
+| EP64 equivalent | 16 | 128 | aicore_wall_us | 11.758 | 11.836 | 11.852 | 49.981 | 0.155 |
+| EP64 equivalent | 32 | 256 | aicore_wall_us | 17.115 | 17.165 | 17.170 | 57.596 | 0.191 |
+| EP64 equivalent | 64 | 512 | aicore_wall_us | 28.426 | 28.494 | 28.505 | 66.267 | 0.169 |
+| EP64 equivalent | 128 | 1024 | aicore_wall_us | 52.298 | 52.407 | 52.408 | 93.640 | 0.192 |
+| EP64 equivalent | 256 | 2048 | aicore_wall_us | 99.156 | 99.382 | 99.382 | 145.314 | 0.178 |
 
 ### Median step latency by rank (ms)
 
 | EP | B/card | GB | R0 | R1 | R2 | R3 | R4 | R5 | R6 | R7 | Spread | Collective min / mean / max |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | 12.443 | 12.452 | 12.420 | 12.380 | 12.419 | 12.391 | 12.404 | 12.275 | 0.178 | 12.192 / 12.474 / 12.958 |
-| EP8 native | 16 | 128 | 14.358 | 14.361 | 14.319 | 14.335 | 14.352 | 14.315 | 14.352 | 14.187 | 0.174 | 14.222 / 14.447 / 14.953 |
-| EP8 native | 32 | 256 | 19.070 | 19.008 | 19.118 | 19.116 | 19.114 | 19.084 | 19.048 | 18.986 | 0.131 | 18.957 / 19.208 / 19.591 |
-| EP8 native | 64 | 512 | 30.301 | 30.341 | 30.299 | 30.218 | 30.213 | 30.308 | 30.214 | 30.317 | 0.128 | 29.872 / 30.298 / 30.624 |
-| EP8 native | 128 | 1024 | 54.885 | 55.007 | 54.960 | 54.953 | 54.944 | 54.941 | 54.907 | 54.873 | 0.134 | 54.685 / 55.189 / 56.258 |
-| EP64 equivalent | 8 | 64 | 9.761 | 9.737 | 9.738 | 9.709 | 9.661 | 9.686 | 9.656 | 9.687 | 0.106 | 9.677 / 9.752 / 9.789 |
-| EP64 equivalent | 16 | 128 | 12.273 | 12.274 | 12.258 | 12.245 | 12.253 | 12.213 | 12.197 | 12.190 | 0.084 | 12.174 / 12.287 / 12.383 |
-| EP64 equivalent | 32 | 256 | 17.656 | 17.652 | 17.645 | 17.617 | 17.629 | 17.548 | 17.561 | 17.599 | 0.108 | 17.562 / 17.665 / 17.810 |
-| EP64 equivalent | 64 | 512 | 28.733 | 28.703 | 28.694 | 28.669 | 28.694 | 28.642 | 28.676 | 28.680 | 0.091 | 28.381 / 28.709 / 29.025 |
-| EP64 equivalent | 128 | 1024 | 52.610 | 52.588 | 52.593 | 52.581 | 52.596 | 52.522 | 52.591 | 52.564 | 0.088 | 52.360 / 52.653 / 53.354 |
-| EP64 equivalent | 256 | 2048 | 100.810 | 100.840 | 100.812 | 100.794 | 100.807 | 100.803 | 100.791 | 100.800 | 0.049 | 100.457 / 100.934 / 102.264 |
+| EP8 native | 8 | 64 | 12.214 | 12.123 | 12.125 | 12.201 | 12.188 | 12.208 | 12.206 | 12.177 | 0.091 | 11.895 / 12.206 / 12.376 |
+| EP8 native | 16 | 128 | 14.007 | 14.019 | 13.997 | 14.000 | 13.995 | 13.992 | 13.944 | 13.973 | 0.074 | 13.838 / 14.053 / 14.227 |
+| EP8 native | 32 | 256 | 18.766 | 18.738 | 18.718 | 18.742 | 18.730 | 18.759 | 18.705 | 18.701 | 0.064 | 18.596 / 18.812 / 19.388 |
+| EP8 native | 64 | 512 | 30.231 | 30.249 | 30.121 | 30.225 | 30.203 | 30.203 | 30.203 | 30.170 | 0.128 | 30.055 / 30.254 / 30.563 |
+| EP8 native | 128 | 1024 | 54.718 | 54.769 | 54.746 | 54.747 | 54.700 | 54.739 | 54.711 | 54.683 | 0.086 | 54.321 / 54.897 / 55.885 |
+| EP64 equivalent | 8 | 64 | 9.347 | 9.296 | 9.296 | 9.320 | 9.208 | 9.252 | 9.257 | 9.250 | 0.138 | 9.324 / 9.353 / 9.391 |
+| EP64 equivalent | 16 | 128 | 11.836 | 11.832 | 11.818 | 11.830 | 11.805 | 11.785 | 11.799 | 11.758 | 0.079 | 11.800 / 11.848 / 11.914 |
+| EP64 equivalent | 32 | 256 | 17.155 | 17.130 | 17.140 | 17.143 | 17.165 | 17.145 | 17.154 | 17.115 | 0.050 | 17.073 / 17.181 / 17.323 |
+| EP64 equivalent | 64 | 512 | 28.485 | 28.492 | 28.449 | 28.494 | 28.445 | 28.436 | 28.434 | 28.426 | 0.068 | 28.266 / 28.510 / 28.652 |
+| EP64 equivalent | 128 | 1024 | 52.407 | 52.357 | 52.377 | 52.316 | 52.349 | 52.340 | 52.298 | 52.304 | 0.109 | 51.696 / 52.366 / 52.793 |
+| EP64 equivalent | 256 | 2048 | 99.267 | 99.239 | 99.350 | 99.345 | 99.382 | 99.288 | 99.156 | 99.264 | 0.226 | 98.165 / 99.276 / 99.949 |
 
 ### Cases skipped for HBM capacity
 
@@ -168,18 +168,18 @@ Per-card estimates use compiled tensors, cache geometry and the runtime heap. Co
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.50s | 23.97 | 23.60 GiB / 11.00s | 0.13 GiB / 2.14s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
-| EP8 native · GB 64 | MAP_SHARED-DMA | 45.27 GiB / 14.52s | 24.95 | 23.60 GiB / 10.82s | 0.94 GiB / 0.84s | real_snapshot_expanded | Verified | 69.91 GiB | 2.00 GiB |
-| EP8 native · GB 128 | MAP_SHARED-DMA | 45.27 GiB / 14.51s | 24.96 | 23.60 GiB / 10.67s | 1.88 GiB / 1.18s | real_snapshot_expanded | Verified | 70.85 GiB | 2.00 GiB |
-| EP8 native · GB 256 | MAP_SHARED-DMA | 45.27 GiB / 13.90s | 26.05 | 23.60 GiB / 10.29s | 3.76 GiB / 1.96s | real_snapshot_expanded | Verified | 72.73 GiB | 4.00 GiB |
-| EP8 native · GB 512 | MAP_SHARED-DMA | 45.27 GiB / 39.48s | 9.17 | 23.60 GiB / 9.82s | 7.51 GiB / 3.12s | real_snapshot_expanded | Verified | 76.49 GiB | 4.00 GiB |
-| EP8 native · GB 1024 | MAP_SHARED-DMA | 45.27 GiB / 14.46s | 25.04 | 23.60 GiB / 11.43s | 15.01 GiB / 7.54s | real_snapshot_expanded | Verified | 84.02 GiB | 4.00 GiB |
-| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 6.43s | 18.63 | 23.60 GiB / 9.96s | 0.94 GiB / 0.80s | real_snapshot_expanded | Verified | 39.63 GiB | 2.00 GiB |
-| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 7.26s | 16.52 | 23.60 GiB / 9.87s | 1.88 GiB / 1.13s | real_snapshot_expanded | Verified | 40.57 GiB | 2.00 GiB |
-| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 7.00s | 17.12 | 23.60 GiB / 10.36s | 3.76 GiB / 1.88s | real_snapshot_expanded | Verified | 42.45 GiB | 4.00 GiB |
-| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.72s | 17.83 | 23.60 GiB / 10.00s | 7.51 GiB / 3.59s | real_snapshot_expanded | Verified | 46.21 GiB | 8.00 GiB |
-| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 7.17s | 16.72 | 23.60 GiB / 10.32s | 15.01 GiB / 7.16s | real_snapshot_expanded | Verified | 53.74 GiB | 16.00 GiB |
-| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 6.77s | 17.71 | 23.60 GiB / 10.49s | 30.03 GiB / 13.67s | real_snapshot_expanded | Verified | 68.79 GiB | 16.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 13.72s | 25.32 | 23.60 GiB / 10.57s | 0.13 GiB / 0.70s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
+| EP8 native · GB 64 | MAP_SHARED-DMA | 45.27 GiB / 14.11s | 25.66 | 23.60 GiB / 12.31s | 0.94 GiB / 0.86s | real_snapshot_expanded | Verified | 69.91 GiB | 2.00 GiB |
+| EP8 native · GB 128 | MAP_SHARED-DMA | 45.27 GiB / 12.83s | 28.23 | 23.60 GiB / 10.34s | 1.88 GiB / 1.20s | real_snapshot_expanded | Verified | 70.85 GiB | 2.00 GiB |
+| EP8 native · GB 256 | MAP_SHARED-DMA | 45.27 GiB / 13.61s | 26.61 | 23.60 GiB / 11.70s | 3.76 GiB / 1.83s | real_snapshot_expanded | Verified | 72.73 GiB | 4.00 GiB |
+| EP8 native · GB 512 | MAP_SHARED-DMA | 45.27 GiB / 14.06s | 25.75 | 23.60 GiB / 12.89s | 7.51 GiB / 3.48s | real_snapshot_expanded | Verified | 76.49 GiB | 4.00 GiB |
+| EP8 native · GB 1024 | MAP_SHARED-DMA | 45.27 GiB / 13.29s | 27.24 | 23.60 GiB / 10.31s | 15.01 GiB / 6.68s | real_snapshot_expanded | Verified | 84.02 GiB | 4.00 GiB |
+| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 6.40s | 18.73 | 23.60 GiB / 11.51s | 0.94 GiB / 0.78s | real_snapshot_expanded | Verified | 39.63 GiB | 2.00 GiB |
+| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 6.69s | 17.92 | 23.60 GiB / 11.80s | 1.88 GiB / 1.16s | real_snapshot_expanded | Verified | 40.57 GiB | 2.00 GiB |
+| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 7.24s | 16.55 | 23.60 GiB / 11.04s | 3.76 GiB / 2.91s | real_snapshot_expanded | Verified | 42.45 GiB | 4.00 GiB |
+| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.72s | 17.84 | 23.60 GiB / 10.75s | 7.51 GiB / 4.10s | real_snapshot_expanded | Verified | 46.21 GiB | 8.00 GiB |
+| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 6.44s | 18.62 | 23.60 GiB / 10.12s | 15.01 GiB / 7.37s | real_snapshot_expanded | Verified | 53.74 GiB | 16.00 GiB |
+| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 6.70s | 17.88 | 23.60 GiB / 10.21s | 30.03 GiB / 12.78s | real_snapshot_expanded | Verified | 68.79 GiB | 16.00 GiB |
 
 ## Metric definitions
 
@@ -205,11 +205,17 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 - Measurement log main/run-zh.log
 - Measurement log main/run-zh.log
 - Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
-| pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | No | $SUITE |
+| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -234,8 +240,8 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
-| pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | No | $SUITE |
+| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -256,7 +262,7 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261213_193527 |
+| Report ID | v41_dspark_eval_20261214_014055 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |
@@ -275,7 +281,7 @@ Serving generated the initial token and 7 warmup tokens. The rest comes from ver
 
 | Rank | Request | Accepted tokens | Engram |
 |---|---|---|---|
-| 0 | 0 | 90 | device-full  ·  full tables |
+| 0 | 0 | 88 | device-full  ·  full tables |
 
 **Question**
 
@@ -286,5 +292,5 @@ Serving generated the initial token and 7 warmup tokens. The rest comes from ver
 **Model answer (excerpt)**
 
 ~~~text
-第一句：KV 缓存把已生成 token 的 Key/Value 张量按层保存下来，解码新 token 时只需计算当前 token 的 Q/K/V 并与缓存拼接，避免对全部历史 token 重复做前向投影，从而把每步注意力计算从与序列长度平方相关降为与序列长度线性相关。第二句：这样每步解码的主要开销从重复的矩阵乘计算转为一次缓存读取加增量计算，显著
+第一句：KV 缓存把已生成 token 的键和值保存下来，解码新 token 时只需计算当前 token 的 Q/K/V 并复用历史 K/V，避免对全部前缀重复做注意力投影，从而把每步解码的计算量从随序列长度平方增长降为线性增长。第二句：由于自回归解码每步只生成一个 token、计算高度受内存带宽限制，KV 缓存用额外显存换取大幅
 ~~~

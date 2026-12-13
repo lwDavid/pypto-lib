@@ -1,24 +1,24 @@
 Recording this run  diagnostics/doctor-en.log
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:40  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
+23:40:17  +00:01.1  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
   Command    doctor
   Language   English
   Display    Verbose · scrolling
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:40  +00:01.2  [CONFIG]  Configuration loaded  $OUTPUT/eval.json
-19:11:40  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
-19:11:40  +00:01.2  [ENV]  Checking sources and build tools
-19:11:41  +00:01.4  [VERSION]  pypto-lib       a7ae8a02fdb5  verified
-19:11:41  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
-19:11:41  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
-19:11:41  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
-19:11:41  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
-19:11:41  +00:01.4  [VERSION]  PTOAS           0.80          verified
-19:11:41  +00:01.9  [CHECK]  Native simpler extension matches its source
-19:11:41  +00:01.9  [VERSION]  PyPTO records runtime ceb99e6a1b48. Using the separately pinned simpler 6fd84a3e4271.
-19:11:41  +00:01.9  [ENV]  Sources configured  ·  work directory $OUTPUT
+23:40:17  +00:01.1  [CONFIG]  Configuration loaded  $OUTPUT/eval.json
+23:40:17  +00:01.1  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+23:40:17  +00:01.1  [ENV]  Checking sources and build tools
+23:40:17  +00:01.4  [VERSION]  pypto-lib       16d15428bfe7  verified
+23:40:17  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
+23:40:17  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
+23:40:17  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
+23:40:17  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
+23:40:17  +00:01.4  [VERSION]  PTOAS           0.80          verified
+23:40:17  +00:01.9  [CHECK]  Native simpler extension matches its source
+23:40:17  +00:01.9  [VERSION]  PyPTO records runtime ceb99e6a1b48. Using the separately pinned simpler 6fd84a3e4271.
+23:40:17  +00:01.9  [ENV]  Sources configured  ·  work directory $OUTPUT
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:42  +00:02.3  [STAGE]  Environment and inputs
+23:40:18  +00:02.3  [STAGE]  Environment and inputs
   Host                [host redacted]  ·  Linux (aarch64)
   Python / PyTorch    3.11.6 / 2.7.1+cpu
   CANN                $ASCEND_HOME_PATH
@@ -26,48 +26,48 @@ Recording this run  diagnostics/doctor-en.log
   Checkpoint          $MODEL_DIR
   Working directory   $OUTPUT
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:42  +00:02.3  [ASSETS]  Backbone packed
-19:11:42  +00:02.3  [ASSETS]  ep64_eplb0_t48x6_d16x2  ·  Rank 0 in page cache 0%
-19:11:42  +00:02.3  [ASSETS]  ep64_eplb1_t48x7_d16x3  ·  Rank 0 in page cache 100%
-19:11:42  +00:02.3  [ASSETS]  ep8_eplb0_t384x48_d128x16  ·  Rank 0 in page cache 100%
-19:11:42  +00:02.3  [ASSETS]  Found 0 build markers. Versions are checked before use.
-19:11:42  +00:02.3  [ASSETS]  KV snapshots  chat_d2c3a181e8d8b965, full_128k_r1
+23:40:18  +00:02.3  [ASSETS]  Backbone packed
+23:40:18  +00:02.3  [ASSETS]  ep64_eplb0_t48x6_d16x2  ·  Rank 0 in page cache 0%
+23:40:18  +00:02.3  [ASSETS]  ep64_eplb1_t48x7_d16x3  ·  Rank 0 in page cache 96%
+23:40:18  +00:02.3  [ASSETS]  ep8_eplb0_t384x48_d128x16  ·  Rank 0 in page cache 98%
+23:40:18  +00:02.3  [ASSETS]  Found 13 build markers. Versions are checked before use.
+23:40:18  +00:02.3  [ASSETS]  KV snapshots  —
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:42  +00:02.3  [STAGE]  CPU self-tests  ·  no device required
+23:40:18  +00:02.3  [STAGE]  CPU self-tests  ·  no device required
 ────────────────────────────────────────────────────────────────────────────────────────
-19:11:42  +00:02.3  [SELFTEST]  [PASS 1/15] entries.py strict In -> InOut -> Out & -> None contract (latest PyPTO 1005/1006)
-19:11:42  +00:02.3  [SELFTEST]  Checking 15 entry and shape combinations
-19:11:44  +00:04.6  [SELFTEST]  01/15  ·  EP8 native  ·  B1 · GB8  ·  EPLB Off  ·  l3_decode_fwd_dspark  ✓
-19:11:46  +00:06.8  [SELFTEST]  02/15  ·  EP64 equivalent  ·  B1 · GB8  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:11:48  +00:09.0  [SELFTEST]  03/15  ·  EP64 equivalent  ·  B2 · GB16  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:11:50  +00:11.2  [SELFTEST]  04/15  ·  EP64 equivalent  ·  B4 · GB32  ·  EPLB Off  ·  l3_decode_fwd_dspark_eval  ✓
-19:11:53  +00:13.5  [SELFTEST]  05/15  ·  EP64 equivalent  ·  B8 · GB64  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:11:55  +00:15.8  [SELFTEST]  06/15  ·  EP64 equivalent  ·  B16 · GB128  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:11:57  +00:18.0  [SELFTEST]  07/15  ·  EP64 equivalent  ·  B32 · GB256  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:00  +00:20.5  [SELFTEST]  08/15  ·  EP64 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:02  +00:23.0  [SELFTEST]  09/15  ·  EP64 equivalent  ·  B128 · GB1024  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:05  +00:25.2  [SELFTEST]  10/15  ·  EP64 equivalent  ·  B256 · GB2048  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:07  +00:27.8  [SELFTEST]  11/15  ·  EP8 native  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:09  +00:30.0  [SELFTEST]  12/15  ·  EP8 native  ·  B128 · GB1024  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:12  +00:32.4  [SELFTEST]  13/15  ·  EP8 native  ·  B256 · GB2048  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:14  +00:34.7  [SELFTEST]  14/15  ·  EP16 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:17  +00:37.2  [SELFTEST]  15/15  ·  EP32 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
-19:12:17  +00:37.2  [SELFTEST]  [PASS 2/15] Native batch capacity, MTP extent and entry selection up to 256 requests/card
-19:12:17  +00:37.3  [SELFTEST]  [PASS 3/15] EPLB placement & real/balanced routing invariants (56/24 physical slots)
-19:12:17  +00:37.3  [SELFTEST]  [PASS 4/15] Exactly 3.5 accepted tokens per request per step across 8 to 256 requests per card
-19:12:18  +00:39.1  [ENGRAM]  host-full  ·  384 lookup IDs matched the checkpoint reference across all eight shards.
-19:12:18  +00:39.1  [ENGRAM]  device-full  ·  384 lookup IDs matched the checkpoint reference across all eight shards.
-19:12:18  +00:39.1  [SELFTEST]  [PASS 5/15] Full Engram hash IDs, eight-way placement, padding and snapshot checks
-19:12:19  +00:39.6  [SELFTEST]  [PASS 6/15] LZ4+CRC32 and 256 independent request slots per card
-19:12:19  +00:39.6  [SELFTEST]  [PASS 7/15] lm_head_project (TP=1) drains AIC/AIV PIPE_ALL before exit
-19:12:19  +00:39.6  [SELFTEST]  [PASS 8/15] host_orch_opt AST rewrite, digest sync, backup/restore, and group-submit equivalence
-19:12:19  +00:39.8  [SELFTEST]  [PASS 9/15] Automated timestamped report schema (Markdown + JSON + CSV)
-19:12:19  +00:39.8  [SELFTEST]  [PASS 10/15] EP8..64 placement, EP8 weight reuse and balanced acceptance
-19:12:19  +00:39.8  [SELFTEST]  [PASS 11/15] Stale artifacts and physical device to rank mapping
-19:12:20  +00:41.2  [SELFTEST]  [PASS 12/15] Accuracy, state and trace validation
-19:12:20  +00:41.2  [SELFTEST]  [PASS 13/15] Matrix, acceptance, CLI, cache invalidation and paused dump
-19:12:21  +00:41.4  [SELFTEST]  [PASS 14/15] Bilingual progress and plain-text logs
-19:12:21  +00:41.4  [SELFTEST]  [PASS 15/15] Revision pins and checkout isolation
-19:12:21  +00:41.4  [RESULT]  CPU checks completed. See above for any skips.
-19:12:21  +00:41.4  [RESULT]  Command finished  ·  doctor  ·  41.45s
+23:40:18  +00:02.3  [SELFTEST]  [PASS 1/15] entries.py strict In -> InOut -> Out & -> None contract (latest PyPTO 1005/1006)
+23:40:18  +00:02.3  [SELFTEST]  Checking 15 entry and shape combinations
+23:40:20  +00:04.7  [SELFTEST]  01/15  ·  EP8 native  ·  B1 · GB8  ·  EPLB Off  ·  l3_decode_fwd_dspark  ✓
+23:40:23  +00:07.0  [SELFTEST]  02/15  ·  EP64 equivalent  ·  B1 · GB8  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:25  +00:09.5  [SELFTEST]  03/15  ·  EP64 equivalent  ·  B2 · GB16  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:27  +00:11.7  [SELFTEST]  04/15  ·  EP64 equivalent  ·  B4 · GB32  ·  EPLB Off  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:29  +00:13.9  [SELFTEST]  05/15  ·  EP64 equivalent  ·  B8 · GB64  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:32  +00:16.3  [SELFTEST]  06/15  ·  EP64 equivalent  ·  B16 · GB128  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:34  +00:18.7  [SELFTEST]  07/15  ·  EP64 equivalent  ·  B32 · GB256  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:36  +00:20.9  [SELFTEST]  08/15  ·  EP64 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:39  +00:23.4  [SELFTEST]  09/15  ·  EP64 equivalent  ·  B128 · GB1024  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:41  +00:25.6  [SELFTEST]  10/15  ·  EP64 equivalent  ·  B256 · GB2048  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:43  +00:27.8  [SELFTEST]  11/15  ·  EP8 native  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:46  +00:30.0  [SELFTEST]  12/15  ·  EP8 native  ·  B128 · GB1024  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:48  +00:32.3  [SELFTEST]  13/15  ·  EP8 native  ·  B256 · GB2048  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:50  +00:34.5  [SELFTEST]  14/15  ·  EP16 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:52  +00:36.7  [SELFTEST]  15/15  ·  EP32 equivalent  ·  B64 · GB512  ·  EPLB On  ·  l3_decode_fwd_dspark_eval  ✓
+23:40:52  +00:36.7  [SELFTEST]  [PASS 2/15] Native batch capacity, MTP extent and entry selection up to 256 requests/card
+23:40:52  +00:36.8  [SELFTEST]  [PASS 3/15] EPLB placement & real/balanced routing invariants (56/24 physical slots)
+23:40:52  +00:36.8  [SELFTEST]  [PASS 4/15] Exactly 3.5 accepted tokens per request per step across 8 to 256 requests per card
+23:40:54  +00:38.5  [ENGRAM]  host-full  ·  384 lookup IDs matched the checkpoint reference across all eight shards.
+23:40:54  +00:38.5  [ENGRAM]  device-full  ·  384 lookup IDs matched the checkpoint reference across all eight shards.
+23:40:54  +00:38.5  [SELFTEST]  [PASS 5/15] Full Engram hash IDs, eight-way placement, padding and snapshot checks
+23:40:55  +00:39.0  [SELFTEST]  [PASS 6/15] LZ4+CRC32 and 256 independent request slots per card
+23:40:55  +00:39.0  [SELFTEST]  [PASS 7/15] lm_head_project (TP=1) drains AIC/AIV PIPE_ALL before exit
+23:40:55  +00:39.0  [SELFTEST]  [PASS 8/15] host_orch_opt AST rewrite, digest sync, backup/restore, and group-submit equivalence
+23:40:55  +00:39.1  [SELFTEST]  [PASS 9/15] Automated timestamped report schema (Markdown + JSON + CSV)
+23:40:55  +00:39.2  [SELFTEST]  [PASS 10/15] EP8..64 placement, EP8 weight reuse and balanced acceptance
+23:40:55  +00:39.2  [SELFTEST]  [PASS 11/15] Stale artifacts and physical device to rank mapping
+23:40:56  +00:40.5  [SELFTEST]  [PASS 12/15] Accuracy, state and trace validation
+23:40:56  +00:40.5  [SELFTEST]  [PASS 13/15] Matrix, acceptance, CLI, cache invalidation and paused dump
+23:40:56  +00:40.7  [SELFTEST]  [PASS 14/15] Bilingual progress and plain-text logs
+23:40:56  +00:40.8  [SELFTEST]  [PASS 15/15] Revision pins and checkout isolation
+23:40:56  +00:40.8  [RESULT]  CPU checks completed. See above for any skips.
+23:40:56  +00:40.8  [RESULT]  Command finished  ·  doctor  ·  40.79s
 Terminal log saved  diagnostics/doctor-en.log

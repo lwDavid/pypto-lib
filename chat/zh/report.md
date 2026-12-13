@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
-2026-12-13T19:20:12+08:00 · 2026-12-13T11:20:12+00:00 UTC
+2026-12-14T00:48:51+08:00 · 2026-12-13T16:48:51+00:00 UTC
 
 ## 结果概览
 
@@ -20,7 +20,7 @@
 | 快照中的序列长度 | 22, 22, 22, 22, 22, 22, 22, 22 |
 | 每卡请求数 / 全局请求数 | 1, 8 |
 | KV 快照 | $OUTPUT/snapshots/chat_d2c3a181e8d8b965 |
-| 验证耗时 | 47.51s |
+| 验证耗时 | 54.68s |
 
 逐步核对活跃请求的解码状态和 MTP 缓存行。committed 表示草稿发布标志。
 输出和 MTP 置信度按绝对误差判定。其余已核对的张量需逐位一致，包括记录的第 0 步隐藏状态。
@@ -90,7 +90,7 @@
 
 | 测试 | 传输方式 | 权重/耗时 | 总带宽 GiB/s | Engram/耗时 | KV/耗时 | KV 模式 | CRC32 | 常驻张量 | 环形堆 |
 |---|---|---|---|---|---|---|---|---|---|
-| 精度 | MAP_SHARED-DMA | 43.43 GiB / 14.76s | 23.54 | 23.60 GiB / 10.57s | 0.02 GiB / 0.17s | real_snapshot_exact | 已校验 | 67.06 GiB | 2.00 GiB |
+| 精度 | MAP_SHARED-DMA | 43.43 GiB / 13.55s | 25.64 | 23.60 GiB / 10.18s | 0.02 GiB / 0.16s | real_snapshot_exact | 已校验 | 67.06 GiB | 2.00 GiB |
 
 ## 指标口径
 
@@ -103,8 +103,8 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | 否 | $SUITE |
-| pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
+| 评测脚本 | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | 否 | $SUITE |
+| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | 匹配 | main | 否 | $PYPTO_SERVING |
@@ -129,8 +129,8 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | 否 | $SUITE |
-| pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
+| 评测脚本 | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | 否 | $SUITE |
+| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | 匹配 | main | 否 | $PYPTO_SERVING |
@@ -151,7 +151,7 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261213_192012 |
+| 报告标识 | v41_dspark_eval_20261214_004851 |
 | 数据格式 | v41_dspark_eval_report/v1 |
 | Markdown | chat/zh/report.md |
 | JSON | chat/zh/report.json |

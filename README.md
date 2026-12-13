@@ -1,71 +1,66 @@
-# DeepSeek V4.1 Flash · DSpark K=3
+# DeepSeek V4.1 Flash · 128K DSpark K=3
 
-[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [Suite 1d8f2d7e](https://github.com/lwDavid/pypto-lib/tree/1d8f2d7edd786e1458b8c2e8916b21f24222f885/scripts/v41_dspark_eval) · [Model a7ae8a02](https://github.com/hw-native-sys/pypto-lib/commit/a7ae8a02fdb5f9807f4b2fb6282077206005ebe1)
+[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [Suite 7341f58f](https://github.com/lwDavid/pypto-lib/tree/7341f58f46b1bc534a89b2c099c11d332c6ef69b/scripts/v41_dspark_eval) · [Model 16d15428](https://github.com/hw-native-sys/pypto-lib/commit/16d15428bfe76ca621795834e00f78704e2ac76c) · [PyPTO 0fe61b9c](https://github.com/hw-native-sys/pypto/commit/0fe61b9c6c0487761a68ef2076e8a5ed836c5b64) · [simpler 6fd84a3e](https://github.com/hw-native-sys/simpler/commit/6fd84a3e4271acacba80d0241442b5c7e89fffd4)
 
-| 测试 / Test | 中文报告 | English report | 现场打屏 / Device log | 结果回放 / Replay |
-|---|---|---|---|---|
-| 128K · 40/40 · 原生 EP8 每卡 8–128 · 等效 EP64 每卡 8–256 | [精度与性能](main/zh/report.md) | [Accuracy and performance](main/en/report.md) | [128K](main/run-zh.log) | [中文](main/zh/report.log) · [English](main/en/report.log) |
-| 纯问答 / Chat · 48/48 | [模型回答](chat/zh/report.md) | [Model answer](chat/en/report.md) | [实时吐词 / Stream](chat/run-zh.log) | [中文](chat/zh/report.log) · [English](chat/en/report.log) |
+| 测试 / Test | 逐位一致 / Exact steps | 中文 | English | 现场打屏 / Live log | 报告回放 / Replay |
+|---|---:|---|---|---|---|
+| 128K · 真实 KV · 精度与性能 | 40/40 | [报告](main/zh/report.md) | [Report](main/en/report.md) | [128K](main/run-zh.log) | [中文](main/zh/report.log) · [English](main/en/report.log) |
+| 纯问答 / Direct chat | 48/48 | [模型回答](chat/zh/report.md) | [Model answer](chat/en/report.md) | [实时吐词 / Streaming](chat/run-zh.log) | [中文](chat/zh/report.log) · [English](chat/en/report.log) |
 
-[性能 CSV](main/zh/performance.csv) · [128K JSON](main/en/report.json) · [Chat JSON](chat/en/report.json)
+[性能 CSV](main/zh/performance.csv) · [128K JSON](main/en/report.json) · [Chat JSON](chat/en/report.json) · [测量环境与准备 / Diagnostics](diagnostics) · [HBM](diagnostics/hbm.log)
 
-[单卡显存 / Device capacity](diagnostics/hbm.log) · [中文自检](diagnostics/doctor-zh.log) · [English checks](diagnostics/doctor-en.log) · [解码程序预编译 / Decode builds](diagnostics)
+## 性能实测 / Performance
 
-[PyPTO 0fe61b9c](https://github.com/hw-native-sys/pypto/commit/0fe61b9c6c0487761a68ef2076e8a5ed836c5b64) · [simpler 6fd84a3e](https://github.com/hw-native-sys/simpler/commit/6fd84a3e4271acacba80d0241442b5c7e89fffd4)
+| 每卡 B | 八卡 GB | EP8 单步 ms | EP8 TPOT ms | EP8 tok/s | 等效 EP64 单步 ms | 等效 EP64 TPOT ms | 等效 EP64 tok/s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 64 | 12.2141 | 3.4897 | 18,339.46 | 9.3467 | 2.6705 | 23,965.68 |
+| 16 | 128 | 14.0186 | 4.0053 | 31,957.54 | 11.8365 | 3.3819 | 37,849.03 |
+| 32 | 256 | 18.7658 | 5.3617 | 47,746.43 | 17.1649 | 4.9043 | 52,199.55 |
+| 64 | 512 | 30.2490 | 8.6426 | 59,241.63 | 28.4944 | 8.1413 | 62,889.55 |
+| 128 | 1024 | 54.7688 | 15.6482 | 65,438.72 | 52.4067 | 14.9733 | 68,388.20 |
+| 256 | 2048 | 超出显存 / HBM limit | — | — | 99.3821 | 28.3949 | 72,125.66 |
 
-## 128K · DSpark K=3 · EPLB · 3.5
+原生 EP8 每卡 B256 的常驻张量需要 99.07 GiB，超过单卡 96 GiB，故跳过。其他 11 组均为实测。等效 EP64 通过减少每卡专家数在 8 张物理卡上测量，未模拟跨节点通信。
 
-| 每卡 B / Card | 全局 GB / Global | EP8 TPOT (ms) | EP8 tok/s | 等效 EP64 TPOT (ms) | 等效 EP64 tok/s |
-|---:|---:|---:|---:|---:|---:|
-| 8 | 64 | 3.5578 | 17,988.8 | 2.7889 | 22,947.8 |
-| 16 | 128 | 4.1031 | 31,196.0 | 3.5069 | 36,499.9 |
-| 32 | 256 | 5.4622 | 46,867.8 | 5.0447 | 50,746.5 |
-| 64 | 512 | 8.6690 | 59,061.0 | 8.2094 | 62,367.5 |
-| 128 | 1024 | 15.7162 | 65,155.6 | 15.0314 | 68,123.9 |
-| 256 | 2048 | 显存不足 / HBM limit | — | 28.8114 | 71,083.0 |
+Native EP8 at B256 per card needs 99.07 GiB for resident tensors alone, exceeding the 96 GiB per-card budget. The other 11 cases were measured. Equivalent EP64 reduces the experts per card on eight physical devices and does not model inter-node communication.
 
-TPOT 按最慢卡的设备单步时延中位数计算。吞吐量为八卡合计。
+精度使用原生 EP8，关闭 EPLB，按自然接受数校验。性能开启 EPLB，每卡从 1 条真实请求扩展到独立 KV 页面，每轮调用一次整批解码，每步每请求平均接受 3.5 个 token。单步取八卡各自 10 轮设备时延中位数的最大值，预热 3 轮。TPOT 为单步时延除以 3.5，吞吐为八卡合计。
 
-TPOT uses the slowest rank’s median device step time. Throughput covers the eight physical cards.
-
-精度采用原生 EP8，关闭 EPLB，按模型自然接受数核对。性能采用原生 EP8 及等效 EP64，开启 EPLB，固定每步每请求平均接受 3.5 个 token。每卡 1 条原始请求，扩批时复制到独立 KV 页面，每轮一次整批解码。两组均使用 8 张 A5 和完整 Engram。
-
-Accuracy uses native EP8 with EPLB off and natural acceptance. Performance uses native EP8 and equivalent EP64 on eight A5 devices with EPLB on and 3.5 accepted tokens per request per step. Each rank starts with one prefilled request, replicates it to disjoint KV pages and runs a single full-batch decode per round. Both use full Engram tables.
-
-真实 EP8 每卡 256 条时，常驻张量合计 99.07 GiB，超过每卡 96 GiB 显存预算。报告将这一项标为 `skipped_hbm`，其余 11 项为实测。
-
-At 256 requests per card, native EP8 requires 99.07 GiB of resident tensors alone, exceeding the 96 GiB per-card budget. The report labels this row `skipped_hbm` and includes 11 measured cases.
+Accuracy uses native EP8 with EPLB off and natural acceptance. Performance enables EPLB, replicates one prefilled request per card into private KV pages, and uses one full-batch decode per round with 3.5 accepted tokens per request per step. Step latency is the slowest rank median over ten measured rounds after three warmups. TPOT divides that latency by 3.5. Throughput covers all eight cards.
 
 ## 与上轮对比 / Change from the previous run
 
-两次测试都使用同一份 128K 快照、真实路由、3 轮预热、10 轮测量。变化按八卡吞吐计算。两次测量的差异不能单独归因于某个仓。
+两轮的真实权重、请求和测试配置相同。自然预热后，第 8 条请求的起始序列长度从 131,081 变为 131,079，其余 7 条相同。本轮换用 `16d15428`，重新采集两组 KV 和 serving 参考轨迹，完成独立回放。两次运行分开占卡，耗时变化包含运行波动。
 
-Both runs used the same 128K snapshot, real routing, three warmups and ten measured rounds. Changes refer to eight-card throughput. These runs do not isolate the effect of one component.
+Both runs use the same weights, requests and measurement settings. After natural warmup, the eighth sequence started at 131,079 tokens versus 131,081 previously. The other seven lengths matched. This run uses `16d15428` and newly captured KV and serving traces for both tasks. The measurements were made in separate allocations and include run-to-run variation.
 
-| EP | 每卡 B / Card | 上轮 TPOT (ms) | 本轮 TPOT (ms) | 上轮 tok/s | 本轮 tok/s | 吞吐变化 / Change |
-|---|---:|---:|---:|---:|---:|---:|
-| EP8 | 8 | 4.8457 | 3.5578 | 13,207.5 | 17,988.8 | +36.20% |
-| EP8 | 16 | 5.5517 | 4.1031 | 23,055.8 | 31,196.0 | +35.31% |
-| EP8 | 32 | 6.8874 | 5.4622 | 37,169.2 | 46,867.8 | +26.09% |
-| EP8 | 64 | 9.8071 | 8.6690 | 52,207.0 | 59,061.0 | +13.13% |
-| EP8 | 128 | 17.1079 | 15.7162 | 59,855.4 | 65,155.6 | +8.85% |
-| 等效 EP64 | 8 | 3.4318 | 2.7889 | 18,649.0 | 22,947.8 | +23.05% |
-| 等效 EP64 | 16 | 5.0361 | 3.5069 | 25,416.3 | 36,499.9 | +43.61% |
-| 等效 EP64 | 32 | 6.4658 | 5.0447 | 39,592.9 | 50,746.5 | +28.17% |
-| 等效 EP64 | 64 | 8.8773 | 8.2094 | 57,675.3 | 62,367.5 | +8.14% |
-| 等效 EP64 | 128 | 15.8063 | 15.0314 | 64,784.3 | 68,123.9 | +5.15% |
-| 等效 EP64 | 256 | 30.2287 | 28.8114 | 67,750.1 | 71,083.0 | +4.92% |
+[上轮报告 / Previous report](https://github.com/lwDavid/pypto-lib/tree/248fd605c9980818be987affa7655e754ec573b9) · [对照 CSV / Comparison](main/comparison.csv)
 
-[对照数据 / Comparison CSV](main/comparison.csv)
+| EP | 每卡 B | 上轮单步 ms | 本轮单步 ms | 上轮 TPOT ms | 本轮 TPOT ms | 上轮 tok/s | 本轮 tok/s | 吞吐变化 / Change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| EP8 | 8 | 12.4522 | 12.2141 | 3.5578 | 3.4897 | 17,988.79 | 18,339.46 | +1.95% |
+| EP8 | 16 | 14.3608 | 14.0186 | 4.1031 | 4.0053 | 31,196.03 | 31,957.54 | +2.44% |
+| EP8 | 32 | 19.1176 | 18.7658 | 5.4622 | 5.3617 | 46,867.81 | 47,746.43 | +1.87% |
+| EP8 | 64 | 30.3415 | 30.2490 | 8.6690 | 8.6426 | 59,061.02 | 59,241.63 | +0.31% |
+| EP8 | 128 | 55.0068 | 54.7688 | 15.7162 | 15.6482 | 65,155.58 | 65,438.72 | +0.43% |
+| 等效 EP64 | 8 | 9.7613 | 9.3467 | 2.7889 | 2.6705 | 22,947.76 | 23,965.68 | +4.44% |
+| 等效 EP64 | 16 | 12.2740 | 11.8365 | 3.5069 | 3.3819 | 36,499.92 | 37,849.03 | +3.70% |
+| 等效 EP64 | 32 | 17.6564 | 17.1649 | 5.0447 | 4.9043 | 50,746.47 | 52,199.55 | +2.86% |
+| 等效 EP64 | 64 | 28.7329 | 28.4944 | 8.2094 | 8.1413 | 62,367.53 | 62,889.55 | +0.84% |
+| 等效 EP64 | 128 | 52.6100 | 52.4067 | 15.0314 | 14.9733 | 68,123.93 | 68,388.20 | +0.39% |
+| 等效 EP64 | 256 | 100.8399 | 99.3821 | 28.8114 | 28.3949 | 71,082.97 | 72,125.66 | +1.47% |
 
-新组合使用套件的 A5 内核加载兼容处理，保留 ELF 对齐信息，并将两个外部内核的断言失败处理为直接终止。两者的计算代码和权重来源保持不变。
+吞吐几何平均变化 / Geometric mean throughput change
 
-The suite preserves ELF alignment for the new A5 loader. Two external kernels use traps on assertion failure so the loader can use self-contained code. Both runs use the same model sources and weights.
+- EP8 · 5 cases · **+1.40%**
+- 等效 EP64 / Equivalent EP64 · 6 cases · **+2.27%**
 
-本次复用[上轮报告](https://github.com/lwDavid/pypto-lib/tree/6435375428e54924cb81ce79cf0cb3cf44f86de5)的真实 KV 快照和 serving 参考轨迹。采集时使用 PyPTO `531f7a18` 和 simpler `ceb99e6a`，模型保持 `a7ae8a02`。本轮重新编译独立解码程序，重跑精度、短问答与两组性能。现场日志从加载快照开始，已隐去主机、路径、进程编号和重复驱动诊断。
+性能测试期间记录到设备告警 `81AF8009`，对测量的影响未确定。
 
-This rerun uses the same KV snapshots and serving reference traces as the [previous run](https://github.com/lwDavid/pypto-lib/tree/6435375428e54924cb81ce79cf0cb3cf44f86de5). Capture used PyPTO `531f7a18` and simpler `ceb99e6a`. The model remains `a7ae8a02`. Standalone decode was rebuilt for the selected toolchain. Accuracy, chat and both performance sweeps were rerun. Device logs begin with snapshot replay. Machine paths, host names, process IDs and repeated driver diagnostics are omitted.
+Device health checks recorded `81AF8009` during the performance runs. The effect on timing is unknown.
 
-解压后将 BUNDLE 设为此目录，OUTPUT 设为新的输出目录，使用报告中的命令即可从已保存结果重新生成报告。
+[中文自检](diagnostics/doctor-zh.log) · [English checks](diagnostics/doctor-en.log) · [128K serving build](diagnostics/compile-serving-eval.log) · [Chat serving build](diagnostics/compile-serving-qa.log)
 
-To replay the reports, point BUNDLE at this directory and OUTPUT at a new directory. Use the command inside each report from the suite checkout.
+下载后将 `BUNDLE` 设为解压目录，`OUTPUT` 设为新的输出目录。在套件仓库运行报告末尾的回放命令。
+
+Set `BUNDLE` to the extracted archive and `OUTPUT` to a new directory. Run the replay commands from the suite checkout.

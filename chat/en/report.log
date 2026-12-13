@@ -1,58 +1,58 @@
 Recording this run  chat/en/report.log
 ────────────────────────────────────────────────────────────────────────────────────────
-19:20:13  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
+00:48:53  +00:01.1  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
   Command    report
   Language   English
   Display    Verbose · scrolling
 ────────────────────────────────────────────────────────────────────────────────────────
-19:20:13  +00:01.2  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
-19:20:13  +00:01.2  [CONFIG]  Configuration loaded  $OUTPUT/qa.json
-19:20:13  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
-19:20:13  +00:01.2  [ENV]  Checking sources and build tools
-19:20:14  +00:01.4  [VERSION]  pypto-lib       a7ae8a02fdb5  verified
-19:20:14  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
-19:20:14  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
-19:20:14  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
-19:20:14  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
-19:20:14  +00:01.4  [VERSION]  PTOAS           0.80          verified
-19:20:14  +00:01.4  [REPORT]  Reading saved measurements
-19:20:14  +00:01.5  [REPORT]  Saved measurements follow. No inference was rerun.
-19:20:14  +00:01.5  [ACCURACY]  Accuracy replay  ·  48 steps  ·  native EP8
-19:20:14  +00:01.5  [VERSION]  Recorded revision a7ae8a02fdb5  ·  l3_decode_fwd_dspark
-19:20:14  +00:01.5  [SESSION]  Device worker preparation 5.79s
-19:20:14  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 14.76s  ·  Aggregate 23.54 GiB/s
-19:20:14  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 10.57s  ·  Aggregate 17.87 GiB/s
-19:20:14  +00:01.5  [KVCACHE]  real_snapshot_exact  ·  0.02 GiB/card  ·  Recorded time 0.17s  ·  Aggregate 0.94 GiB/s
-19:20:14  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-19:20:14  +00:01.5  [HBM]  Resident tensors per card 67.06 GiB  ·  Ring heap 2.00 GiB
-19:20:14  +00:01.5  [ACCURACY]  [01/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [04/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [07/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [10/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [13/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [16/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [19/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [22/48] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [25/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [28/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [31/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [34/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [37/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [40/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [43/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [46/48] Exact  ·  Mean accepted 3.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [ACCURACY]  [48/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
-19:20:14  +00:01.5  [RESULT]  Accuracy passed  ·  48/48 steps passed, 48 bit-exact  ·  Includes recurrent state and MTP
-19:20:14  +00:01.5  [REPORT]  Rendering metric definitions, environments and result tables.
-19:20:14  +00:01.5  [REPORT]  JSON and Markdown saved.
+00:48:53  +00:01.1  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
+00:48:53  +00:01.1  [CONFIG]  Configuration loaded  $OUTPUT/qa.json
+00:48:53  +00:01.1  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+00:48:53  +00:01.1  [ENV]  Checking sources and build tools
+00:48:53  +00:01.4  [VERSION]  pypto-lib       16d15428bfe7  verified
+00:48:53  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
+00:48:53  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
+00:48:53  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
+00:48:53  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
+00:48:53  +00:01.4  [VERSION]  PTOAS           0.80          verified
+00:48:53  +00:01.4  [REPORT]  Reading saved measurements
+00:48:53  +00:01.5  [REPORT]  Saved measurements follow. No inference was rerun.
+00:48:53  +00:01.5  [ACCURACY]  Accuracy replay  ·  48 steps  ·  native EP8
+00:48:53  +00:01.5  [VERSION]  Recorded revision 16d15428bfe7  ·  l3_decode_fwd_dspark
+00:48:53  +00:01.5  [SESSION]  Device worker preparation 3.83s
+00:48:53  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 13.55s  ·  Aggregate 25.64 GiB/s
+00:48:53  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 10.18s  ·  Aggregate 18.56 GiB/s
+00:48:53  +00:01.5  [KVCACHE]  real_snapshot_exact  ·  0.02 GiB/card  ·  Recorded time 0.16s  ·  Aggregate 0.99 GiB/s
+00:48:53  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+00:48:53  +00:01.5  [HBM]  Resident tensors per card 67.06 GiB  ·  Ring heap 2.00 GiB
+00:48:53  +00:01.5  [ACCURACY]  [01/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [04/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [07/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [10/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [13/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [16/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [19/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [22/48] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [25/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [28/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [31/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [34/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [37/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [40/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [43/48] Exact  ·  Mean accepted 1.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [46/48] Exact  ·  Mean accepted 3.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [ACCURACY]  [48/48] Exact  ·  Mean accepted 4.000  ·  Confidence error 0.00e+00
+00:48:53  +00:01.5  [RESULT]  Accuracy passed  ·  48/48 steps passed, 48 bit-exact  ·  Includes recurrent state and MTP
+00:48:53  +00:01.5  [REPORT]  Rendering metric definitions, environments and result tables.
+00:48:53  +00:01.5  [REPORT]  JSON and Markdown saved.
 ────────────────────────────────────────────────────────────────────────────────────────
-19:20:14  +00:01.5  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261213_192014
+00:48:53  +00:01.5  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261214_004853
 ────────────────────────────────────────────────────────────────────────────────────────
-19:20:14  +00:01.5  [RESULT]  Accuracy passed  ·  48/48 steps passed, 48 bit-exact  ·  Includes recurrent state and MTP
-19:20:14  +00:01.5  [ACCURACY]  Initial target hidden max error 0.000000e+00
-19:20:14  +00:01.5  [PROMPT]  下雨后为什么有时会出现彩虹？请用两句简单的中文向小学生解释。
-19:20:14  +00:01.5  [OUTPUT]  Model answer  雨后的空气里飘着很多小水珠，阳光穿过这些小水珠时会被“拆”成七种颜色并拐个弯。这些彩色光排成弯弯的拱形照到我们眼睛里，就变成了彩虹。
-19:20:14  +00:01.5  [REPORT]  MARKDOWN  chat/en/report.md
-19:20:14  +00:01.5  [REPORT]  JSON      chat/en/report.json
-19:20:14  +00:01.5  [RESULT]  Command finished  ·  report  ·  1.53s
+00:48:53  +00:01.5  [RESULT]  Accuracy passed  ·  48/48 steps passed, 48 bit-exact  ·  Includes recurrent state and MTP
+00:48:53  +00:01.5  [ACCURACY]  Initial target hidden max error 0.000000e+00
+00:48:53  +00:01.5  [PROMPT]  下雨后为什么有时会出现彩虹？请用两句简单的中文向小学生解释。
+00:48:53  +00:01.5  [OUTPUT]  Model answer  雨后的空气里飘着很多小水珠，阳光穿过这些小水珠时会被“拆”成七种颜色并拐个弯。这些彩色光排成弯弯的拱形照到我们眼睛里，就变成了彩虹。
+00:48:53  +00:01.5  [REPORT]  MARKDOWN  chat/en/report.md
+00:48:53  +00:01.5  [REPORT]  JSON      chat/en/report.json
+00:48:53  +00:01.5  [RESULT]  Command finished  ·  report  ·  1.52s
 Terminal log saved  chat/en/report.log

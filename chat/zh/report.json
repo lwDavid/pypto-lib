@@ -22,7 +22,7 @@
       22,
       22
     ],
-    "elapsed_sec": 47.51,
+    "elapsed_sec": 54.68,
     "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
     "engram_layer_rows": [
       384006168,
@@ -31,8 +31,8 @@
     "engram_mode": "device-full",
     "environment": {
       "cann_home": "$ASCEND_HOME_PATH",
-      "captured_at_local": "2026-12-13T19:19:45+08:00",
-      "captured_at_utc": "2026-12-13T11:19:45+00:00",
+      "captured_at_local": "2026-12-14T00:48:41+08:00",
+      "captured_at_utc": "2026-12-13T16:48:41+00:00",
       "hostname": "[host redacted]",
       "model_dir": "$MODEL_DIR",
       "model_dir_exists": true,
@@ -59,11 +59,11 @@
           "status": "ok"
         },
         "pypto_lib": {
-          "actual": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+          "actual": "16d15428bfe76ca621795834e00f78704e2ac76c",
           "path": "$PYPTO_LIB_ROOT",
-          "requested": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+          "requested": "16d15428bfe76ca621795834e00f78704e2ac76c",
           "status": "ok",
-          "tree": "3327d15b6b640d51b2ed65110e791b89d3deaeb2"
+          "tree": "67b5783690141df699eb6a46ba0c2a91dae0d8a9"
         },
         "pypto_serving": {
           "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
@@ -99,7 +99,7 @@
         },
         "pypto_lib": {
           "branch": "HEAD",
-          "commit": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+          "commit": "16d15428bfe76ca621795834e00f78704e2ac76c",
           "dirty": false,
           "path": "$PYPTO_LIB_ROOT",
           "present": true
@@ -120,7 +120,7 @@
         },
         "suite": {
           "branch": "lwDavid/test-scripts",
-          "commit": "1d8f2d7edd786e1458b8c2e8916b21f24222f885",
+          "commit": "7341f58f46b1bc534a89b2c099c11d332c6ef69b",
           "dirty": false,
           "path": "$SUITE",
           "present": true
@@ -207,7 +207,7 @@
     "requests_per_rank": 1,
     "serving_decode_batch": 16,
     "snapshot_dir": "$OUTPUT/snapshots/chat_d2c3a181e8d8b965",
-    "snapshot_id": "1d0d23ea67404e079464b676e52bbbbd",
+    "snapshot_id": "50373bfda77046c1a3016fbbf7e62480",
     "step0_hidden_metrics": {
       "draft_head_hidden": {
         "cosine_sim": 1.0,
@@ -239,7 +239,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 0,
-        "step_wall_ms": 504.21
+        "step_wall_ms": 930.5
       },
       {
         "accepted_counts_exact": true,
@@ -257,7 +257,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 1,
-        "step_wall_ms": 1197.89
+        "step_wall_ms": 11094.63
       },
       {
         "accepted_counts_exact": true,
@@ -275,7 +275,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 2,
-        "step_wall_ms": 33.5
+        "step_wall_ms": 52.91
       },
       {
         "accepted_counts_exact": true,
@@ -293,7 +293,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 3,
-        "step_wall_ms": 31.15
+        "step_wall_ms": 48.81
       },
       {
         "accepted_counts_exact": true,
@@ -311,7 +311,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 4,
-        "step_wall_ms": 30.44
+        "step_wall_ms": 48.76
       },
       {
         "accepted_counts_exact": true,
@@ -329,7 +329,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 5,
-        "step_wall_ms": 32.36
+        "step_wall_ms": 51.93
       },
       {
         "accepted_counts_exact": true,
@@ -347,7 +347,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 6,
-        "step_wall_ms": 30.67
+        "step_wall_ms": 50.7
       },
       {
         "accepted_counts_exact": true,
@@ -365,7 +365,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 7,
-        "step_wall_ms": 30.73
+        "step_wall_ms": 49.32
       },
       {
         "accepted_counts_exact": true,
@@ -383,7 +383,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 8,
-        "step_wall_ms": 30.39
+        "step_wall_ms": 48.48
       },
       {
         "accepted_counts_exact": true,
@@ -401,7 +401,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 9,
-        "step_wall_ms": 33.66
+        "step_wall_ms": 51.48
       },
       {
         "accepted_counts_exact": true,
@@ -419,7 +419,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 10,
-        "step_wall_ms": 33.01
+        "step_wall_ms": 49.01
       },
       {
         "accepted_counts_exact": true,
@@ -437,7 +437,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 11,
-        "step_wall_ms": 32.25
+        "step_wall_ms": 51.17
       },
       {
         "accepted_counts_exact": true,
@@ -455,7 +455,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 12,
-        "step_wall_ms": 31.43
+        "step_wall_ms": 48.93
       },
       {
         "accepted_counts_exact": true,
@@ -473,7 +473,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 13,
-        "step_wall_ms": 32.34
+        "step_wall_ms": 51.24
       },
       {
         "accepted_counts_exact": true,
@@ -491,7 +491,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 14,
-        "step_wall_ms": 32.83
+        "step_wall_ms": 49.53
       },
       {
         "accepted_counts_exact": true,
@@ -509,7 +509,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 15,
-        "step_wall_ms": 34.25
+        "step_wall_ms": 49.02
       },
       {
         "accepted_counts_exact": true,
@@ -527,7 +527,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 16,
-        "step_wall_ms": 33.21
+        "step_wall_ms": 49.23
       },
       {
         "accepted_counts_exact": true,
@@ -545,7 +545,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 17,
-        "step_wall_ms": 35.32
+        "step_wall_ms": 51.14
       },
       {
         "accepted_counts_exact": true,
@@ -563,7 +563,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 18,
-        "step_wall_ms": 32.95
+        "step_wall_ms": 48.54
       },
       {
         "accepted_counts_exact": true,
@@ -581,7 +581,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 19,
-        "step_wall_ms": 35.0
+        "step_wall_ms": 52.85
       },
       {
         "accepted_counts_exact": true,
@@ -599,7 +599,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 20,
-        "step_wall_ms": 32.79
+        "step_wall_ms": 52.31
       },
       {
         "accepted_counts_exact": true,
@@ -617,7 +617,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 21,
-        "step_wall_ms": 32.48
+        "step_wall_ms": 48.36
       },
       {
         "accepted_counts_exact": true,
@@ -635,7 +635,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 22,
-        "step_wall_ms": 32.93
+        "step_wall_ms": 48.82
       },
       {
         "accepted_counts_exact": true,
@@ -653,7 +653,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 23,
-        "step_wall_ms": 32.55
+        "step_wall_ms": 50.24
       },
       {
         "accepted_counts_exact": true,
@@ -671,7 +671,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 24,
-        "step_wall_ms": 32.71
+        "step_wall_ms": 51.48
       },
       {
         "accepted_counts_exact": true,
@@ -689,7 +689,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 25,
-        "step_wall_ms": 33.91
+        "step_wall_ms": 49.99
       },
       {
         "accepted_counts_exact": true,
@@ -707,7 +707,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 26,
-        "step_wall_ms": 33.27
+        "step_wall_ms": 50.16
       },
       {
         "accepted_counts_exact": true,
@@ -725,7 +725,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 27,
-        "step_wall_ms": 35.45
+        "step_wall_ms": 48.57
       },
       {
         "accepted_counts_exact": true,
@@ -743,7 +743,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 28,
-        "step_wall_ms": 32.09
+        "step_wall_ms": 51.34
       },
       {
         "accepted_counts_exact": true,
@@ -761,7 +761,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 29,
-        "step_wall_ms": 33.57
+        "step_wall_ms": 48.99
       },
       {
         "accepted_counts_exact": true,
@@ -779,7 +779,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 30,
-        "step_wall_ms": 45.45
+        "step_wall_ms": 48.44
       },
       {
         "accepted_counts_exact": true,
@@ -797,7 +797,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 31,
-        "step_wall_ms": 32.6
+        "step_wall_ms": 50.06
       },
       {
         "accepted_counts_exact": true,
@@ -815,7 +815,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 32,
-        "step_wall_ms": 31.85
+        "step_wall_ms": 52.14
       },
       {
         "accepted_counts_exact": true,
@@ -833,7 +833,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 33,
-        "step_wall_ms": 32.64
+        "step_wall_ms": 49.4
       },
       {
         "accepted_counts_exact": true,
@@ -851,7 +851,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 34,
-        "step_wall_ms": 38.13
+        "step_wall_ms": 51.06
       },
       {
         "accepted_counts_exact": true,
@@ -869,7 +869,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 35,
-        "step_wall_ms": 43.59
+        "step_wall_ms": 51.56
       },
       {
         "accepted_counts_exact": true,
@@ -887,7 +887,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 36,
-        "step_wall_ms": 31.81
+        "step_wall_ms": 48.5
       },
       {
         "accepted_counts_exact": true,
@@ -905,7 +905,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 37,
-        "step_wall_ms": 32.25
+        "step_wall_ms": 48.26
       },
       {
         "accepted_counts_exact": true,
@@ -923,7 +923,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 38,
-        "step_wall_ms": 33.5
+        "step_wall_ms": 48.37
       },
       {
         "accepted_counts_exact": true,
@@ -941,7 +941,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 39,
-        "step_wall_ms": 32.53
+        "step_wall_ms": 52.06
       },
       {
         "accepted_counts_exact": true,
@@ -959,7 +959,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 40,
-        "step_wall_ms": 31.69
+        "step_wall_ms": 48.97
       },
       {
         "accepted_counts_exact": true,
@@ -977,7 +977,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 41,
-        "step_wall_ms": 31.77
+        "step_wall_ms": 51.66
       },
       {
         "accepted_counts_exact": true,
@@ -995,7 +995,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 42,
-        "step_wall_ms": 31.59
+        "step_wall_ms": 48.81
       },
       {
         "accepted_counts_exact": true,
@@ -1013,7 +1013,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 43,
-        "step_wall_ms": 32.93
+        "step_wall_ms": 49.89
       },
       {
         "accepted_counts_exact": true,
@@ -1031,7 +1031,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 44,
-        "step_wall_ms": 31.98
+        "step_wall_ms": 50.84
       },
       {
         "accepted_counts_exact": true,
@@ -1049,7 +1049,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 45,
-        "step_wall_ms": 31.47
+        "step_wall_ms": 48.47
       },
       {
         "accepted_counts_exact": true,
@@ -1067,7 +1067,7 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 46,
-        "step_wall_ms": 32.46
+        "step_wall_ms": 49.1
       },
       {
         "accepted_counts_exact": true,
@@ -1085,21 +1085,21 @@
         "post_state_exact": true,
         "post_state_mismatches": [],
         "step": 47,
-        "step_wall_ms": 31.41
+        "step_wall_ms": 50.43
       }
     ],
     "telemetry": {
       "artifact_dir": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682",
       "artifact_format": "v41_dspark_compiled_case_v3",
-      "build_identity": "0b98c22a40108c221101a1a7085f7d6bac202bdba5ca8e3594f2703441d0108a",
+      "build_identity": "bded3356659df5f38a9896dd630a0c817755fd54233523ba098ed8b118fe85f0",
       "engram": {
-        "agg_gib_per_s": 17.87,
+        "agg_gib_per_s": 18.56,
         "bytes_per_card": 25345101408,
         "checkpoint_layer_rows": [
           384006168,
           384016682
         ],
-        "elapsed_sec": 10.566,
+        "elapsed_sec": 10.176,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "mode": "device-full",
         "parallel_size": 8,
@@ -1132,17 +1132,17 @@
         "path": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682/compiled/orchestration/host_orch.py"
       },
       "kv_cache": {
-        "agg_gib_per_s": 0.94,
+        "agg_gib_per_s": 0.99,
         "bytes_per_card": 21311744,
         "crc32_verified": true,
-        "elapsed_sec": 0.168,
+        "elapsed_sec": 0.16,
         "mode": "real_snapshot_exact",
         "pools": [
           {
             "bytes_8cards": 86507520,
             "bytes_per_card": 10813440,
             "crc32_verified": true,
-            "elapsed_sec": 0.057,
+            "elapsed_sec": 0.056,
             "lz4_blocks_checked": 24,
             "pool": "window_cache_pool"
           },
@@ -1150,7 +1150,7 @@
             "bytes_8cards": 3686400,
             "bytes_per_card": 460800,
             "crc32_verified": true,
-            "elapsed_sec": 0.01,
+            "elapsed_sec": 0.009,
             "lz4_blocks_checked": 8,
             "pool": "compressed_cache_pool"
           },
@@ -1174,7 +1174,7 @@
             "bytes_8cards": 1572864,
             "bytes_per_card": 196608,
             "crc32_verified": true,
-            "elapsed_sec": 0.009,
+            "elapsed_sec": 0.007,
             "lz4_blocks_checked": 8,
             "pool": "state_cache_pool"
           },
@@ -1182,7 +1182,7 @@
             "bytes_8cards": 77856768,
             "bytes_per_card": 9732096,
             "crc32_verified": true,
-            "elapsed_sec": 0.052,
+            "elapsed_sec": 0.049,
             "lz4_blocks_checked": 24,
             "pool": "draft_window_cache"
           }
@@ -1191,73 +1191,73 @@
         "total_bytes_8cards": 170493952
       },
       "weights": {
-        "agg_gib_per_s": 23.54,
+        "agg_gib_per_s": 25.64,
         "backing_weight_profile": "ep8_eplb0_t384x48_d128x16",
         "bytes_per_card": 46636558664,
-        "elapsed_sec": 14.762,
-        "per_card_gib_per_s": 2.94,
+        "elapsed_sec": 13.551,
+        "per_card_gib_per_s": 3.21,
         "phases": [
           {
-            "agg_gib_per_s": 16.87,
+            "agg_gib_per_s": 16.43,
             "bytes_8cards": 14914818048,
             "bytes_per_card": 1864352256,
-            "elapsed_sec": 0.823,
+            "elapsed_sec": 0.846,
             "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
           },
           {
-            "agg_gib_per_s": 0.71,
+            "agg_gib_per_s": 0.8,
             "bytes_8cards": 1323827200,
             "bytes_per_card": 165478400,
-            "elapsed_sec": 1.737,
+            "elapsed_sec": 1.541,
             "phase": "[2/6] LM-Head BF16-NZ (TP=8)"
           },
           {
-            "agg_gib_per_s": 17.13,
+            "agg_gib_per_s": 19.3,
             "bytes_8cards": 55396830720,
             "bytes_per_card": 6924603840,
-            "elapsed_sec": 3.011,
+            "elapsed_sec": 2.673,
             "phase": "[3/6] Target backbone shared weights (40 layers)"
           },
           {
-            "agg_gib_per_s": 8.76,
+            "agg_gib_per_s": 7.66,
             "bytes_8cards": 4169464896,
             "bytes_per_card": 521183112,
-            "elapsed_sec": 0.443,
+            "elapsed_sec": 0.507,
             "phase": "[4/6] Drafter shared weights (3 layers)"
           },
           {
-            "agg_gib_per_s": 25.17,
+            "agg_gib_per_s": 31.74,
             "bytes_8cards": 1258782720,
             "bytes_per_card": 157347840,
-            "elapsed_sec": 0.047,
+            "elapsed_sec": 0.037,
             "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
           },
           {
-            "agg_gib_per_s": 36.0,
+            "agg_gib_per_s": 39.45,
             "bytes_8cards": 96259276800,
             "bytes_per_card": 12032409600,
-            "elapsed_sec": 2.49,
+            "elapsed_sec": 2.272,
             "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
           },
           {
-            "agg_gib_per_s": 36.34,
+            "agg_gib_per_s": 40.7,
             "bytes_8cards": 96259276800,
             "bytes_per_card": 12032409600,
-            "elapsed_sec": 2.467,
+            "elapsed_sec": 2.203,
             "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
           },
           {
-            "agg_gib_per_s": 34.51,
+            "agg_gib_per_s": 38.6,
             "bytes_8cards": 96259276800,
             "bytes_per_card": 12032409600,
-            "elapsed_sec": 2.598,
+            "elapsed_sec": 2.323,
             "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
           },
           {
-            "agg_gib_per_s": 31.76,
+            "agg_gib_per_s": 36.26,
             "bytes_8cards": 7250915328,
             "bytes_per_card": 906364416,
-            "elapsed_sec": 0.213,
+            "elapsed_sec": 0.186,
             "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
           }
         ],
@@ -1266,7 +1266,7 @@
         "transfer_mode": "MAP_SHARED-DMA",
         "weight_profile": "ep8_eplb0_t384x48_d128x16"
       },
-      "worker_prepare_sec": 5.795
+      "worker_prepare_sec": 3.827
     },
     "verified_steps": 48
   },
@@ -1274,8 +1274,8 @@
   "engram_scope": "full",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-13T19:20:12+08:00",
-    "captured_at_utc": "2026-12-13T11:20:12+00:00",
+    "captured_at_local": "2026-12-14T00:48:51+08:00",
+    "captured_at_utc": "2026-12-13T16:48:51+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -1301,11 +1301,11 @@
         "status": "ok"
       },
       "pypto_lib": {
-        "actual": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "actual": "16d15428bfe76ca621795834e00f78704e2ac76c",
         "path": "$PYPTO_LIB_ROOT",
-        "requested": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "requested": "16d15428bfe76ca621795834e00f78704e2ac76c",
         "status": "ok",
-        "tree": "3327d15b6b640d51b2ed65110e791b89d3deaeb2"
+        "tree": "67b5783690141df699eb6a46ba0c2a91dae0d8a9"
       },
       "pypto_serving": {
         "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
@@ -1339,7 +1339,7 @@
       },
       "pypto_lib": {
         "branch": "HEAD",
-        "commit": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "commit": "16d15428bfe76ca621795834e00f78704e2ac76c",
         "dirty": false,
         "path": "$PYPTO_LIB_ROOT",
         "present": true
@@ -1360,7 +1360,7 @@
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "1d8f2d7edd786e1458b8c2e8916b21f24222f885",
+        "commit": "7341f58f46b1bc534a89b2c099c11d332c6ef69b",
         "dirty": false,
         "path": "$SUITE",
         "present": true
@@ -1376,12 +1376,12 @@
     "markdown": "chat/zh/report.md",
     "terminal_log": "chat/zh/report.log"
   },
-  "generated_at_local": "2026-12-13T19:20:12+08:00",
-  "generated_at_utc": "2026-12-13T11:20:12+00:00",
+  "generated_at_local": "2026-12-14T00:48:51+08:00",
+  "generated_at_utc": "2026-12-13T16:48:51+00:00",
   "language": "zh",
   "overall_status": "PASS",
   "performance": null,
-  "report_id": "v41_dspark_eval_20261213_192012",
+  "report_id": "v41_dspark_eval_20261214_004851",
   "schema_version": "v41_dspark_eval_report/v1",
   "scope": "Accuracy Verification Only",
   "verbosity": "verbose"
