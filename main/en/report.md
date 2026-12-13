@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-13T17:05:41+08:00 · 2026-12-13T09:05:41+00:00 UTC
+2026-12-13T19:35:27+08:00 · 2026-12-13T11:35:27+00:00 UTC
 
 ## Results at a glance
 
@@ -21,8 +21,8 @@ A dash indicates an unrecorded or inapplicable value.
 | Prompt tokens | 131072 |
 | Sequence lengths at capture | 131080, 131081, 131078, 131081, 131079, 131077, 131081, 131081 |
 | Requests per card / total | 1, 8 |
-| KV snapshot | $WORKDIR/snapshots/full_128k_r1 |
-| Verification time | 46.17s |
+| KV snapshot | $OUTPUT/snapshots/full_128k_r1 |
+| Verification time | 49.14s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -86,7 +86,7 @@ Confidence error limit 1.00e-04
 |---|---|
 | Entry points | l3_decode_fwd_dspark_eval |
 | Context tokens | 131072 |
-| KV source | $WORKDIR/snapshots/full_128k_r1 |
+| KV source | $OUTPUT/snapshots/full_128k_r1 |
 | EPLB / max replicas | On, 8 |
 | Routing / LM-head TP | Real, 1 |
 | Engram mode / zero fill | device-full, No |
@@ -112,49 +112,49 @@ One decode call processes the entire batch per step. Verification covers every a
 
 | EP | B/card | GB | Verify rows/card | Calls/step | Panel bytes (target / draft) | Planned acceptance | Measured acceptance | Primary TPOT (ms) | Fastest TPOT (ms) | tok/s/card | 8-card tok/s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 4.8457 | 4.3193 | 1,650.9 | 13,207.5 |
-| EP8 native | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.5517 | 5.2596 | 2,882.0 | 23,055.8 |
-| EP8 native | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 6.8874 | 6.2123 | 4,646.1 | 37,169.2 |
-| EP8 native | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 9.8071 | 9.2852 | 6,525.9 | 52,207.0 |
-| EP8 native | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 17.1079 | 16.3330 | 7,481.9 | 59,855.4 |
-| EP64 equivalent | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.4318 | 3.3277 | 2,331.1 | 18,649.0 |
-| EP64 equivalent | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.0361 | 4.4713 | 3,177.0 | 25,416.3 |
-| EP64 equivalent | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 6.4658 | 5.5895 | 4,949.1 | 39,592.9 |
-| EP64 equivalent | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.8773 | 8.7157 | 7,209.4 | 57,675.3 |
-| EP64 equivalent | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.8063 | 15.6980 | 8,098.0 | 64,784.3 |
-| EP64 equivalent | 256 | 2048 | 1024 | 1 | 128, 128 | 3.50000 | 3.50000 | 30.2287 | 29.9678 | 8,468.8 | 67,750.1 |
+| EP8 native | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.5578 | 3.5070 | 2,248.6 | 17,988.8 |
+| EP8 native | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 4.1031 | 4.0535 | 3,899.5 | 31,196.0 |
+| EP8 native | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.4622 | 5.4246 | 5,858.5 | 46,867.8 |
+| EP8 native | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.6690 | 8.6323 | 7,382.6 | 59,061.0 |
+| EP8 native | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.7162 | 15.6780 | 8,144.4 | 65,155.6 |
+| EP64 equivalent | 8 | 64 | 32 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 2.7889 | 2.7588 | 2,868.5 | 22,947.8 |
+| EP64 equivalent | 16 | 128 | 64 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 3.5069 | 3.4827 | 4,562.5 | 36,499.9 |
+| EP64 equivalent | 32 | 256 | 128 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 5.0447 | 5.0137 | 6,343.3 | 50,746.5 |
+| EP64 equivalent | 64 | 512 | 256 | 1 | 32768, 32768 | 3.50000 | 3.50000 | 8.2094 | 8.1835 | 7,795.9 | 62,367.5 |
+| EP64 equivalent | 128 | 1024 | 512 | 1 | 128, 128 | 3.50000 | 3.50000 | 15.0314 | 15.0064 | 8,515.5 | 68,123.9 |
+| EP64 equivalent | 256 | 2048 | 1024 | 1 | 128, 128 | 3.50000 | 3.50000 | 28.8114 | 28.7975 | 8,885.4 | 71,083.0 |
 
 ### Step latency (ms)
 
 | EP | B/card | GB | Timing source | Fastest | Slowest | Collective | Host | Launch skew |
 |---|---|---|---|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | aicore_wall_us | 15.117 | 16.960 | 17.021 | 50.833 | 0.254 |
-| EP8 native | 16 | 128 | aicore_wall_us | 18.409 | 19.431 | 19.596 | 69.475 | 0.164 |
-| EP8 native | 32 | 256 | aicore_wall_us | 21.743 | 24.106 | 24.190 | 74.121 | 0.157 |
-| EP8 native | 64 | 512 | aicore_wall_us | 32.498 | 34.325 | 34.855 | 70.627 | 0.217 |
-| EP8 native | 128 | 1024 | aicore_wall_us | 57.165 | 59.878 | 60.216 | 95.315 | 0.185 |
-| EP64 equivalent | 8 | 64 | aicore_wall_us | 11.647 | 12.011 | 12.022 | 25.663 | 0.137 |
-| EP64 equivalent | 16 | 128 | aicore_wall_us | 15.649 | 17.627 | 17.627 | 67.911 | 0.210 |
-| EP64 equivalent | 32 | 256 | aicore_wall_us | 19.563 | 22.630 | 22.630 | 68.374 | 0.185 |
-| EP64 equivalent | 64 | 512 | aicore_wall_us | 30.505 | 31.070 | 31.082 | 51.411 | 0.138 |
-| EP64 equivalent | 128 | 1024 | aicore_wall_us | 54.943 | 55.322 | 55.384 | 76.168 | 0.146 |
-| EP64 equivalent | 256 | 2048 | aicore_wall_us | 104.887 | 105.801 | 105.851 | 124.233 | 0.204 |
+| EP8 native | 8 | 64 | aicore_wall_us | 12.275 | 12.452 | 12.452 | 40.740 | 0.165 |
+| EP8 native | 16 | 128 | aicore_wall_us | 14.187 | 14.361 | 14.373 | 44.763 | 0.225 |
+| EP8 native | 32 | 256 | aicore_wall_us | 18.986 | 19.118 | 19.118 | 49.748 | 0.235 |
+| EP8 native | 64 | 512 | aicore_wall_us | 30.213 | 30.341 | 30.341 | 60.816 | 0.240 |
+| EP8 native | 128 | 1024 | aicore_wall_us | 54.873 | 55.007 | 55.008 | 88.600 | 0.139 |
+| EP64 equivalent | 8 | 64 | aicore_wall_us | 9.656 | 9.761 | 9.761 | 37.272 | 0.123 |
+| EP64 equivalent | 16 | 128 | aicore_wall_us | 12.190 | 12.274 | 12.295 | 44.472 | 0.327 |
+| EP64 equivalent | 32 | 256 | aicore_wall_us | 17.548 | 17.656 | 17.660 | 47.700 | 0.177 |
+| EP64 equivalent | 64 | 512 | aicore_wall_us | 28.642 | 28.733 | 28.733 | 58.188 | 0.199 |
+| EP64 equivalent | 128 | 1024 | aicore_wall_us | 52.522 | 52.610 | 52.613 | 83.777 | 0.182 |
+| EP64 equivalent | 256 | 2048 | aicore_wall_us | 100.791 | 100.840 | 100.840 | 133.814 | 0.170 |
 
 ### Median step latency by rank (ms)
 
 | EP | B/card | GB | R0 | R1 | R2 | R3 | R4 | R5 | R6 | R7 | Spread | Collective min / mean / max |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP8 native | 8 | 64 | 15.789 | 15.117 | 16.244 | 16.542 | 16.960 | 15.747 | 15.125 | 15.816 | 1.843 | 15.183 / 17.246 / 22.174 |
-| EP8 native | 16 | 128 | 19.272 | 19.396 | 19.431 | 19.174 | 19.236 | 19.070 | 19.267 | 18.409 | 1.022 | 17.322 / 19.747 / 22.103 |
-| EP8 native | 32 | 256 | 21.743 | 23.647 | 22.279 | 22.762 | 23.047 | 23.432 | 22.604 | 24.106 | 2.363 | 21.592 / 23.629 / 26.100 |
-| EP8 native | 64 | 512 | 34.325 | 32.997 | 33.965 | 34.081 | 33.500 | 33.357 | 33.979 | 32.498 | 1.827 | 32.913 / 34.663 / 36.455 |
-| EP8 native | 128 | 1024 | 59.878 | 59.607 | 58.982 | 57.165 | 59.420 | 59.277 | 59.357 | 58.345 | 2.712 | 57.251 / 59.920 / 62.558 |
-| EP64 equivalent | 8 | 64 | 12.011 | 11.765 | 11.793 | 11.905 | 11.726 | 11.957 | 11.647 | 11.891 | 0.364 | 11.739 / 12.729 / 14.561 |
-| EP64 equivalent | 16 | 128 | 17.627 | 17.506 | 17.397 | 16.700 | 17.315 | 17.302 | 15.649 | 17.480 | 1.977 | 15.016 / 17.461 / 18.105 |
-| EP64 equivalent | 32 | 256 | 22.365 | 22.205 | 19.791 | 22.630 | 22.538 | 19.563 | 21.926 | 20.259 | 3.067 | 20.069 / 21.817 / 23.395 |
-| EP64 equivalent | 64 | 512 | 31.033 | 30.800 | 30.978 | 30.805 | 31.070 | 30.658 | 30.872 | 30.505 | 0.565 | 30.702 / 32.106 / 34.246 |
-| EP64 equivalent | 128 | 1024 | 55.023 | 55.322 | 55.035 | 54.943 | 55.184 | 55.301 | 55.261 | 55.234 | 0.379 | 54.859 / 56.038 / 57.801 |
-| EP64 equivalent | 256 | 2048 | 105.559 | 104.887 | 105.392 | 105.801 | 105.665 | 105.064 | 105.072 | 105.254 | 0.913 | 103.712 / 106.036 / 109.122 |
+| EP8 native | 8 | 64 | 12.443 | 12.452 | 12.420 | 12.380 | 12.419 | 12.391 | 12.404 | 12.275 | 0.178 | 12.192 / 12.474 / 12.958 |
+| EP8 native | 16 | 128 | 14.358 | 14.361 | 14.319 | 14.335 | 14.352 | 14.315 | 14.352 | 14.187 | 0.174 | 14.222 / 14.447 / 14.953 |
+| EP8 native | 32 | 256 | 19.070 | 19.008 | 19.118 | 19.116 | 19.114 | 19.084 | 19.048 | 18.986 | 0.131 | 18.957 / 19.208 / 19.591 |
+| EP8 native | 64 | 512 | 30.301 | 30.341 | 30.299 | 30.218 | 30.213 | 30.308 | 30.214 | 30.317 | 0.128 | 29.872 / 30.298 / 30.624 |
+| EP8 native | 128 | 1024 | 54.885 | 55.007 | 54.960 | 54.953 | 54.944 | 54.941 | 54.907 | 54.873 | 0.134 | 54.685 / 55.189 / 56.258 |
+| EP64 equivalent | 8 | 64 | 9.761 | 9.737 | 9.738 | 9.709 | 9.661 | 9.686 | 9.656 | 9.687 | 0.106 | 9.677 / 9.752 / 9.789 |
+| EP64 equivalent | 16 | 128 | 12.273 | 12.274 | 12.258 | 12.245 | 12.253 | 12.213 | 12.197 | 12.190 | 0.084 | 12.174 / 12.287 / 12.383 |
+| EP64 equivalent | 32 | 256 | 17.656 | 17.652 | 17.645 | 17.617 | 17.629 | 17.548 | 17.561 | 17.599 | 0.108 | 17.562 / 17.665 / 17.810 |
+| EP64 equivalent | 64 | 512 | 28.733 | 28.703 | 28.694 | 28.669 | 28.694 | 28.642 | 28.676 | 28.680 | 0.091 | 28.381 / 28.709 / 29.025 |
+| EP64 equivalent | 128 | 1024 | 52.610 | 52.588 | 52.593 | 52.581 | 52.596 | 52.522 | 52.591 | 52.564 | 0.088 | 52.360 / 52.653 / 53.354 |
+| EP64 equivalent | 256 | 2048 | 100.810 | 100.840 | 100.812 | 100.794 | 100.807 | 100.803 | 100.791 | 100.800 | 0.049 | 100.457 / 100.934 / 102.264 |
 
 ### Cases skipped for HBM capacity
 
@@ -168,18 +168,18 @@ Per-card estimates use compiled tensors, cache geometry and the runtime heap. Co
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.46s | 24.04 | 23.60 GiB / 9.55s | 0.13 GiB / 0.67s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
-| EP8 native · GB 64 | MAP_SHARED-DMA | 45.27 GiB / 14.61s | 24.78 | 23.60 GiB / 10.15s | 0.94 GiB / 0.86s | real_snapshot_expanded | Verified | 69.91 GiB | 2.00 GiB |
-| EP8 native · GB 128 | MAP_SHARED-DMA | 45.27 GiB / 14.05s | 25.77 | 23.60 GiB / 10.25s | 1.88 GiB / 1.14s | real_snapshot_expanded | Verified | 70.85 GiB | 2.00 GiB |
-| EP8 native · GB 256 | MAP_SHARED-DMA | 45.27 GiB / 13.35s | 27.13 | 23.60 GiB / 10.48s | 3.76 GiB / 2.06s | real_snapshot_expanded | Verified | 72.73 GiB | 4.00 GiB |
-| EP8 native · GB 512 | MAP_SHARED-DMA | 45.27 GiB / 14.46s | 25.03 | 23.60 GiB / 11.03s | 7.51 GiB / 3.93s | real_snapshot_expanded | Verified | 76.49 GiB | 4.00 GiB |
-| EP8 native · GB 1024 | MAP_SHARED-DMA | 45.27 GiB / 13.72s | 26.39 | 23.60 GiB / 9.46s | 15.01 GiB / 7.29s | real_snapshot_expanded | Verified | 84.02 GiB | 4.00 GiB |
-| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 7.06s | 16.98 | 23.60 GiB / 10.40s | 0.94 GiB / 0.81s | real_snapshot_expanded | Verified | 39.63 GiB | 2.00 GiB |
-| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 7.23s | 16.59 | 23.60 GiB / 11.00s | 1.88 GiB / 1.28s | real_snapshot_expanded | Verified | 40.57 GiB | 2.00 GiB |
-| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 5.64s | 21.24 | 23.60 GiB / 10.12s | 3.76 GiB / 1.98s | real_snapshot_expanded | Verified | 42.45 GiB | 4.00 GiB |
-| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.47s | 18.53 | 23.60 GiB / 10.42s | 7.51 GiB / 3.70s | real_snapshot_expanded | Verified | 46.21 GiB | 8.00 GiB |
-| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 5.99s | 20.01 | 23.60 GiB / 9.24s | 15.01 GiB / 6.89s | real_snapshot_expanded | Verified | 53.74 GiB | 16.00 GiB |
-| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 7.02s | 17.08 | 23.60 GiB / 10.89s | 30.03 GiB / 13.30s | real_snapshot_expanded | Verified | 68.79 GiB | 16.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.50s | 23.97 | 23.60 GiB / 11.00s | 0.13 GiB / 2.14s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
+| EP8 native · GB 64 | MAP_SHARED-DMA | 45.27 GiB / 14.52s | 24.95 | 23.60 GiB / 10.82s | 0.94 GiB / 0.84s | real_snapshot_expanded | Verified | 69.91 GiB | 2.00 GiB |
+| EP8 native · GB 128 | MAP_SHARED-DMA | 45.27 GiB / 14.51s | 24.96 | 23.60 GiB / 10.67s | 1.88 GiB / 1.18s | real_snapshot_expanded | Verified | 70.85 GiB | 2.00 GiB |
+| EP8 native · GB 256 | MAP_SHARED-DMA | 45.27 GiB / 13.90s | 26.05 | 23.60 GiB / 10.29s | 3.76 GiB / 1.96s | real_snapshot_expanded | Verified | 72.73 GiB | 4.00 GiB |
+| EP8 native · GB 512 | MAP_SHARED-DMA | 45.27 GiB / 39.48s | 9.17 | 23.60 GiB / 9.82s | 7.51 GiB / 3.12s | real_snapshot_expanded | Verified | 76.49 GiB | 4.00 GiB |
+| EP8 native · GB 1024 | MAP_SHARED-DMA | 45.27 GiB / 14.46s | 25.04 | 23.60 GiB / 11.43s | 15.01 GiB / 7.54s | real_snapshot_expanded | Verified | 84.02 GiB | 4.00 GiB |
+| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 6.43s | 18.63 | 23.60 GiB / 9.96s | 0.94 GiB / 0.80s | real_snapshot_expanded | Verified | 39.63 GiB | 2.00 GiB |
+| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 7.26s | 16.52 | 23.60 GiB / 9.87s | 1.88 GiB / 1.13s | real_snapshot_expanded | Verified | 40.57 GiB | 2.00 GiB |
+| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 7.00s | 17.12 | 23.60 GiB / 10.36s | 3.76 GiB / 1.88s | real_snapshot_expanded | Verified | 42.45 GiB | 4.00 GiB |
+| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.72s | 17.83 | 23.60 GiB / 10.00s | 7.51 GiB / 3.59s | real_snapshot_expanded | Verified | 46.21 GiB | 8.00 GiB |
+| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 7.17s | 16.72 | 23.60 GiB / 10.32s | 15.01 GiB / 7.16s | real_snapshot_expanded | Verified | 53.74 GiB | 16.00 GiB |
+| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 6.77s | 17.71 | 23.60 GiB / 10.49s | 30.03 GiB / 13.67s | real_snapshot_expanded | Verified | 68.79 GiB | 16.00 GiB |
 
 ## Metric definitions
 
@@ -208,13 +208,17 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
-| pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
-| simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
+| pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
+| simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
 | PTO ISA | b226bae3f4908b808f460882563df14c4d11b01f | b226bae3f4908b808f460882563df14c4d11b01f | Matched | HEAD | No | $PTO_ISA_ROOT |
 | PTOAS | 0.80 | 0.80 | Matched | — | — | $PTOAS_ROOT/ptoas.sh |
+
+PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run pins simpler separately at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
+
+Verified the loaded simpler native extension at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
 
 | Runtime | Recorded value |
 |---|---|
@@ -222,7 +226,7 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $WORKDIR |
+| Working directory | $OUTPUT |
 
 ## Report generation environment
 
@@ -230,13 +234,15 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
-| pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
-| simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
+| pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
+| simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
 | PTO ISA | b226bae3f4908b808f460882563df14c4d11b01f | b226bae3f4908b808f460882563df14c4d11b01f | Matched | HEAD | No | $PTO_ISA_ROOT |
 | PTOAS | 0.80 | 0.80 | Matched | — | — | $PTOAS_ROOT/ptoas.sh |
+
+PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run pins simpler separately at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
 
 | Runtime | Recorded value |
 |---|---|
@@ -244,13 +250,13 @@ These versions were detected when writing this report. Measurement records ident
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $WORKDIR |
+| Working directory | $OUTPUT |
 
 ## Report files and command
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261213_170541 |
+| Report ID | v41_dspark_eval_20261213_193527 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |

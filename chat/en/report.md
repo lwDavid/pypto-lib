@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-13T16:55:16+08:00 · 2026-12-13T08:55:16+00:00 UTC
+2026-12-13T19:20:14+08:00 · 2026-12-13T11:20:14+00:00 UTC
 
 ## Results at a glance
 
@@ -19,8 +19,8 @@ A dash indicates an unrecorded or inapplicable value.
 | Prompt tokens | 21 |
 | Sequence lengths at capture | 22, 22, 22, 22, 22, 22, 22, 22 |
 | Requests per card / total | 1, 8 |
-| KV snapshot | $WORKDIR/snapshots/chat_d2c3a181e8d8b965 |
-| Verification time | 45.14s |
+| KV snapshot | $OUTPUT/snapshots/chat_d2c3a181e8d8b965 |
+| Verification time | 47.51s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -90,7 +90,7 @@ Confidence error limit 1.00e-04
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.16s | 24.54 | 23.60 GiB / 9.48s | 0.02 GiB / 0.17s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.76s | 23.54 | 23.60 GiB / 10.57s | 0.02 GiB / 0.17s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
 
 ## Metric definitions
 
@@ -103,13 +103,17 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
-| pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
-| simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
+| pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
+| simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
 | PTO ISA | b226bae3f4908b808f460882563df14c4d11b01f | b226bae3f4908b808f460882563df14c4d11b01f | Matched | HEAD | No | $PTO_ISA_ROOT |
 | PTOAS | 0.80 | 0.80 | Matched | — | — | $PTOAS_ROOT/ptoas.sh |
+
+PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run pins simpler separately at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
+
+Verified the loaded simpler native extension at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
 
 | Runtime | Recorded value |
 |---|---|
@@ -117,7 +121,7 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $WORKDIR |
+| Working directory | $OUTPUT |
 
 ## Report generation environment
 
@@ -125,13 +129,15 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 1d8f2d7edd786e1458b8c2e8916b21f24222f885 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
-| pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
-| simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
+| pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
+| simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
 | PTO ISA | b226bae3f4908b808f460882563df14c4d11b01f | b226bae3f4908b808f460882563df14c4d11b01f | Matched | HEAD | No | $PTO_ISA_ROOT |
 | PTOAS | 0.80 | 0.80 | Matched | — | — | $PTOAS_ROOT/ptoas.sh |
+
+PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run pins simpler separately at `6fd84a3e4271acacba80d0241442b5c7e89fffd4`.
 
 | Runtime | Recorded value |
 |---|---|
@@ -139,13 +145,13 @@ These versions were detected when writing this report. Measurement records ident
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $WORKDIR |
+| Working directory | $OUTPUT |
 
 ## Report files and command
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261213_165516 |
+| Report ID | v41_dspark_eval_20261213_192014 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | chat/en/report.md |
 | JSON | chat/en/report.json |

@@ -37,8 +37,8 @@
   "engram_mode": "device-full",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-13T16:55:01+08:00",
-    "captured_at_utc": "2026-12-13T08:55:01+00:00",
+    "captured_at_local": "2026-12-13T19:22:33+08:00",
+    "captured_at_utc": "2026-12-13T11:22:33+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -57,10 +57,11 @@
         "status": "ok"
       },
       "pypto": {
-        "actual": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "actual": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
         "extension_path": "$PYPTO_SRC/python/pypto/pypto_core.cpython-311-aarch64-linux-gnu.so",
         "path": "$PYPTO_SRC",
-        "requested": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "requested": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+        "runtime_gitlink": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
         "status": "ok"
       },
       "pypto_lib": {
@@ -77,11 +78,11 @@
         "status": "ok"
       },
       "simpler": {
-        "actual": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "actual": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
         "extension_path": "$SIMPLER_ROOT/python/_task_interface.cpython-311-aarch64-linux-gnu.so",
-        "native_commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "native_commit": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
         "path": "$SIMPLER_ROOT",
-        "requested": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "requested": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
         "status": "ok"
       }
     },
@@ -97,7 +98,7 @@
       },
       "pypto": {
         "branch": "HEAD",
-        "commit": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "commit": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
         "dirty": false,
         "path": "$PYPTO_SRC",
         "present": true
@@ -118,14 +119,14 @@
       },
       "simpler": {
         "branch": "HEAD",
-        "commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "commit": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
         "dirty": false,
         "path": "$SIMPLER_ROOT",
         "present": true
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "9efff4e11aa1e7d2d630e6edfb00319cecc83416",
+        "commit": "1d8f2d7edd786e1458b8c2e8916b21f24222f885",
         "dirty": false,
         "path": "$SUITE",
         "present": true
@@ -133,7 +134,7 @@
     },
     "terminal_log": "main/run-zh.log",
     "torch_version": "2.7.1+cpu",
-    "workdir": "$WORKDIR"
+    "workdir": "$OUTPUT"
   },
   "ep_mode": 8,
   "eplb": true,
@@ -150,8 +151,8 @@
     "rope_state_scratch": 189728796,
     "weights": 48603901768
   },
-  "input_identity": "519a529424c4106fdc49af949a4c6e022ef0922e5ee5dcee3188bc2de325e269",
-  "kv_source": "$WORKDIR/snapshots/full_128k_r1",
+  "input_identity": "cb878cb6cc42600d236823569de9e42b8c306a53cbbf4de833aea1046ef68c9d",
+  "kv_source": "$OUTPUT/snapshots/full_128k_r1",
   "lm_head_tp": 1,
   "mtp_pool_rows_per_rank": 771,
   "packed_routed_weights": true,
@@ -161,10 +162,10 @@
   "planned_accept_rate": 3.5,
   "rounds": 10,
   "routing_mode": "real",
-  "run_identity": "2657527355ca3c31ee1ddcee16c99b973e102aa615ffc7f2d76a3c3635772314",
+  "run_identity": "d5f497ec5f2798fb445a05c725169884c2b3dd7f04d14bc6772c91e94424236d",
   "run_options": {
     "accept_control": true,
-    "artifacts_root": "$WORKDIR/artifacts",
+    "artifacts_root": "$OUTPUT/artifacts",
     "device": "0,1,2,3,4,5,6,7",
     "draft_weight_bank_size": 3,
     "enable_chip_swimlane": 0,
@@ -180,14 +181,14 @@
     "prepacked_dir": "$EVAL_WORKDIR/prepacked",
     "rounds": 10,
     "routing_mode": "real",
-    "snapshot_dir": "$WORKDIR/snapshots/full_128k_r1",
+    "snapshot_dir": "$OUTPUT/snapshots/full_128k_r1",
     "start_pos": 131072,
     "synthetic_kv": false,
     "synthetic_weights": false,
     "target_accept_rate": 3.5,
     "warmup": 3,
     "weight_bank_size": 40,
-    "workdir": "$WORKDIR",
+    "workdir": "$OUTPUT",
     "zero_engram": false
   },
   "snapshot_engram_mode": "device-full",
