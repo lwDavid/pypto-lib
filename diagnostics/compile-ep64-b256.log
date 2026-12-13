@@ -1,11 +1,11 @@
-记录本次运行  diagnostics/compile-b256.log
+记录本次运行  diagnostics/compile-ep64-b256.log
 ────────────────────────────────────────────────────────────────────────────────────────
 15:14:14  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
   任务   prepare
   语言   中文
   显示   详细进度 · 逐行输出
 ────────────────────────────────────────────────────────────────────────────────────────
-15:14:14  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+15:14:14  +00:01.1  [配置]  配置已读取  $WORKDIR/eval.json
 15:14:14  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
 15:14:14  +00:01.1  [环境]  检查源码和编译工具
 15:14:15  +00:01.5  [版本]  pypto-lib       a7ae8a02fdb5  已匹配
@@ -15,17 +15,17 @@
 15:14:15  +00:01.5  [版本]  pto-isa         b226bae3f490  已匹配
 15:14:15  +00:01.5  [版本]  PTOAS           0.80          已匹配
 15:14:15  +00:01.6  [检查]  simpler 原生扩展与源码一致
-15:14:15  +00:01.6  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+15:14:15  +00:01.6  [环境]  已设置源码搜索路径  ·  工作目录 $WORKDIR
 ────────────────────────────────────────────────────────────────────────────────────────
 15:14:15  +00:01.6  [阶段]  离线准备  ·  CPU
   模型目录           $MODEL_DIR
   权重目录           $EVAL_WORKDIR/prepacked
-  编译目录           $OUTPUT/artifacts
+  编译目录           $WORKDIR/artifacts
   专家配置           ep64_eplb1_t48x7_d16x3
   待核验的编译配置   1
 ────────────────────────────────────────────────────────────────────────────────────────
 15:14:15  +00:01.6  [准备]  [1/1] 核验编译产物  ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
-15:14:15  +00:01.6  [编译]  正在独立进程中编译 ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682，完整日志见 $OUTPUT/artifacts/ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682/compile.log。
+15:14:15  +00:01.6  [编译]  正在独立进程中编译 ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682，完整日志见 $WORKDIR/artifacts/ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682/compile.log。
 15:14:17  +00:03.6  [编译]  已用时 2.00s  ·  EP64  ·  编译容量 每卡 B256 · GB2048  ·  等待首批编译产物  ·  进程 CPU +1.71s
 15:14:19  +00:05.6  [编译]  已用时 4.00s  ·  EP64  ·  编译容量 每卡 B256 · GB2048  ·  等待首批编译产物  ·  进程 CPU +1.99s
 15:14:21  +00:07.6  [编译]  已用时 6.00s  ·  EP64  ·  编译容量 每卡 B256 · GB2048  ·  等待首批编译产物  ·  进程 CPU +1.97s
@@ -178,4 +178,4 @@
 15:19:14  +05:00.4  [编译]  ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682 编译完成，用时 4m58.7s  |  入口 l3_decode_fwd_dspark_eval  |  L2 预编译完成  |  主机编排优化完成
 15:19:14  +05:00.4  [结果]  离线准备完成
 15:19:14  +05:00.4  [结果]  命令已结束  ·  prepare  ·  5m00.4s
-终端日志已保存  diagnostics/compile-b256.log
+终端日志已保存  diagnostics/compile-ep64-b256.log

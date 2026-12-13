@@ -1,0 +1,204 @@
+{
+  "accept_control": true,
+  "artifact_case_key": "ep8_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+  "batch_unit": "per_card",
+  "case_key": "ep8_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+  "compiled_per_rank_batch": 256,
+  "context_tokens": 131072,
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "draft_local_physical_slots": 17,
+  "draft_logical_experts": 128,
+  "draft_weight_bank_size": 3,
+  "dump_seq_lens": [
+    131080,
+    131081,
+    131078,
+    131081,
+    131079,
+    131077,
+    131081,
+    131081
+  ],
+  "enable_chip_swimlane": 0,
+  "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+  "engram_layer_rows": [
+    384006168,
+    384016682
+  ],
+  "engram_mode": "device-full",
+  "environment": {
+    "cann_home": "$ASCEND_HOME_PATH",
+    "captured_at_local": "2026-12-13T16:55:01+08:00",
+    "captured_at_utc": "2026-12-13T08:55:01+00:00",
+    "hostname": "[host redacted]",
+    "model_dir": "$MODEL_DIR",
+    "model_dir_exists": true,
+    "os": "Linux (aarch64)",
+    "pins": {
+      "pto_isa": {
+        "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "path": "$PTO_ISA_ROOT",
+        "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "status": "ok"
+      },
+      "ptoas": {
+        "actual": "0.80",
+        "path": "$PTOAS_ROOT/ptoas.sh",
+        "requested": "0.80",
+        "status": "ok"
+      },
+      "pypto": {
+        "actual": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "extension_path": "$PYPTO_SRC/python/pypto/pypto_core.cpython-311-aarch64-linux-gnu.so",
+        "path": "$PYPTO_SRC",
+        "requested": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "status": "ok"
+      },
+      "pypto_lib": {
+        "actual": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "path": "$PYPTO_LIB_ROOT",
+        "requested": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "status": "ok",
+        "tree": "3327d15b6b640d51b2ed65110e791b89d3deaeb2"
+      },
+      "pypto_serving": {
+        "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "path": "$PYPTO_SERVING",
+        "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "status": "ok"
+      },
+      "simpler": {
+        "actual": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "extension_path": "$SIMPLER_ROOT/python/_task_interface.cpython-311-aarch64-linux-gnu.so",
+        "native_commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "path": "$SIMPLER_ROOT",
+        "requested": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "status": "ok"
+      }
+    },
+    "ptoas_root": "$PTOAS_ROOT",
+    "python_version": "3.11.6",
+    "repos": {
+      "pto_isa": {
+        "branch": "HEAD",
+        "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "dirty": false,
+        "path": "$PTO_ISA_ROOT",
+        "present": true
+      },
+      "pypto": {
+        "branch": "HEAD",
+        "commit": "531f7a18e8128114472f01978aa87769b65bd63f",
+        "dirty": false,
+        "path": "$PYPTO_SRC",
+        "present": true
+      },
+      "pypto_lib": {
+        "branch": "HEAD",
+        "commit": "a7ae8a02fdb5f9807f4b2fb6282077206005ebe1",
+        "dirty": false,
+        "path": "$PYPTO_LIB_ROOT",
+        "present": true
+      },
+      "pypto_serving": {
+        "branch": "main",
+        "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "dirty": false,
+        "path": "$PYPTO_SERVING",
+        "present": true
+      },
+      "simpler": {
+        "branch": "HEAD",
+        "commit": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "dirty": false,
+        "path": "$SIMPLER_ROOT",
+        "present": true
+      },
+      "suite": {
+        "branch": "lwDavid/test-scripts",
+        "commit": "9efff4e11aa1e7d2d630e6edfb00319cecc83416",
+        "dirty": false,
+        "path": "$SUITE",
+        "present": true
+      }
+    },
+    "terminal_log": "main/run-zh.log",
+    "torch_version": "2.7.1+cpu",
+    "workdir": "$WORKDIR"
+  },
+  "ep_mode": 8,
+  "eplb": true,
+  "eplb_max_replicas": 8,
+  "equivalent_ep": false,
+  "global_batch": 2048,
+  "hbm_budget_bytes": 103079215104,
+  "hbm_plan": {
+    "engram": 25345101408,
+    "estimated_total_with_ring": 110673976004,
+    "kv_cache_pools": 32240276736,
+    "resident_tensors_total": 106379008708,
+    "ring_heap_reserved": 4294967296,
+    "rope_state_scratch": 189728796,
+    "weights": 48603901768
+  },
+  "input_identity": "519a529424c4106fdc49af949a4c6e022ef0922e5ee5dcee3188bc2de325e269",
+  "kv_source": "$WORKDIR/snapshots/full_128k_r1",
+  "lm_head_tp": 1,
+  "mtp_pool_rows_per_rank": 771,
+  "packed_routed_weights": true,
+  "per_rank_batch": 256,
+  "per_rank_verify_rows": 1024,
+  "physical_ep": 8,
+  "planned_accept_rate": 3.5,
+  "rounds": 10,
+  "routing_mode": "real",
+  "run_identity": "2657527355ca3c31ee1ddcee16c99b973e102aa615ffc7f2d76a3c3635772314",
+  "run_options": {
+    "accept_control": true,
+    "artifacts_root": "$WORKDIR/artifacts",
+    "device": "0,1,2,3,4,5,6,7",
+    "draft_weight_bank_size": 3,
+    "enable_chip_swimlane": 0,
+    "engram_mode": "device-full",
+    "ep_mode": 8,
+    "eplb": true,
+    "eplb_max_replicas": 8,
+    "global_batch": 2048,
+    "hbm_gib_per_card": 96,
+    "lm_head_tp": 1,
+    "model_dir": "$MODEL_DIR",
+    "packed_routed_weights": true,
+    "prepacked_dir": "$EVAL_WORKDIR/prepacked",
+    "rounds": 10,
+    "routing_mode": "real",
+    "snapshot_dir": "$WORKDIR/snapshots/full_128k_r1",
+    "start_pos": 131072,
+    "synthetic_kv": false,
+    "synthetic_weights": false,
+    "target_accept_rate": 3.5,
+    "warmup": 3,
+    "weight_bank_size": 40,
+    "workdir": "$WORKDIR",
+    "zero_engram": false
+  },
+  "snapshot_engram_mode": "device-full",
+  "snapshot_id": "b592e2ac6ab541f7898928b8c8ee1ab8",
+  "snapshot_requests_per_rank": 1,
+  "status": "skipped_hbm",
+  "synthetic_weights": false,
+  "target_accept_rate": 3.5,
+  "target_local_physical_slots": 49,
+  "target_logical_experts": 384,
+  "warmup": 3,
+  "weight_bank_size": 40,
+  "zero_engram": false
+}

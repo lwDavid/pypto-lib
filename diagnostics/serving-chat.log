@@ -5,7 +5,7 @@
   语言   中文
   显示   详细进度 · 逐行输出
 ────────────────────────────────────────────────────────────────────────────────────────
-15:58:20  +00:01.4  [配置]  配置已读取  $OUTPUT/qa.json
+15:58:20  +00:01.4  [配置]  配置已读取  $WORKDIR/qa.json
 15:58:20  +00:01.4  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
 15:58:20  +00:01.4  [环境]  检查源码和编译工具
 15:58:21  +00:01.7  [版本]  pypto-lib       a7ae8a02fdb5  已匹配
@@ -15,13 +15,13 @@
 15:58:21  +00:01.7  [版本]  pto-isa         b226bae3f490  已匹配
 15:58:21  +00:01.7  [版本]  PTOAS           0.80          已匹配
 15:58:21  +00:01.8  [检查]  simpler 原生扩展与源码一致
-15:58:21  +00:01.8  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+15:58:21  +00:01.8  [环境]  已设置源码搜索路径  ·  工作目录 $WORKDIR
 ────────────────────────────────────────────────────────────────────────────────────────
 15:58:21  +00:01.9  [阶段]  pypto-serving 离线预编译
   Engram 模式       device-full
   LM-Head TP        8
   预填充容量 / 卡   128
-  产物目录          $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128
+  产物目录          $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128
 ────────────────────────────────────────────────────────────────────────────────────────
 15:58:21  +00:01.9  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
 15:58:21  +00:02.0  [编译]  开始准备生成头、DSpark 解码和预填充程序。
@@ -44,11 +44,11 @@
 2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
 2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
 2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
-2026-12-13 15:58:24.265 I | [perf_hint] 2 hints across 2 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head/compiled/report/perf_hints.log
+2026-12-13 15:58:24.265 I | [perf_hint] 2 hints across 2 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head/compiled/report/perf_hints.log
 15:58:24  +00:05.4  [服务端]  v41_generation_head 编译完成，用时 2.98s，正在预编译 A5 分布式程序…
 15:58:27  [服务端]  等待下一条进度 3s
 15:58:30  [服务端]  等待下一条进度 6s  ·  进程 CPU +0.07s
-15:58:33  +00:14.3  [服务端]  v41_generation_head 预编译完成，用时 8.91s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head
+15:58:33  +00:14.3  [服务端]  v41_generation_head 预编译完成，用时 8.91s  ·  $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head
 15:58:33  +00:14.3  [编译]  正在为服务端编译 v41_decode_fwd_dspark，LM-head TP8  ·  device-full
 15:58:36  [编译]  等待下一条进度 3s
 15:58:39  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
@@ -394,12 +394,12 @@
 15:59:37  [编译]  等待下一条进度 21s  ·  进程 CPU +3.00s
 15:59:40  [编译]  等待下一条进度 24s  ·  进程 CPU +2.99s
 15:59:43  [编译]  等待下一条进度 27s  ·  进程 CPU +3.00s
-2026-12-13 15:59:43.921 I | [perf_hint] 6 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
-2026-12-13 15:59:43.925 I | [perf_hint] 3 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
-2026-12-13 15:59:44.524 I | [perf_hint] 16 hints across 1 site; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:43.921 I | [perf_hint] 6 hints across 3 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:43.925 I | [perf_hint] 3 hints across 3 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:44.524 I | [perf_hint] 16 hints across 1 site; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
 15:59:47  [编译]  等待下一条进度 3s
 15:59:50  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
-2026-12-13 15:59:50.716 I | [perf_hint] 164 hints across 144 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:50.716 I | [perf_hint] 164 hints across 144 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
 15:59:53  [编译]  等待下一条进度 3s
 15:59:56  [编译]  等待下一条进度 6s  ·  进程 CPU +3.04s
 15:59:59  [编译]  等待下一条进度 9s  ·  进程 CPU +1.45s
@@ -441,7 +441,7 @@
 16:03:01  [服务端]  等待下一条进度 180s  ·  进程 CPU +0.02s
 16:03:07  [服务端]  等待下一条进度 186s  ·  暂无新的可观测活动
 16:03:13  [服务端]  等待下一条进度 192s  ·  进程 CPU +0.07s
-16:03:14  +04:55.2  [服务端]  v41_decode_fwd_dspark 预编译完成，用时 3m13.1s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark
+16:03:14  +04:55.2  [服务端]  v41_decode_fwd_dspark 预编译完成，用时 3m13.1s  ·  $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark
 16:03:14  +04:55.3  [编译]  正在为服务端编译 v41_prefill_fwd_dspark，LM-head TP8  ·  device-full
 16:03:17  [编译]  等待下一条进度 3s
 16:03:20  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
@@ -901,11 +901,11 @@
 16:05:05  [编译]  等待下一条进度 36s  ·  磁盘读取 +4.8 MiB  ·  进程 CPU +5.95s
 16:05:11  [编译]  等待下一条进度 42s  ·  进程 CPU +5.99s
 16:05:17  [编译]  等待下一条进度 48s  ·  进程 CPU +5.99s
-2026-12-13 16:05:21.087 I | [perf_hint] 6 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
-2026-12-13 16:05:21.354 I | [perf_hint] 48 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 16:05:21.087 I | [perf_hint] 6 hints across 3 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 16:05:21.354 I | [perf_hint] 48 hints across 3 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
 16:05:24  [编译]  等待下一条进度 3s
 16:05:27  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
-2026-12-13 16:05:29.820 I | [perf_hint] 108 hints across 91 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 16:05:29.820 I | [perf_hint] 108 hints across 91 sites; see $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
 16:05:32  [编译]  等待下一条进度 3s
 16:05:35  [编译]  等待下一条进度 6s  ·  进程 CPU +2.50s
 16:05:38  [编译]  等待下一条进度 9s  ·  进程 CPU +2.86s
@@ -936,7 +936,7 @@
 16:07:34  [服务端]  等待下一条进度 114s  ·  暂无新的可观测活动
 16:07:40  [服务端]  等待下一条进度 120s  ·  暂无新的可观测活动
 16:07:46  [服务端]  等待下一条进度 126s  ·  暂无新的可观测活动
-16:07:52  +09:32.7  [服务端]  v41_prefill_fwd_dspark 预编译完成，用时 2m11.8s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark
-16:07:52  +09:32.7  [服务端]  已在 CPU 上完成 3 个程序的预编译，用时 9m30.9s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128
+16:07:52  +09:32.7  [服务端]  v41_prefill_fwd_dspark 预编译完成，用时 2m11.8s  ·  $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark
+16:07:52  +09:32.7  [服务端]  已在 CPU 上完成 3 个程序的预编译，用时 9m30.9s  ·  $WORKDIR/serving_prebuilt/device-full_tp8/chat_pf128
 16:07:52  +09:33.1  [结果]  命令已结束  ·  dump  ·  9m33.1s
 终端日志已保存  diagnostics/serving-chat.log

@@ -1,0 +1,55 @@
+记录本次运行  diagnostics/prepare-dual.log
+────────────────────────────────────────────────────────────────────────────────────────
+16:53:26  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   prepare
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+16:53:26  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+16:53:26  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+16:53:26  +00:01.1  [环境]  检查源码和编译工具
+16:53:26  +00:01.4  [版本]  pypto-lib       a7ae8a02fdb5  已匹配
+16:53:26  +00:01.4  [版本]  pypto           531f7a18e812  已匹配
+16:53:26  +00:01.4  [版本]  simpler         ceb99e6a1b48  已匹配
+16:53:26  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+16:53:26  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+16:53:26  +00:01.4  [版本]  PTOAS           0.80          已匹配
+16:53:26  +00:01.5  [检查]  simpler 原生扩展与源码一致
+16:53:26  +00:01.5  [环境]  已设置源码搜索路径  ·  工作目录 $WORKDIR
+────────────────────────────────────────────────────────────────────────────────────────
+16:53:26  +00:01.5  [阶段]  离线准备  ·  CPU
+  模型目录           $MODEL_DIR
+  权重目录           $EVAL_WORKDIR/prepacked
+  编译目录           $WORKDIR/artifacts
+  专家配置           ep8_eplb0_t384x48_d128x16, ep64_eplb1_t48x7_d16x3
+  待核验的编译配置   13
+────────────────────────────────────────────────────────────────────────────────────────
+16:53:26  +00:01.5  [准备]  [1/13] 核验编译产物  ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [2/13] 核验编译产物  ep8_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [3/13] 核验编译产物  ep8_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [4/13] 核验编译产物  ep8_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [5/13] 核验编译产物  ep8_eplb1_gb512_rb64_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb512_rb64_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [6/13] 核验编译产物  ep8_eplb1_gb1024_rb128_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb1024_rb128_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [7/13] 核验编译产物  ep8_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep8_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [8/13] 核验编译产物  ep64_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb64_rb8_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [9/13] 核验编译产物  ep64_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb128_rb16_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [10/13] 核验编译产物  ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb256_rb32_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [11/13] 核验编译产物  ep64_eplb1_gb512_rb64_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb512_rb64_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [12/13] 核验编译产物  ep64_eplb1_gb1024_rb128_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb1024_rb128_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [准备]  [13/13] 核验编译产物  ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [编译]  复用编译产物  ep64_eplb1_gb2048_rb256_real_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682
+16:53:26  +00:01.7  [结果]  离线准备完成
+16:53:26  +00:01.7  [结果]  命令已结束  ·  prepare  ·  1.74s
+终端日志已保存  diagnostics/prepare-dual.log

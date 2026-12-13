@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
-2026-12-13T16:21:11+08:00 · 2026-12-13T08:21:11+00:00 UTC
+2026-12-13T16:55:14+08:00 · 2026-12-13T08:55:14+00:00 UTC
 
 ## 结果概览
 
@@ -19,8 +19,8 @@
 | 提示词长度（token） | 21 |
 | 快照中的序列长度 | 22, 22, 22, 22, 22, 22, 22, 22 |
 | 每卡请求数 / 全局请求数 | 1, 8 |
-| KV 快照 | $OUTPUT/snapshots/chat_d2c3a181e8d8b965 |
-| 验证耗时 | 44.90s |
+| KV 快照 | $WORKDIR/snapshots/chat_d2c3a181e8d8b965 |
+| 验证耗时 | 45.14s |
 
 逐步核对活跃请求的解码状态和 MTP 缓存行。committed 表示草稿发布标志。
 输出和 MTP 置信度按绝对误差判定。其余已核对的张量需逐位一致，包括记录的第 0 步隐藏状态。
@@ -90,7 +90,7 @@
 
 | 测试 | 传输方式 | 权重/耗时 | 总带宽 GiB/s | Engram/耗时 | KV/耗时 | KV 模式 | CRC32 | 常驻张量 | 环形堆 |
 |---|---|---|---|---|---|---|---|---|---|
-| 精度 | MAP_SHARED-DMA | 43.43 GiB / 14.16s | 24.53 | 23.60 GiB / 9.85s | 0.02 GiB / 0.15s | real_snapshot_exact | 已校验 | 67.06 GiB | 2.00 GiB |
+| 精度 | MAP_SHARED-DMA | 43.43 GiB / 14.16s | 24.54 | 23.60 GiB / 9.48s | 0.02 GiB / 0.17s | real_snapshot_exact | 已校验 | 67.06 GiB | 2.00 GiB |
 
 ## 指标口径
 
@@ -103,7 +103,7 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | e5d186da2edaa41295ed4f916281d47e9fd26cb9 | — | lwDavid/test-scripts | 否 | $SUITE |
+| 评测脚本 | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | 否 | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
@@ -117,7 +117,7 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | 模型目录 | $MODEL_DIR |
-| 工作目录 | $OUTPUT |
+| 工作目录 | $WORKDIR |
 
 ## 报告生成环境
 
@@ -125,7 +125,7 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | e5d186da2edaa41295ed4f916281d47e9fd26cb9 | — | lwDavid/test-scripts | 否 | $SUITE |
+| 评测脚本 | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | 否 | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
@@ -139,13 +139,13 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | 模型目录 | $MODEL_DIR |
-| 工作目录 | $OUTPUT |
+| 工作目录 | $WORKDIR |
 
 ## 报告文件与命令
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261213_162111 |
+| 报告标识 | v41_dspark_eval_20261213_165514 |
 | 数据格式 | v41_dspark_eval_report/v1 |
 | Markdown | chat/zh/report.md |
 | JSON | chat/zh/report.json |

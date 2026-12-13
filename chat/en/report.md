@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-13T16:21:12+08:00 · 2026-12-13T08:21:12+00:00 UTC
+2026-12-13T16:55:16+08:00 · 2026-12-13T08:55:16+00:00 UTC
 
 ## Results at a glance
 
@@ -19,8 +19,8 @@ A dash indicates an unrecorded or inapplicable value.
 | Prompt tokens | 21 |
 | Sequence lengths at capture | 22, 22, 22, 22, 22, 22, 22, 22 |
 | Requests per card / total | 1, 8 |
-| KV snapshot | $OUTPUT/snapshots/chat_d2c3a181e8d8b965 |
-| Verification time | 44.90s |
+| KV snapshot | $WORKDIR/snapshots/chat_d2c3a181e8d8b965 |
+| Verification time | 45.14s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -90,7 +90,7 @@ Confidence error limit 1.00e-04
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.16s | 24.53 | 23.60 GiB / 9.85s | 0.02 GiB / 0.15s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.16s | 24.54 | 23.60 GiB / 9.48s | 0.02 GiB / 0.17s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
 
 ## Metric definitions
 
@@ -103,7 +103,7 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | e5d186da2edaa41295ed4f916281d47e9fd26cb9 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -117,7 +117,7 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $OUTPUT |
+| Working directory | $WORKDIR |
 
 ## Report generation environment
 
@@ -125,7 +125,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | e5d186da2edaa41295ed4f916281d47e9fd26cb9 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 9efff4e11aa1e7d2d630e6edfb00319cecc83416 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | a7ae8a02fdb5f9807f4b2fb6282077206005ebe1 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 531f7a18e8128114472f01978aa87769b65bd63f | 531f7a18e8128114472f01978aa87769b65bd63f | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | ceb99e6a1b484c4dc94145ad17194dd1c69eb96c | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -139,13 +139,13 @@ These versions were detected when writing this report. Measurement records ident
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
-| Working directory | $OUTPUT |
+| Working directory | $WORKDIR |
 
 ## Report files and command
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261213_162112 |
+| Report ID | v41_dspark_eval_20261213_165516 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | chat/en/report.md |
 | JSON | chat/en/report.json |
