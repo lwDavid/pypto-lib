@@ -1,0 +1,942 @@
+记录本次运行  diagnostics/serving-chat.log
+────────────────────────────────────────────────────────────────────────────────────────
+15:58:20  +00:01.4  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+15:58:20  +00:01.4  [配置]  配置已读取  $OUTPUT/qa.json
+15:58:20  +00:01.4  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+15:58:20  +00:01.4  [环境]  检查源码和编译工具
+15:58:21  +00:01.7  [版本]  pypto-lib       a7ae8a02fdb5  已匹配
+15:58:21  +00:01.7  [版本]  pypto           531f7a18e812  已匹配
+15:58:21  +00:01.7  [版本]  simpler         ceb99e6a1b48  已匹配
+15:58:21  +00:01.7  [版本]  pypto-serving   e4173a7bc00d  已匹配
+15:58:21  +00:01.7  [版本]  pto-isa         b226bae3f490  已匹配
+15:58:21  +00:01.7  [版本]  PTOAS           0.80          已匹配
+15:58:21  +00:01.8  [检查]  simpler 原生扩展与源码一致
+15:58:21  +00:01.8  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+────────────────────────────────────────────────────────────────────────────────────────
+15:58:21  +00:01.9  [阶段]  pypto-serving 离线预编译
+  Engram 模式       device-full
+  LM-Head TP        8
+  预填充容量 / 卡   128
+  产物目录          $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128
+────────────────────────────────────────────────────────────────────────────────────────
+15:58:21  +00:01.9  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+15:58:21  +00:02.0  [编译]  开始准备生成头、DSpark 解码和预填充程序。
+15:58:21  +00:02.4  [编译]  正在为服务端编译 v41_generation_head，LM-head TP8  ·  device-full
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_collapse_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:359:25
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_rms_norm_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:99:17
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'filter_active' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:222:9
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'probs_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:241:21
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'filter_mask_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:413:21
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'final_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:441:17
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'p_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:473:17
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:500:21
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sample_draft_row' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:511:13
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'accept' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:526:13
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'accept' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:526:13
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:23.570 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:58:24.265 I | [perf_hint] 2 hints across 2 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head/compiled/report/perf_hints.log
+15:58:24  +00:05.4  [服务端]  v41_generation_head 编译完成，用时 2.98s，正在预编译 A5 分布式程序…
+15:58:27  [服务端]  等待下一条进度 3s
+15:58:30  [服务端]  等待下一条进度 6s  ·  进程 CPU +0.07s
+15:58:33  +00:14.3  [服务端]  v41_generation_head 预编译完成，用时 8.91s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_generation_head
+15:58:33  +00:14.3  [编译]  正在为服务端编译 v41_decode_fwd_dspark，LM-head TP8  ·  device-full
+15:58:36  [编译]  等待下一条进度 3s
+15:58:39  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+15:58:42  [编译]  等待下一条进度 9s  ·  进程 CPU +2.97s
+15:58:45  [编译]  等待下一条进度 12s  ·  进程 CPU +2.98s
+15:58:48  [编译]  等待下一条进度 15s  ·  进程 CPU +2.98s
+15:58:51  [编译]  等待下一条进度 18s  ·  进程 CPU +2.99s
+15:58:54  [编译]  等待下一条进度 21s  ·  进程 CPU +2.98s
+15:58:57  [编译]  等待下一条进度 24s  ·  进程 CPU +2.99s
+15:59:00  [编译]  等待下一条进度 27s  ·  进程 CPU +2.98s
+15:59:03  [编译]  等待下一条进度 30s  ·  进程 CPU +2.99s
+15:59:09  [编译]  等待下一条进度 36s  ·  进程 CPU +6.00s
+15:59:15  [编译]  等待下一条进度 42s  ·  进程 CPU +5.99s
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_published' in function '_c1a_compress_python' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:336:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_target' in function '_c1a_publish_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:294:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_token' in function '_c1a_publish_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:295:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_source_write' in function '_c1a_publish_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:107:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_maxima_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:158:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:164:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rounded_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:166:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:198:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function '_c1a_publish_rotate' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:128:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_source_write' in function '_c1a_publish_rotate' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:130:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'compact_hidden_v1' in function '_decode_fwd_dspark_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_fwd_dspark.py:293:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'worker' in function '_decode_fwd_dspark_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_fwd_dspark.py:315:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_packed' in function '_encode_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1091:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors' in function '_encode_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1099:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_engram_gate_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:2169:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ra0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1248:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_acc' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1347:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa1_0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1370:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale1_0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1371:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa1_1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1411:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale1_1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1412:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1414:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1415:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_3' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1433:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_3' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1434:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_4' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1437:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_4' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1438:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_5' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1472:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_5' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1473:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_6' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1507:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_6' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1508:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_7' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1542:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_7' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1543:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1581:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1582:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa_v1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1619:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf_v1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1620:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa_v2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1659:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf_v2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1660:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'wv_saved0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1716:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'first_sent' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1720:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'wv_saved1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1729:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'first_sent_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1733:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1755:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1767:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1779:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1825:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scattered_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1835:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'nz_written_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1839:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_q' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1845:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1846:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mid_nz_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1852:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'flat_scale_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1856:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1888:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scattered_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1898:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'nz_written_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1902:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_q_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1908:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1909:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mid_nz_v3' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1915:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'flat_scale_v3' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1919:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored2' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1931:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1956:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1981:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scores_written' in function '_gate_rank_fallback_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:626:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_biased_written' in function '_gate_rank_fallback_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:631:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scores_written' in function '_gate_rank_fallback_tile__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:626:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_biased_written' in function '_gate_rank_fallback_tile__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:631:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stride' in function '_gate_route_prefixes' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:136:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'plane_rows' in function '_gate_splitk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:471:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'plane_rows' in function '_gate_splitk__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:471:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_indices_written' in function '_gate_store_routes' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:193:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_weights_written' in function '_gate_store_routes' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:210:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_indices_written' in function '_gate_store_routes__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:193:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_weights_written' in function '_gate_store_routes__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:210:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_capture' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:448:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_collapse_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:359:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_collapse_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:359:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_w0' in function '_hc_norm_pair' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:585:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_w1' in function '_hc_norm_pair' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:586:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_v' in function '_hc_pre_apply_norm_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:641:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_v' in function '_hc_pre_apply_norm_quant__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:641:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_pre' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:774:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:805:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent0' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:816:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent1' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:818:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_pre' in function '_hc_pre_projection_aiv__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:774:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_hc_pre_projection_aiv__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:805:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent0' in function '_hc_pre_projection_aiv__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:816:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent1' in function '_hc_pre_projection_aiv__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:818:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_hc_pre_projection_convert' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:743:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sum' in function '_hc_pre_projection_convert' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:749:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_pre' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:203:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_post' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:204:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_mix' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:245:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_pre' in function '_hc_pre_reduce_mix__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:203:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_post' in function '_hc_pre_reduce_mix__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:204:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_mix' in function '_hc_pre_reduce_mix__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:245:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function '_hc_quantize_native_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:294:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_codes' in function '_hc_quantize_native_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:297:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_out_zz' in function '_pack_projection_scale' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:227:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function '_pack_table_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:326:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rounded_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:462:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inverse_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:506:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:519:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rotated_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:521:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_l1_first_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:344:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_panel0_first_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:347:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_l1_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:383:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_panel0_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:386:25
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_max' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:165:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inv' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:181:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_s' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:185:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q0' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:206:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q1' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:207:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_rms_norm_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:99:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:551:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_raw_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:553:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scale_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:572:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_packed_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:608:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:613:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'am' in function '_tail_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2105:21
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_expanded' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:968:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_variance_written' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:988:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inverses_written' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1017:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored_prefix' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1032:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_unused' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1042:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored_tail' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1044:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'completed' in function 'c2a_compressor_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:822:5
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_data' in function 'context_norm_rope_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1100:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'owned_slot' in function 'decode_accept' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_metadata.py:304:13
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'slot' in function 'decode_accept' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_metadata.py:315:17
+2026-12-13 15:59:16.196 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'width' in function 'decode_accept' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_metadata.py:317:17
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'expected' in function 'decode_accept' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_metadata.py:323:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'decode_encoder' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_fwd.py:338:29
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_published' in function 'dspark_context_kv_layers' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1218:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'dspark_kv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1178:9
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_cache' in function 'dspark_kv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1179:9
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function 'dspark_metadata' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:726:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'engram_dual_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:1938:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'engram_dual_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:1938:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'row_k' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:187:9
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'probs_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:241:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'hi_count' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:248:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'filter_mask_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:413:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'final_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:441:17
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'verify' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:444:9
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'draft_row' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:445:9
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'p_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:473:17
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:500:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'row_verify' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:510:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sample_draft_row' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:511:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'resid' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:519:13
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store0' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:527:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store1' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:534:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store2' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:541:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store3' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:548:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store0' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:527:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store1' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:534:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store2' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:541:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store3' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:548:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__13' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__14' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function 'markov_confidence_all' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/markov.py:303:17
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_in' in function 'markov_w2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/markov.py:154:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_in' in function 'markov_w2__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/markov.py:154:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_slots' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:110:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_source' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:122:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_cosine' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:126:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_sine' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:130:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:249:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored_payload1' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:296:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored_scales' in function 'publish_index_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:311:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_slots' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:110:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_source' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:122:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_cosine' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:126:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'loaded_sine' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:130:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:249:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored_payload1' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:296:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored_scales' in function 'publish_index_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/decode_indexer.py:311:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:531:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:546:21
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_pad' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:552:25
+2026-12-13 15:59:16.197 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'count' in function 'rms_norm' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:116:5
+15:59:19  [编译]  等待下一条进度 3s
+15:59:22  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+15:59:25  [编译]  等待下一条进度 9s  ·  进程 CPU +2.99s
+15:59:28  [编译]  等待下一条进度 12s  ·  进程 CPU +2.99s
+15:59:31  [编译]  等待下一条进度 15s  ·  进程 CPU +3.00s
+15:59:34  [编译]  等待下一条进度 18s  ·  进程 CPU +2.99s
+15:59:37  [编译]  等待下一条进度 21s  ·  进程 CPU +3.00s
+15:59:40  [编译]  等待下一条进度 24s  ·  进程 CPU +2.99s
+15:59:43  [编译]  等待下一条进度 27s  ·  进程 CPU +3.00s
+2026-12-13 15:59:43.921 I | [perf_hint] 6 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:43.925 I | [perf_hint] 3 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 15:59:44.524 I | [perf_hint] 16 hints across 1 site; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+15:59:47  [编译]  等待下一条进度 3s
+15:59:50  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+2026-12-13 15:59:50.716 I | [perf_hint] 164 hints across 144 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark/compiled/report/perf_hints.log
+15:59:53  [编译]  等待下一条进度 3s
+15:59:56  [编译]  等待下一条进度 6s  ·  进程 CPU +3.04s
+15:59:59  [编译]  等待下一条进度 9s  ·  进程 CPU +1.45s
+16:00:01  +01:42.1  [服务端]  v41_decode_fwd_dspark 编译完成，用时 1m27.8s，正在预编译 A5 分布式程序…
+16:00:04  [服务端]  等待下一条进度 3s
+16:00:07  [服务端]  等待下一条进度 6s  ·  进程 CPU +3.82s
+16:00:10  [服务端]  等待下一条进度 9s  ·  进程 CPU +3.76s
+16:00:13  [服务端]  等待下一条进度 12s  ·  进程 CPU +3.82s
+16:00:16  [服务端]  等待下一条进度 15s  ·  进程 CPU +3.77s
+16:00:19  [服务端]  等待下一条进度 18s  ·  进程 CPU +3.68s
+16:00:22  [服务端]  等待下一条进度 21s  ·  进程 CPU +3.70s
+16:00:25  [服务端]  等待下一条进度 24s  ·  进程 CPU +3.73s
+16:00:28  [服务端]  等待下一条进度 27s  ·  进程 CPU +3.69s
+16:00:31  [服务端]  等待下一条进度 30s  ·  进程 CPU +3.75s
+16:00:37  [服务端]  等待下一条进度 36s  ·  进程 CPU +7.36s
+16:00:43  [服务端]  等待下一条进度 42s  ·  进程 CPU +7.37s
+16:00:49  [服务端]  等待下一条进度 48s  ·  磁盘读取 +2.5 MiB  ·  进程 CPU +7.63s
+16:00:55  [服务端]  等待下一条进度 54s  ·  进程 CPU +7.51s
+16:01:01  [服务端]  等待下一条进度 60s  ·  进程 CPU +7.48s
+16:01:07  [服务端]  等待下一条进度 66s  ·  进程 CPU +7.49s
+16:01:13  [服务端]  等待下一条进度 72s  ·  磁盘读取 +1.8 MiB  ·  进程 CPU +7.53s
+16:01:19  [服务端]  等待下一条进度 78s  ·  进程 CPU +7.46s
+16:01:25  [服务端]  等待下一条进度 84s  ·  进程 CPU +7.57s
+16:01:31  [服务端]  等待下一条进度 90s  ·  进程 CPU +7.71s
+16:01:37  [服务端]  等待下一条进度 96s  ·  进程 CPU +7.90s
+16:01:43  [服务端]  等待下一条进度 102s  ·  进程 CPU +8.85s
+16:01:49  [服务端]  等待下一条进度 108s  ·  进程 CPU +7.78s
+16:01:55  [服务端]  等待下一条进度 114s  ·  进程 CPU +8.20s
+16:02:01  [服务端]  等待下一条进度 120s  ·  进程 CPU +7.76s
+16:02:07  [服务端]  等待下一条进度 126s  ·  进程 CPU +7.45s
+16:02:13  [服务端]  等待下一条进度 132s  ·  进程 CPU +7.39s
+16:02:19  [服务端]  等待下一条进度 138s  ·  进程 CPU +7.30s
+16:02:25  [服务端]  等待下一条进度 144s  ·  进程 CPU +7.46s
+16:02:31  [服务端]  等待下一条进度 150s  ·  进程 CPU +7.66s
+16:02:37  [服务端]  等待下一条进度 156s  ·  进程 CPU +7.63s
+16:02:43  [服务端]  等待下一条进度 162s  ·  进程 CPU +7.64s
+16:02:49  [服务端]  等待下一条进度 168s  ·  进程 CPU +8.55s
+16:02:55  [服务端]  等待下一条进度 174s  ·  进程 CPU +3.82s
+16:03:01  [服务端]  等待下一条进度 180s  ·  进程 CPU +0.02s
+16:03:07  [服务端]  等待下一条进度 186s  ·  暂无新的可观测活动
+16:03:13  [服务端]  等待下一条进度 192s  ·  进程 CPU +0.07s
+16:03:14  +04:55.2  [服务端]  v41_decode_fwd_dspark 预编译完成，用时 3m13.1s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_decode_fwd_dspark
+16:03:14  +04:55.3  [编译]  正在为服务端编译 v41_prefill_fwd_dspark，LM-head TP8  ·  device-full
+16:03:17  [编译]  等待下一条进度 3s
+16:03:20  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+16:03:23  [编译]  等待下一条进度 9s  ·  进程 CPU +2.98s
+16:03:26  [编译]  等待下一条进度 12s  ·  进程 CPU +2.99s
+16:03:29  [编译]  等待下一条进度 15s  ·  进程 CPU +2.98s
+16:03:32  [编译]  等待下一条进度 18s  ·  进程 CPU +2.97s
+16:03:35  [编译]  等待下一条进度 21s  ·  进程 CPU +2.99s
+16:03:38  [编译]  等待下一条进度 24s  ·  进程 CPU +2.97s
+16:03:41  [编译]  等待下一条进度 27s  ·  进程 CPU +2.98s
+16:03:44  [编译]  等待下一条进度 30s  ·  进程 CPU +2.98s
+16:03:50  [编译]  等待下一条进度 36s  ·  进程 CPU +5.95s
+16:03:56  [编译]  等待下一条进度 42s  ·  进程 CPU +5.96s
+16:04:02  [编译]  等待下一条进度 48s  ·  进程 CPU +5.97s
+16:04:08  [编译]  等待下一条进度 54s  ·  进程 CPU +5.97s
+16:04:14  [编译]  等待下一条进度 60s  ·  进程 CPU +5.97s
+16:04:20  [编译]  等待下一条进度 66s  ·  进程 CPU +5.98s
+16:04:26  [编译]  等待下一条进度 72s  ·  进程 CPU +5.99s
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_published' in function '_c1a_compress_python' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:336:5
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_target' in function '_c1a_publish_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:294:17
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_token' in function '_c1a_publish_body' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:295:17
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_source_write' in function '_c1a_publish_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:107:17
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_maxima_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:158:17
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:164:13
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rounded_write' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:166:13
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function '_c1a_publish_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:198:17
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function '_c1a_publish_rotate' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:128:13
+2026-12-13 16:04:29.205 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_source_write' in function '_c1a_publish_rotate' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:130:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'owner' in function '_c2a_compress' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:664:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'owner' in function '_c2a_compress' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:664:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rounded' in function '_decode_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:308:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_packed' in function '_encode_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1091:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors' in function '_encode_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1099:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_engram_gate_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:2169:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function '_flush_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1158:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function '_flush_window' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1161:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ra0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1248:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_acc' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1347:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa1_0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1370:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale1_0' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1371:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa1_1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1411:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale1_1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1412:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1414:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1415:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_3' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1433:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_3' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1434:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_4' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1437:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_4' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1438:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_5' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1472:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_5' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1473:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_6' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1507:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_6' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1508:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'oa_7' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1542:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sf_7' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1543:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1581:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1582:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa_v1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1619:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf_v1' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1620:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_oa_v2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1659:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'rl_sf_v2' in function '_fused256_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1660:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'wv_saved0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1716:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'first_sent' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1720:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'wv_saved1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1729:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'first_sent_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1733:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1755:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1767:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'stored1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1779:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1825:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scattered_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1835:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'nz_written_pass0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1839:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_q' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1845:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1846:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mid_nz_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1852:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'flat_scale_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1856:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1888:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scattered_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1898:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'nz_written_pass1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1902:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_q_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1908:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1909:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mid_nz_v3' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1915:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'flat_scale_v3' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1919:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored2' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1931:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored0' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1956:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_stored1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1981:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_v1' in function '_fused256_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:1791:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scores_written' in function '_gate_rank_fallback_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:626:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_biased_written' in function '_gate_rank_fallback_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:631:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'plane_rows' in function '_gate_splitk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:471:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_indices_written' in function '_gate_store_routes' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:193:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_weights_written' in function '_gate_store_routes' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/gate.py:210:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_capture' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:448:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_hc_collapse_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:359:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_w0' in function '_hc_norm_pair' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:585:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_w1' in function '_hc_norm_pair' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:586:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_v' in function '_hc_pre_apply_norm_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:641:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_pre' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:774:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:805:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent0' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:816:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sent1' in function '_hc_pre_projection_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:818:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_hc_pre_projection_convert' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:743:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_sum' in function '_hc_pre_projection_convert' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:749:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_pre' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:203:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_post' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:204:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_mix' in function '_hc_pre_reduce_mix' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:245:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function '_hc_quantize_native_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:294:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_codes' in function '_hc_quantize_native_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:297:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_in' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:163:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ob_sf' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:177:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a_v1' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:308:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_sf' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:309:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_a2' in function '_m128_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:354:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_w' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:445:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'written_wv' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:462:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'next_raw' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:467:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'raw_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:472:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:477:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_written_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:514:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_next_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:520:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pre_pushed_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:525:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_written' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:540:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pushed_a' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:545:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sent_sf' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:552:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_written_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:574:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_next_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:580:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'post_pushed_o' in function '_m128_vector__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:585:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_materialize_row' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1291:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored' in function '_materialize_row__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1281:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'r1_unused' in function '_pack_index_query_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:460:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_written' in function '_pack_index_query_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:502:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scale_written' in function '_pack_index_query_tile' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:514:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'r1_unused' in function '_pack_index_query_tile__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:460:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_written' in function '_pack_index_query_tile__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:502:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scale_written' in function '_pack_index_query_tile__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:514:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_out_zz' in function '_pack_projection_scale' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:227:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function '_pack_table_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:326:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function '_plan_c1a_score_route' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1720:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pool_flags' in function '_plan_c1a_score_route' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1728:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'grouped_requests' in function '_plan_c1a_score_route' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1734:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function '_plan_c1a_score_route__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1720:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'all_fit' in function '_plan_c1a_score_route__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1732:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_saved' in function '_pool_counts_fit' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1497:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rounded_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:462:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inverse_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:506:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:519:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_rotated_written' in function '_pool_normalize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:521:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'length' in function '_prefill_index_scores__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:667:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'decoded_rows' in function '_prefill_index_scores__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:696:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'decoded_cols' in function '_prefill_index_scores__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:697:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ones' in function '_prefill_index_scores__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:835:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'length' in function '_prefill_index_scores__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:667:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'decoded_rows' in function '_prefill_index_scores__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:696:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'decoded_cols' in function '_prefill_index_scores__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:697:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'ones' in function '_prefill_index_scores__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:835:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'capacity' in function '_prefill_index_scores__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:652:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_l1_first_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:344:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_panel0_first_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:347:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_l1_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:383:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_panel0_write' in function '_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:386:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale_slot' in function '_project_index_query_tiles' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:609:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale_slot' in function '_project_index_query_tiles__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:609:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale_slot' in function '_project_index_query_tiles__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:609:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scale_slot' in function '_project_index_query_tiles__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lightning_indexer.py:609:29
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_written' in function '_q_norm_quant_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:297:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_scales_written' in function '_q_norm_quant_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:298:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_expanded' in function '_q_normalize_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:139:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_variance_written' in function '_q_normalize_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:176:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inverses_written' in function '_q_normalize_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:209:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_latent_written' in function '_q_normalize_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:229:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__10' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__11' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__12' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_zero_row' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:66:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__8' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q_quant_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:90:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:92:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_padding_written' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_padded' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_stored' in function '_quant_panel__9' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:120:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_max' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:165:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inv' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:181:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_s' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:185:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q0' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:206:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_q1' in function '_quantize_payload' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:207:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_rms_norm_rows' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_written' in function '_rms_norm_rows__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:99:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'unused' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:551:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_raw_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:553:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scale_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:572:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_packed_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:608:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_factors_written' in function '_rotate_quantize' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:613:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'visible' in function '_select_c1a_topk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1085:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'visible' in function '_select_c1a_topk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1085:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_saved' in function '_select_short_c1a_topk' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1018:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_saved' in function '_select_short_c1a_topk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1018:25
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'am' in function '_tail_cube' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2105:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'mailbox' in function '_tail_cube__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/o_proj.py:2081:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_expanded' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:968:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_variance_written' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:988:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_inverses_written' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1017:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored_prefix' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1032:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_unused' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1042:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_stored_tail' in function '_window_transform' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1044:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'workers' in function 'c2a_compressor_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:815:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'completed' in function 'c2a_compressor_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:822:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pooled_latent' in function 'c2a_compressor_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:826:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pooled_cache' in function 'c2a_compressor_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/compressor.py:826:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_data' in function 'context_norm_rope_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1100:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_published' in function 'dspark_context_kv_layers' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1218:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'dspark_kv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1178:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_cache' in function 'dspark_kv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/dspark_drafter.py:1179:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'engram_lookup_pipelined_large_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/engram.py:1845:5
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'filter_active' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:222:9
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'probs_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:241:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'filter_mask_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:413:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'final_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:441:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'p_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:473:17
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'q_write' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:500:21
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'sample_draft_row' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:511:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'accept' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:526:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'accept' in function 'fused_sampling_aiv' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/sample.py:526:13
+2026-12-13 16:04:29.206 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store0' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:527:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store1' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:534:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store2' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:541:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store3' in function 'hc_post' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:548:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store0' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:527:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store1' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:534:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store2' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:541:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_store3' in function 'hc_post__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/hc.py:548:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__3' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__4' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__5' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__6' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_' in function 'lm_head_project__7' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/lm_head.py:570:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pool_blocks' in function 'materialize_index_topk' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:254:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'pool_blocks' in function 'materialize_index_topk__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:254:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_write' in function 'merge_prefill_indices' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/flashmla.py:124:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'scalar_write' in function 'merge_prefill_indices' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/flashmla.py:142:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_target' in function 'norm_rope_publish' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1214:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_c1a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_full.py:179:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_c1a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_full.py:187:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_main' in function 'prefill_c1a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_full.py:199:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_merged' in function 'prefill_c1a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_full.py:235:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_chunk_output' in function 'prefill_c1a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_full.py:237:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_c1a_reindex' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reindex.py:115:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_c1a_reindex' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reindex.py:123:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_merged' in function 'prefill_c1a_reindex' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reindex.py:165:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_chunk_output' in function 'prefill_c1a_reindex' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reindex.py:167:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:99:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:107:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'main_offset' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:109:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'active_window_indices' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:116:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'active_compressed_indices' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:117:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:135:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output_ready' in function 'prefill_c1a_reuse' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:135:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:99:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:107:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'main_offset' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:109:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'active_window_indices' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:116:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'active_compressed_indices' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:117:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:135:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output_ready' in function 'prefill_c1a_reuse__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c1a_reuse.py:135:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:145:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:153:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_main' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:175:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_index_ready' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:199:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_merged' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:208:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_chunk_output' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:210:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_projection_done' in function 'prefill_c2a_full' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_c2a_full.py:210:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'width' in function 'prefill_indexer__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1796:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'kv_input_payload_padded_rows' in function 'prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_swa.py:99:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_prepare_prefill_swa' in function 'prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_swa.py:107:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'main_offset' in function 'prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_swa.py:109:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output' in function 'prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_swa.py:129:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_output_ready' in function 'prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_swa.py:129:13
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_loaded' in function 'prepare_prefill_main' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1359:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_loaded' in function 'prepare_prefill_main__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1359:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_norm_rope_publish' in function 'prepare_prefill_swa' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:1351:9
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_row_scale_zeroed' in function 'q_norm_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:402:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales_written' in function 'q_norm_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:416:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_zeroed' in function 'q_norm_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:424:29
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_pre0' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:611:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_pre0' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:612:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_0_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:615:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_0_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:618:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_1_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:621:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_1_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:624:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_2_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:627:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_2_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:630:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_3_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:633:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_3_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:636:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_4_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:639:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_4_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:642:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_pre1' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:644:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_pre1' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:645:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_0_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:648:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_0_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:651:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_1_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:654:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_1_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:657:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_2_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:660:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_2_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:663:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_3_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:666:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_3_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:669:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_4_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:672:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_4_pre_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:675:17
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_next0' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:744:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_next0' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:745:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_0_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:748:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_0_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:751:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_1_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:754:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_1_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:757:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_2_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:760:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_2_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:763:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_3_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:766:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_3_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:769:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a0_4_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:772:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b0_4_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:775:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a_next1' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:838:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b_next1' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:839:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_0_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:842:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_0_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:845:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_1_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:848:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_1_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:851:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_2_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:854:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_2_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:857:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_3_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:860:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_3_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:863:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'a1_4_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:866:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'b1_4_next_loaded' in function 'qa_proj' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:869:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:531:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:546:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_pad' in function 'qkv_quant' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:552:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload' in function 'qkv_quant__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:531:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_scales' in function 'qkv_quant__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:546:21
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable '_payload_pad' in function 'qkv_quant__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/qkv_proj_rope.py:552:25
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'count' in function 'rms_norm' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:116:5
+2026-12-13 16:04:29.207 W | [warning] [UnusedVariableCheck] (pipeline_input) Unused variable 'count' in function 'rms_norm__2' at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/rmsnorm.py:116:5
+2026-12-13 16:04:29.207 W | [warning] [ScalarWriteLineShared] (pipeline_input) pl.write into 'query_ids' from a runtime number of concurrent blocks ('c1a_group_score_pages_spmd') in function '_group_prefill_index_queries': the index is computed at runtime, so the compiler cannot tell whether two blocks share a 64-byte cache line. A scalar write reaches DDR a whole 64-byte line at a time, carrying the neighbouring elements as the writing core last saw them, so two blocks sharing a line silently lose each other's stores. Give each one whole 64-byte lines (16 x INT32), or issue the writes from a single instance (pl.spmd(1)). at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1610:17
+2026-12-13 16:04:29.207 W | [warning] [ScalarWriteLineShared] (pipeline_input) pl.write into 'flags' from 32 concurrent blocks ('prefill_pool_plan_spmd') in function '_prefill_pool_is_dense': consecutive blocks write 64 bytes apart, so 1 of them share each 64-byte cache line and their stores overwrite one another. A scalar write reaches DDR a whole 64-byte line at a time, carrying the neighbouring elements as the writing core last saw them, so two blocks sharing a line silently lose each other's stores. Give each one whole 64-byte lines (16 x INT32), or issue the writes from a single instance (pl.spmd(1)). at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1575:9
+2026-12-13 16:04:29.207 W | [warning] [ScalarWriteLineShared] (pipeline_input) pl.write into 'flags' from 32 concurrent blocks ('prefill_pool_plan_spmd') in function '_prefill_pool_is_dense': consecutive blocks write 64 bytes apart, so 1 of them share each 64-byte cache line and their stores overwrite one another. A scalar write reaches DDR a whole 64-byte line at a time, carrying the neighbouring elements as the writing core last saw them, so two blocks sharing a line silently lose each other's stores. Give each one whole 64-byte lines (16 x INT32), or issue the writes from a single instance (pl.spmd(1)). at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1576:9
+2026-12-13 16:04:29.207 W | [warning] [ScalarWriteLineShared] (pipeline_input) pl.write into 'flags' from 32 concurrent blocks ('prefill_pool_plan_spmd') in function '_prefill_pool_is_dense': consecutive blocks write 64 bytes apart, so 1 of them share each 64-byte cache line and their stores overwrite one another. A scalar write reaches DDR a whole 64-byte line at a time, carrying the neighbouring elements as the writing core last saw them, so two blocks sharing a line silently lose each other's stores. Give each one whole 64-byte lines (16 x INT32), or issue the writes from a single instance (pl.spmd(1)). at $PYPTO_LIB_ROOT/models/deepseek_v4_1_flash/prefill_indexer.py:1577:9
+16:04:32  [编译]  等待下一条进度 3s
+16:04:35  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+16:04:38  [编译]  等待下一条进度 9s  ·  进程 CPU +3.00s
+16:04:41  [编译]  等待下一条进度 12s  ·  进程 CPU +2.99s
+16:04:44  [编译]  等待下一条进度 15s  ·  进程 CPU +3.00s
+16:04:47  [编译]  等待下一条进度 18s  ·  进程 CPU +2.98s
+16:04:50  [编译]  等待下一条进度 21s  ·  进程 CPU +3.01s
+16:04:53  [编译]  等待下一条进度 24s  ·  进程 CPU +2.98s
+16:04:56  [编译]  等待下一条进度 27s  ·  进程 CPU +3.01s
+16:04:59  [编译]  等待下一条进度 30s  ·  进程 CPU +2.99s
+16:05:05  [编译]  等待下一条进度 36s  ·  磁盘读取 +4.8 MiB  ·  进程 CPU +5.95s
+16:05:11  [编译]  等待下一条进度 42s  ·  进程 CPU +5.99s
+16:05:17  [编译]  等待下一条进度 48s  ·  进程 CPU +5.99s
+2026-12-13 16:05:21.087 I | [perf_hint] 6 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+2026-12-13 16:05:21.354 I | [perf_hint] 48 hints across 3 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+16:05:24  [编译]  等待下一条进度 3s
+16:05:27  [编译]  等待下一条进度 6s  ·  进程 CPU +2.99s
+2026-12-13 16:05:29.820 I | [perf_hint] 108 hints across 91 sites; see $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark/compiled/report/perf_hints.log
+16:05:32  [编译]  等待下一条进度 3s
+16:05:35  [编译]  等待下一条进度 6s  ·  进程 CPU +2.50s
+16:05:38  [编译]  等待下一条进度 9s  ·  进程 CPU +2.86s
+16:05:40  +07:20.9  [服务端]  v41_prefill_fwd_dspark 编译完成，用时 2m25.6s，正在预编译 A5 分布式程序…
+16:05:43  [服务端]  等待下一条进度 3s
+16:05:46  [服务端]  等待下一条进度 6s  ·  进程 CPU +3.79s
+16:05:49  [服务端]  等待下一条进度 9s  ·  进程 CPU +3.76s
+16:05:52  [服务端]  等待下一条进度 12s  ·  进程 CPU +3.77s
+16:05:55  [服务端]  等待下一条进度 15s  ·  进程 CPU +3.73s
+16:05:58  [服务端]  等待下一条进度 18s  ·  进程 CPU +3.81s
+16:06:01  [服务端]  等待下一条进度 21s  ·  进程 CPU +3.86s
+16:06:04  [服务端]  等待下一条进度 24s  ·  进程 CPU +3.80s
+16:06:07  [服务端]  等待下一条进度 27s  ·  进程 CPU +3.85s
+16:06:10  [服务端]  等待下一条进度 30s  ·  进程 CPU +4.20s
+16:06:16  [服务端]  等待下一条进度 36s  ·  进程 CPU +7.58s
+16:06:22  [服务端]  等待下一条进度 42s  ·  进程 CPU +7.25s
+16:06:28  [服务端]  等待下一条进度 48s  ·  进程 CPU +0.05s
+16:06:34  [服务端]  等待下一条进度 54s  ·  进程 CPU +0.01s
+16:06:40  [服务端]  等待下一条进度 60s  ·  暂无新的可观测活动
+16:06:46  [服务端]  等待下一条进度 66s  ·  暂无新的可观测活动
+16:06:52  [服务端]  等待下一条进度 72s  ·  暂无新的可观测活动
+16:06:58  [服务端]  等待下一条进度 78s  ·  进程 CPU +0.02s
+16:07:04  [服务端]  等待下一条进度 84s  ·  暂无新的可观测活动
+16:07:10  [服务端]  等待下一条进度 90s  ·  暂无新的可观测活动
+16:07:16  [服务端]  等待下一条进度 96s  ·  进程 CPU +0.02s
+16:07:22  [服务端]  等待下一条进度 102s  ·  暂无新的可观测活动
+16:07:28  [服务端]  等待下一条进度 108s  ·  暂无新的可观测活动
+16:07:34  [服务端]  等待下一条进度 114s  ·  暂无新的可观测活动
+16:07:40  [服务端]  等待下一条进度 120s  ·  暂无新的可观测活动
+16:07:46  [服务端]  等待下一条进度 126s  ·  暂无新的可观测活动
+16:07:52  +09:32.7  [服务端]  v41_prefill_fwd_dspark 预编译完成，用时 2m11.8s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128/v41_prefill_fwd_dspark
+16:07:52  +09:32.7  [服务端]  已在 CPU 上完成 3 个程序的预编译，用时 9m30.9s  ·  $OUTPUT/serving_prebuilt/device-full_tp8/chat_pf128
+16:07:52  +09:33.1  [结果]  命令已结束  ·  dump  ·  9m33.1s
+终端日志已保存  diagnostics/serving-chat.log
