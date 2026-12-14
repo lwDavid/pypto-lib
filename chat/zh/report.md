@@ -100,8 +100,10 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 ## 测量环境
 
+8 × Ascend A5，每卡 96 GiB HBM。测量脚本 `b437df91`，报告脚本 `8b4af976`。
+
 - 精度 · 卡号 0,1,2,3,4,5,6,7
-- 测量日志 chat/run-zh.log
+- [测量日志](../run-zh.log)
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
@@ -119,9 +121,9 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 运行环境 | 记录值 |
 |---|---|
-| 主机与系统 | [host redacted], Linux (aarch64) |
+| 主机与系统 | Linux 6.6.0 (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
+| CANN / PTOAS | 9.3.0 / 0.80 |
 | 模型目录 | $MODEL_DIR |
 | 工作目录 | $OUTPUT |
 
@@ -143,9 +145,9 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 运行环境 | 记录值 |
 |---|---|
-| 主机与系统 | [host redacted], Linux (aarch64) |
+| 主机与系统 | Linux 6.6.0 (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
+| CANN / PTOAS | 9.3.0 / 0.80 |
 | 模型目录 | $MODEL_DIR |
 | 工作目录 | $OUTPUT |
 

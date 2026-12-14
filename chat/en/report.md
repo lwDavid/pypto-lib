@@ -100,8 +100,10 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 ## Measurement environments
 
+8 × Ascend A5 with 96 GiB HBM per card. Measurement script `b437df91`, report script `8b4af976`.
+
 - Accuracy · devices 0,1,2,3,4,5,6,7
-- Measurement log chat/run-zh.log
+- [Measurement log](../run-zh.log)
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
@@ -119,9 +121,9 @@ Verified the loaded simpler native extension at `6fd84a3e4271acacba80d0241442b5c
 
 | Runtime | Recorded value |
 |---|---|
-| Host and OS | [host redacted], Linux (aarch64) |
+| Host and OS | Linux 6.6.0 (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
+| CANN / PTOAS | 9.3.0 / 0.80 |
 | Checkpoint | $MODEL_DIR |
 | Working directory | $OUTPUT |
 
@@ -143,9 +145,9 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Runtime | Recorded value |
 |---|---|
-| Host and OS | [host redacted], Linux (aarch64) |
+| Host and OS | Linux 6.6.0 (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
+| CANN / PTOAS | 9.3.0 / 0.80 |
 | Checkpoint | $MODEL_DIR |
 | Working directory | $OUTPUT |
 

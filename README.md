@@ -20,9 +20,9 @@
 | 等效 EP64 | 128 | 1024 | 41.7386 | 41.7820 | 11.9253 | 10,733.47 |
 | 等效 EP64 | 256 | 2048 | 78.6571 | 78.6973 | 22.4735 | 11,391.22 |
 
-原生 EP8 多请求性能测试需显式启用，本轮未运行。表内六档均为等效 EP64 实测，采用强制均衡路由，关闭 EPLB。在 8 张物理卡上将每卡目标专家数调整为 6，草稿专家数调整为 2。通信仅限这 8 张卡。
+默认只测等效 EP64。原生 EP8 多请求性能测试需指定 `--ep-mode 8` 或 `--ep-mode 8,64`，本轮未运行。表内六档均为等效 EP64 实测，采用强制均衡路由，关闭 EPLB。在 8 张物理卡上将每卡目标专家数调整为 6，草稿专家数调整为 2。通信仅限这 8 张卡。
 
-Native EP8 performance is opt-in and was omitted here. All six measurements use equivalent EP64 with forced balanced routing and EPLB off. Each physical card holds six target experts and two draft experts. Communication stays within the eight physical cards.
+The default sweep covers equivalent EP64 only. Native EP8 performance requires `--ep-mode 8` or `--ep-mode 8,64` and was omitted here. All six measurements use equivalent EP64 with forced balanced routing and EPLB off. Each physical card holds six target experts and two draft experts. Communication stays within the eight physical cards.
 
 精度和问答使用原生 EP8、真实路由和自然接受数，关闭 EPLB。两次独立解码均从同版本的已核验 serving 快照开始。性能每轮调用一次整批解码，每步每请求平均接受 3.5 个 token。每个测点预热 3 轮、计时 10 轮。
 
@@ -70,6 +70,26 @@ The model, weights, PyPTO and simpler are unchanged. These measurements include 
 性能测试期间记录到设备告警 `81AF8009`，对测量的影响未确定。
 
 Device health checks recorded `81AF8009` during the performance runs. The effect on timing is unknown.
+
+## 复现环境 / Reproduction environment
+
+8 × Ascend A5 · 96 GiB HBM/card · Linux 6.6.0 (aarch64)
+
+CANN `9.3.0` · PTOAS `0.80` · Python `3.11.6` · PyTorch `2.7.1+cpu`
+
+| 组件 / Component | Commit |
+|---|---|
+| 上板测量 / Measurement | `b437df91c50e0e6c7162f2bc1fc4b578533bfaa3` |
+| 报告生成 / Report | `8b4af976d294a33054c129a36b77c3bbd7a9b0eb` |
+| pypto-lib (model) | `16d15428bfe76ca621795834e00f78704e2ac76c` |
+| pypto | `0fe61b9c6c0487761a68ef2076e8a5ed836c5b64` |
+| simpler | `6fd84a3e4271acacba80d0241442b5c7e89fffd4` |
+| pypto-serving | `e4173a7bc00de475894555ca1ca7e08a06e91ce3` |
+| PTO ISA | `b226bae3f4908b808f460882563df14c4d11b01f` |
+
+PyPTO `0fe61b9c` 的 runtime 子模块指向 `ceb99e6a`。复现时需单独锁定 simpler 到 `6fd84a3e`，已核对本轮实际加载的原生扩展。
+
+Pin simpler separately at `6fd84a3e`. PyPTO `0fe61b9c` records `ceb99e6a` for its runtime submodule. The loaded native extension matched the separate pin.
 
 [中文自检](diagnostics/doctor-zh.log) · [English checks](diagnostics/doctor-en.log)
 
