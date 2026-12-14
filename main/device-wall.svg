@@ -47,17 +47,17 @@
 <path d="M816.2 396.0L816.2 402.0" stroke="#d5e1eb"/>
 <text x="816.18" y="423.00" class="tick" text-anchor="middle" >400</text>
 <text x="480.00" y="458.00" class="heavy" text-anchor="middle" >Per-user speed (tokens/s)  =  1,000 / TPOT (ms/token)</text>
-<polyline stroke="#007d73" fill="none" stroke-linejoin="round" stroke-width="3.5" points="800.775,325.546 721.993,270.911 555.770,212.573 376.135,173.421 251.059,151.741 178.105,141.874"/>
-<circle cx="800.775" cy="325.546" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="824.78" y="331.55" class="label" text-anchor="middle" >B8</text>
-<circle cx="721.993" cy="270.911" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="742.99" y="282.91" class="label" text-anchor="middle" >B16</text>
-<circle cx="555.770" cy="212.573" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="555.77" y="198.57" class="label" text-anchor="middle" >B32</text>
-<circle cx="376.135" cy="173.421" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="376.13" y="159.42" class="label" text-anchor="middle" >B64</text>
-<circle cx="251.059" cy="151.741" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="251.06" y="185.74" class="label" text-anchor="middle" >B128</text>
-<circle cx="178.105" cy="141.874" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
-<text x="178.10" y="162.87" class="label" text-anchor="middle" >B256</text>
+<polyline stroke="#007d73" fill="none" stroke-linejoin="round" stroke-width="3.5" points="802.227,325.400 723.894,270.529 556.164,212.412 376.727,172.940 250.665,152.378 178.499,140.576"/>
+<circle cx="802.227" cy="325.400" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="826.23" y="331.40" class="label" text-anchor="middle" >B8</text>
+<circle cx="723.894" cy="270.529" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="753.89" y="251.53" class="label" text-anchor="middle" >B16</text>
+<circle cx="556.164" cy="212.412" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="556.16" y="198.41" class="label" text-anchor="middle" >B32</text>
+<circle cx="376.727" cy="172.940" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="376.73" y="158.94" class="label" text-anchor="middle" >B64</text>
+<circle cx="250.665" cy="152.378" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="250.66" y="186.38" class="label" text-anchor="middle" >B128</text>
+<circle cx="178.499" cy="140.576" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="178.50" y="161.58" class="label" text-anchor="middle" >B256</text>
 </svg>

@@ -1,93 +1,93 @@
 Recording this run  main/en/report.log
 ────────────────────────────────────────────────────────────────────────────────────────
-22:28:53  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
+02:23:26  +00:01.2  [STAGE]  DeepSeek V4.1 Flash  ·  DSpark
   Command    report
   Language   English
   Display    Verbose · scrolling
 ────────────────────────────────────────────────────────────────────────────────────────
-22:28:53  +00:01.2  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
-22:28:53  +00:01.2  [CONFIG]  Configuration loaded  $OUTPUT/eval.json
-22:28:53  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
-22:28:53  +00:01.2  [ENV]  Checking sources and build tools
-22:28:54  +00:01.4  [VERSION]  pypto-lib       2ad8c30d3b76  verified
-22:28:54  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
-22:28:54  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
-22:28:54  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
-22:28:54  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
-22:28:54  +00:01.4  [VERSION]  PTOAS           0.80          verified
-22:28:54  +00:01.4  [REPORT]  Reading saved measurements
-22:28:54  +00:01.5  [REPORT]  Saved measurements follow. No inference was rerun.
-22:28:54  +00:01.5  [ACCURACY]  Accuracy replay  ·  40 steps  ·  native EP8  ·  Real routing  ·  EPLB Off
-22:28:54  +00:01.5  [VERSION]  Recorded revision 2ad8c30d3b76  ·  l3_decode_fwd_dspark
-22:28:54  +00:01.5  [SESSION]  Device worker preparation 2.27s
-22:28:54  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 1m42.2s  ·  Aggregate 3.40 GiB/s
-22:28:54  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 12.58s  ·  Aggregate 15.01 GiB/s
-22:28:54  +00:01.5  [KVCACHE]  real_snapshot_exact  ·  0.13 GiB/card  ·  Recorded time 0.71s  ·  Aggregate 1.44 GiB/s
-22:28:54  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-22:28:54  +00:01.5  [HBM]  Resident tensors per card 67.27 GiB  ·  Ring heap 2.00 GiB
-22:28:54  +00:01.5  [ACCURACY]  [01/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [04/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [07/40] Exact  ·  Mean accepted 1.500  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [10/40] Exact  ·  Mean accepted 2.125  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [13/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [16/40] Exact  ·  Mean accepted 2.375  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [19/40] Exact  ·  Mean accepted 2.500  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [22/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [25/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [28/40] Exact  ·  Mean accepted 1.875  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [31/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [34/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [37/40] Exact  ·  Mean accepted 2.625  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [ACCURACY]  [40/40] Exact  ·  Mean accepted 2.750  ·  Confidence error 0.00e+00
-22:28:54  +00:01.5  [RESULT]  Accuracy passed  ·  40/40 steps passed, 40 bit-exact  ·  Includes recurrent state and MTP
-22:28:54  +00:01.5  [PERF]  Performance replay  [1/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 64  ·  Per card 8
-22:28:54  +00:01.5  [VERSION]  Recorded revision 2ad8c30d3b76  ·  l3_decode_fwd_dspark_eval
-22:28:54  +00:01.5  [SESSION]  Device worker preparation 1.75s
-22:28:54  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 5.12s  ·  Aggregate 23.41 GiB/s
-22:28:54  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 14.05s  ·  Aggregate 13.44 GiB/s
-22:28:54  +00:01.5  [KVCACHE]  real_snapshot_expanded  ·  0.94 GiB/card  ·  Recorded time 0.81s  ·  Aggregate 9.35 GiB/s
-22:28:54  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
-22:28:54  +00:01.5  [HBM]  Resident tensors per card 39.63 GiB  ·  Ring heap 2.00 GiB
-22:28:54  +00:01.5  [TIMING]  Collective step across 10 rounds, min / median / max 8.895 / 8.910 / 8.974 ms
-22:28:54  +00:01.5  [TIMING]  Rank medians (ms)  R0 8.831  R1 8.874  R2 8.900  R3 8.896  R4 8.745  R5 8.784  R6 8.767  R7 8.866
-22:28:54  +00:01.5  [TIMING]  Median launch skew 0.140 ms
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 8.8996 ms  ·  Device wall 8.9420 ms  ·  TPOT 2.5427 ms/token
-22:28:54  +00:01.5  [PERF]  Performance replay  [2/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 128  ·  Per card 16
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 10.0359 ms  ·  Device wall 10.0728 ms  ·  TPOT 2.8674 ms/token
-22:28:54  +00:01.5  [PERF]  Performance replay  [3/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 256  ·  Per card 32
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 13.7010 ms  ·  Device wall 13.7384 ms  ·  TPOT 3.9146 ms/token
-22:28:54  +00:01.5  [PERF]  Performance replay  [4/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 512  ·  Per card 64
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 22.6067 ms  ·  Device wall 22.6436 ms  ·  TPOT 6.4591 ms/token
-22:28:54  +00:01.5  [PERF]  Performance replay  [5/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 1024  ·  Per card 128
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 41.2306 ms  ·  Device wall 41.2677 ms  ·  TPOT 11.7802 ms/token
-22:28:54  +00:01.5  [PERF]  Performance replay  [6/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 2048  ·  Per card 256
-22:28:54  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 79.2904 ms  ·  Device wall 79.3308 ms  ·  TPOT 22.6544 ms/token
-22:28:54  +00:01.5  [REPORT]  Rendering metric definitions, environments and result tables.
-22:28:54  +00:01.5  [REPORT]  Saved 6 measured and 0 skipped cases to CSV.
-22:28:54  +00:01.5  [REPORT]  JSON and Markdown saved.
+02:23:26  +00:01.2  [REPORT]  Reading saved results only. Log timestamps belong to this report run. No devices requested.
+02:23:26  +00:01.2  [CONFIG]  Configuration loaded  $OUTPUT/eval.json
+02:23:26  +00:01.2  [ENV]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+02:23:26  +00:01.2  [ENV]  Checking sources and build tools
+02:23:26  +00:01.4  [VERSION]  pypto-lib       c9e13c9a489d  verified
+02:23:26  +00:01.4  [VERSION]  pypto           0fe61b9c6c04  verified
+02:23:26  +00:01.4  [VERSION]  simpler         6fd84a3e4271  verified
+02:23:26  +00:01.4  [VERSION]  pypto-serving   e4173a7bc00d  verified
+02:23:26  +00:01.4  [VERSION]  pto-isa         b226bae3f490  verified
+02:23:26  +00:01.4  [VERSION]  PTOAS           0.80          verified
+02:23:26  +00:01.4  [REPORT]  Reading saved measurements
+02:23:26  +00:01.5  [REPORT]  Saved measurements follow. No inference was rerun.
+02:23:26  +00:01.5  [ACCURACY]  Accuracy replay  ·  40 steps  ·  native EP8  ·  Real routing  ·  EPLB Off
+02:23:26  +00:01.5  [VERSION]  Recorded revision c9e13c9a489d  ·  l3_decode_fwd_dspark
+02:23:26  +00:01.5  [SESSION]  Device worker preparation 1.77s
+02:23:26  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  43.43 GiB/card  ·  Recorded time 12.14s  ·  Aggregate 28.62 GiB/s
+02:23:26  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 9.74s  ·  Aggregate 19.38 GiB/s
+02:23:26  +00:01.5  [KVCACHE]  real_snapshot_exact  ·  0.13 GiB/card  ·  Recorded time 0.69s  ·  Aggregate 1.50 GiB/s
+02:23:26  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+02:23:26  +00:01.5  [HBM]  Resident tensors per card 67.27 GiB  ·  Ring heap 2.00 GiB
+02:23:26  +00:01.5  [ACCURACY]  [01/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [04/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [07/40] Exact  ·  Mean accepted 1.500  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [10/40] Exact  ·  Mean accepted 2.125  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [13/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [16/40] Exact  ·  Mean accepted 2.375  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [19/40] Exact  ·  Mean accepted 2.500  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [22/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [25/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [28/40] Exact  ·  Mean accepted 1.875  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [31/40] Exact  ·  Mean accepted 2.000  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [34/40] Exact  ·  Mean accepted 2.250  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [37/40] Exact  ·  Mean accepted 2.625  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [ACCURACY]  [40/40] Exact  ·  Mean accepted 2.750  ·  Confidence error 0.00e+00
+02:23:26  +00:01.5  [RESULT]  Accuracy passed  ·  40/40 steps passed, 40 bit-exact  ·  Includes recurrent state and MTP
+02:23:26  +00:01.5  [PERF]  Performance replay  [1/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 64  ·  Per card 8
+02:23:26  +00:01.5  [VERSION]  Recorded revision c9e13c9a489d  ·  l3_decode_fwd_dspark_eval
+02:23:26  +00:01.5  [SESSION]  Device worker preparation 1.78s
+02:23:26  +00:01.5  [WEIGHTS]  MAP_SHARED-DMA  ·  14.98 GiB/card  ·  Recorded time 5.68s  ·  Aggregate 21.10 GiB/s
+02:23:26  +00:01.5  [ENGRAM]  device-full  ·  23.60 GiB/card  ·  Recorded time 10.46s  ·  Aggregate 18.05 GiB/s
+02:23:26  +00:01.5  [KVCACHE]  real_snapshot_expanded  ·  0.94 GiB/card  ·  Recorded time 0.71s  ·  Aggregate 10.61 GiB/s
+02:23:26  +00:01.5  [KVCACHE]  Recorded CRC32 checks passed for 6/6 pools
+02:23:26  +00:01.5  [HBM]  Resident tensors per card 39.63 GiB  ·  Ring heap 2.00 GiB
+02:23:26  +00:01.5  [TIMING]  Collective step across 10 rounds, min / median / max 8.873 / 8.888 / 8.916 ms
+02:23:26  +00:01.5  [TIMING]  Rank medians (ms)  R0 8.881  R1 8.769  R2 8.835  R3 8.777  R4 8.887  R5 8.883  R6 8.825  R7 8.816
+02:23:26  +00:01.5  [TIMING]  Median launch skew 0.162 ms
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 8.8868 ms  ·  Device wall 8.9235 ms  ·  TPOT 2.5391 ms/token
+02:23:26  +00:01.5  [PERF]  Performance replay  [2/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 128  ·  Per card 16
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 10.0052 ms  ·  Device wall 10.0422 ms  ·  TPOT 2.8586 ms/token
+02:23:26  +00:01.5  [PERF]  Performance replay  [3/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 256  ·  Per card 32
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 13.6892 ms  ·  Device wall 13.7264 ms  ·  TPOT 3.9112 ms/token
+02:23:26  +00:01.5  [PERF]  Performance replay  [4/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 512  ·  Per card 64
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 22.5558 ms  ·  Device wall 22.5948 ms  ·  TPOT 6.4445 ms/token
+02:23:26  +00:01.5  [PERF]  Performance replay  [5/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 1024  ·  Per card 128
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 41.3353 ms  ·  Device wall 41.3755 ms  ·  TPOT 11.8101 ms/token
+02:23:26  +00:01.5  [PERF]  Performance replay  [6/6]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  GB 2048  ·  Per card 256
+02:23:26  +00:01.5  [PERF]  Planned / actual acceptance 3.50000 / 3.50000  ·  AICore wall 78.8865 ms  ·  Device wall 78.9274 ms  ·  TPOT 22.5390 ms/token
+02:23:26  +00:01.5  [REPORT]  Rendering metric definitions, environments and result tables.
+02:23:26  +00:01.5  [REPORT]  Saved 6 measured and 0 skipped cases to CSV.
+02:23:26  +00:01.5  [REPORT]  JSON and Markdown saved.
 ────────────────────────────────────────────────────────────────────────────────────────
-22:28:54  +00:01.5  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261214_222854
+02:23:26  +00:01.5  [STAGE]  Evaluation results  ·  v41_dspark_eval_20261215_022326
 ────────────────────────────────────────────────────────────────────────────────────────
-22:28:54  +00:01.5  [RESULT]  Accuracy passed  ·  40/40 steps passed, 40 bit-exact  ·  Includes recurrent state and MTP
-22:28:54  +00:01.5  [ACCURACY]  Real routing  ·  EPLB Off  ·  Natural acceptance
-22:28:54  +00:01.5  [ACCURACY]  Initial target hidden max error 0.000000e+00
-22:28:54  +00:01.5  [CONFIG]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  Snapshot e8f4b5e385b440aca4f09736d7dd3c4b
-22:28:54  +00:01.5  [SUMMARY]  6 cases, 131072 tokens  ·  Warmup / measured 3 / 10
-22:28:54  +00:01.5  [PERF]  aicore_wall_us  ·  Step latency ms  ·  TPOT ms/token
+02:23:26  +00:01.5  [RESULT]  Accuracy passed  ·  40/40 steps passed, 40 bit-exact  ·  Includes recurrent state and MTP
+02:23:26  +00:01.5  [ACCURACY]  Real routing  ·  EPLB Off  ·  Natural acceptance
+02:23:26  +00:01.5  [ACCURACY]  Initial target hidden max error 0.000000e+00
+02:23:26  +00:01.5  [CONFIG]  EP64 equivalent  ·  Forced balance  ·  EPLB On  ·  Source requests/card 1  ·  Snapshot 91e8721935ee45a9a62ffcbb2f11ef13
+02:23:26  +00:01.5  [SUMMARY]  6 cases, 131072 tokens  ·  Warmup / measured 3 / 10
+02:23:26  +00:01.5  [PERF]  aicore_wall_us  ·  Step latency ms  ·  TPOT ms/token
 
 EP                      Routing  EPLB  B/card    GB  Accepted  AICore wall (ms)  Device wall (ms)     TPOT  DPS/card (tok/s)
 ───────────────  ──────────────  ────  ──────  ────  ────────  ────────────────  ────────────────  ───────  ────────────────
-EP64 equivalent  Forced balance    On       8    64   3.50000            8.8996            8.9420   2.5427          3,146.21
-EP64 equivalent  Forced balance    On      16   128   3.50000           10.0359           10.0728   2.8674          5,579.97
-EP64 equivalent  Forced balance    On      32   256   3.50000           13.7010           13.7384   3.9146          8,174.59
-EP64 equivalent  Forced balance    On      64   512   3.50000           22.6067           22.6436   6.4591          9,908.57
-EP64 equivalent  Forced balance    On     128  1024   3.50000           41.2306           41.2677  11.7802         10,865.72
-EP64 equivalent  Forced balance    On     256  2048   3.50000           79.2904           79.3308  22.6544         11,300.23
+EP64 equivalent  Forced balance    On       8    64   3.50000            8.8868            8.9235   2.5391          3,150.74
+EP64 equivalent  Forced balance    On      16   128   3.50000           10.0052           10.0422   2.8586          5,597.09
+EP64 equivalent  Forced balance    On      32   256   3.50000           13.6892           13.7264   3.9112          8,181.63
+EP64 equivalent  Forced balance    On      64   512   3.50000           22.5558           22.5948   6.4445          9,930.93
+EP64 equivalent  Forced balance    On     128  1024   3.50000           41.3353           41.3755  11.8101         10,838.19
+EP64 equivalent  Forced balance    On     256  2048   3.50000           78.8865           78.9274  22.5390         11,358.09
 
-22:28:54  +00:01.5  [PROMPT]  请用两句话解释 KV 缓存为什么能加快语言模型的解码速度。
-22:28:54  +00:01.5  [OUTPUT]  Model answer  第一句：KV 缓存把已生成 token 的键和值保存下来，解码新 token 时只需计算当前 token 的 Q/K/V 并复用历史 K/V，避免对全部前缀重复做注意力投影，从而把每步解码的计算量从随序列长度平方增长降为线性增长。第二句：由于自回归解码每步只生成一个 token、计算高度受内存带宽限制，KV 缓存用额外显存换取大幅
-22:28:54  +00:01.5  [REPORT]  MARKDOWN  main/en/report.md
-22:28:54  +00:01.5  [REPORT]  JSON      main/en/report.json
-22:28:54  +00:01.5  [REPORT]  CSV       main/en/performance.csv
-22:28:54  +00:01.5  [RESULT]  Command finished  ·  report  ·  1.52s
+02:23:26  +00:01.5  [PROMPT]  请用两句话解释 KV 缓存为什么能加快语言模型的解码速度。
+02:23:26  +00:01.5  [OUTPUT]  Model answer  第一句：KV 缓存把已生成 token 的键和值保存下来，解码新 token 时只需计算当前 token 的 Q/K/V 并复用历史 K/V，避免对全部前缀重复做注意力投影，从而把每步解码的计算量从随序列长度平方增长降为线性增长。第二句：由于自回归解码每步只生成一个 token、计算高度受内存带宽限制，KV 缓存用额外显存换取大幅
+02:23:26  +00:01.5  [REPORT]  MARKDOWN  main/en/report.md
+02:23:26  +00:01.5  [REPORT]  JSON      main/en/report.json
+02:23:26  +00:01.5  [REPORT]  CSV       main/en/performance.csv
+02:23:26  +00:01.5  [RESULT]  Command finished  ·  report  ·  1.54s
 Terminal log saved  main/en/report.log
