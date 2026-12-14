@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-14T00:48:53+08:00 · 2026-12-13T16:48:53+00:00 UTC
+2026-12-14T14:39:27+08:00 · 2026-12-14T06:39:27+00:00 UTC
 
 ## Results at a glance
 
@@ -13,14 +13,16 @@ A dash indicates an unrecorded or inapplicable value.
 | Setting | Recorded value |
 |---|---|
 | EP / EPLB | EP8 native, Off |
+| Routing | Real routing |
 | Engram / LM-head TP | device-full, 8 |
 | Engram rows per layer | 384006168, 384016682 |
 | Engram hash identity | 78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094 |
 | Prompt tokens | 21 |
 | Sequence lengths at capture | 22, 22, 22, 22, 22, 22, 22, 22 |
 | Requests per card / total | 1, 8 |
-| KV snapshot | $OUTPUT/snapshots/chat_d2c3a181e8d8b965 |
-| Verification time | 54.68s |
+| KV snapshot | $CAPTURE_DIR/snapshots/chat_d2c3a181e8d8b965 |
+| Snapshot ID | 50373bfda77046c1a3016fbbf7e62480 |
+| Verification time | 56.43s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -90,7 +92,7 @@ Confidence error limit 1.00e-04
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 13.55s | 25.64 | 23.60 GiB / 10.18s | 0.02 GiB / 0.16s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 15.64s | 22.21 | 23.60 GiB / 11.59s | 0.02 GiB / 0.18s | real_snapshot_exact | Verified | 67.06 GiB | 2.00 GiB |
 
 ## Metric definitions
 
@@ -103,7 +105,7 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | b437df91c50e0e6c7162f2bc1fc4b578533bfaa3 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -129,7 +131,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 7341f58f46b1bc534a89b2c099c11d332c6ef69b | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | de1c6b7a2bde1239bd058579ccdc2821eba8c661 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -151,7 +153,7 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261214_004853 |
+| Report ID | v41_dspark_eval_20261214_143927 |
 | Schema | v41_dspark_eval_report/v1 |
 | Markdown | chat/en/report.md |
 | JSON | chat/en/report.json |
