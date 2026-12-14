@@ -1,98 +1,62 @@
-# DeepSeek V4.1 Flash · 128K DSpark K=3
+# DeepSeek V4.1 Flash · DSpark K=3 · 128K
 
-[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [Measurement b437df91](https://github.com/lwDavid/pypto-lib/tree/b437df91c50e0e6c7162f2bc1fc4b578533bfaa3/scripts/v41_dspark_eval) · [Report 8b4af976](https://github.com/lwDavid/pypto-lib/tree/8b4af976d294a33054c129a36b77c3bbd7a9b0eb/scripts/v41_dspark_eval) · [Model 16d15428](https://github.com/hw-native-sys/pypto-lib/commit/16d15428bfe76ca621795834e00f78704e2ac76c) · [PyPTO 0fe61b9c](https://github.com/hw-native-sys/pypto/commit/0fe61b9c6c0487761a68ef2076e8a5ed836c5b64) · [simpler 6fd84a3e](https://github.com/hw-native-sys/simpler/commit/6fd84a3e4271acacba80d0241442b5c7e89fffd4)
+2026-12-14（UTC+8） · [PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [评测脚本 abca55aa](https://github.com/lwDavid/pypto-lib/blob/abca55aa8e2334a9c7c8fcfbd28b978e2c236daf/scripts/v41_dspark_eval/README.md) · [pypto-lib 主线 2ad8c30d](https://github.com/hw-native-sys/pypto-lib/commit/2ad8c30d3b764feeffd7e52ea7695e2976504591)
 
-| 测试 / Test | 逐位一致 / Exact steps | 中文 | English | 现场打屏 / Live log | 报告回放 / Replay |
-|---|---:|---|---|---|---|
-| 128K · 真实 KV · 精度与性能 | 40/40 | [报告](main/zh/report.md) | [Report](main/en/report.md) | [128K](main/run-zh.log) | [中文](main/zh/report.log) · [English](main/en/report.log) |
-| 纯问答 / Direct chat | 48/48 | [模型回答](chat/zh/report.md) | [Model answer](chat/en/report.md) | [实时吐词 / Streaming](chat/run-zh.log) | [中文](chat/zh/report.log) · [English](chat/en/report.log) |
+## 原生 EP8 精度 / Accuracy
 
-[性能 CSV](main/zh/performance.csv) · [128K JSON](main/en/report.json) · [Chat JSON](chat/en/report.json) · [测量环境与准备 / Diagnostics](diagnostics)
+原生 EP8，真实路由，关闭 EPLB，LM-head TP8，自然接受。对 [8 条预设请求](https://github.com/lwDavid/pypto-lib/blob/abca55aa8e2334a9c7c8fcfbd28b978e2c236daf/scripts/v41_dspark_eval/requests.txt) 分别执行 131,072 token 的 Prefill，预热 2 步，保存真实 KV 和解码状态，再记录 40 步参考输出。使用真实权重和完整 Engram 表。pypto-lib 从新快照独立解码。
 
-## 性能实测 / Performance
+**40/40 步通过，40/40 步逐位一致，状态差异 0 步。共接受 742 个 token，每请求每步平均 2.319 个。输出与 MTP 置信度最大绝对误差均为 0。**
 
-| EP | 每卡 B | 八卡 GB | AICore wall (ms) | Device wall (ms) | TPOT (ms) | 每卡 DPS (tok/s) |
-|---|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 64 | 8.6461 | 8.6872 | 2.4703 | 3,238.45 |
-| 等效 EP64 | 16 | 128 | 9.7606 | 9.8008 | 2.7887 | 5,737.35 |
-| 等效 EP64 | 32 | 256 | 13.6530 | 13.6955 | 3.9009 | 8,203.33 |
-| 等效 EP64 | 64 | 512 | 22.5781 | 22.6221 | 6.4509 | 9,921.12 |
-| 等效 EP64 | 128 | 1024 | 41.7386 | 41.7820 | 11.9253 | 10,733.47 |
-| 等效 EP64 | 256 | 2048 | 78.6571 | 78.6973 | 22.4735 | 11,391.22 |
+Snapshot ID `e8f4b5e385b440aca4f09736d7dd3c4b`. The two tests share one verified snapshot from the measured model revision.
 
-默认只测等效 EP64。原生 EP8 多请求性能测试需指定 `--ep-mode 8` 或 `--ep-mode 8,64`，本轮未运行。表内六档均为等效 EP64 实测，采用强制均衡路由，关闭 EPLB。在 8 张物理卡上将每卡目标专家数调整为 6，草稿专家数调整为 2。通信仅限这 8 张卡。
+[逐步报告](main/zh/report.md) · [English report](main/en/report.md) · [Prefill 日志](main/prefill-zh.log) · [精度与性能日志](main/run-zh.log)
 
-The default sweep covers equivalent EP64 only. Native EP8 performance requires `--ep-mode 8` or `--ep-mode 8,64` and was omitted here. All six measurements use equivalent EP64 with forced balanced routing and EPLB off. Each physical card holds six target experts and two draft experts. Communication stays within the eight physical cards.
+## 解码性能 / Decode performance
 
-精度和问答使用原生 EP8、真实路由和自然接受数，关闭 EPLB。两次独立解码均从同版本的已核验 serving 快照开始。性能每轮调用一次整批解码，每步每请求平均接受 3.5 个 token。每个测点预热 3 轮、计时 10 轮。
+8 卡等效 EP64，强制均衡路由，静态 EPLB，LM-head TP1。每卡 7 个目标槽位和 3 个草稿槽位，各含 1 个冗余槽位。仅含八卡内通信。每卡从 1 条请求扩至 B 条，每个副本使用独立 KV 页。每档预热 3 轮、计时 10 轮，每步整批调用一次解码，实测平均每请求每步接受 3.5 个 token。
 
-Accuracy and chat use native EP8 with real routing, EPLB off and natural acceptance. Both standalone runs start from verified serving snapshots of the same model. Each performance step uses one full-batch decode averaging 3.5 accepted tokens per request. Each case includes three warmup rounds and ten measured rounds.
+下表使用 **Device wall** 计算 TPOT 和吞吐量。两列时延分别取八卡各自 10 轮中位数的最大值。评测脚本原始报告中的 TPOT 和每卡吞吐按 AICore wall 计算。
 
-AICore wall 统计执行核耗时，Device wall 统计设备端整次调度耗时。两列分别取八卡各自时延中位数的最大值。TPOT 为 AICore wall 除以 3.5。每卡 DPS（tok/s）为每卡 B 乘以 1,000 再除以 TPOT（ms），按 8 张物理卡折算。
+| B / card | AICore wall (ms) | Device wall (ms) | TPOT (ms) | tok/s/user | tok/s/card | tok/s/8 cards |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8 | 8.8996 | 8.9420 | 2.5549 | 391.41 | 3,131.29 | 25,050.32 |
+| 16 | 10.0359 | 10.0728 | 2.8779 | 347.47 | 5,559.53 | 44,476.21 |
+| 32 | 13.7010 | 13.7384 | 3.9253 | 254.76 | 8,152.33 | 65,218.66 |
+| 64 | 22.6067 | 22.6436 | 6.4696 | 154.57 | 9,892.42 | 79,139.36 |
+| 128 | 41.2306 | 41.2677 | 11.7908 | 84.81 | 10,855.95 | 86,847.58 |
+| 256 | 79.2904 | 79.3308 | 22.6659 | 44.12 | 11,294.48 | 90,355.83 |
 
-AICore wall covers the compute cores. Device wall covers the on-device dispatch. Both columns independently take the largest of eight rank medians. TPOT uses AICore wall divided by 3.5. DPS/card is the batch per physical card multiplied by 1,000 and divided by TPOT in milliseconds.
+![Device wall throughput and per-user speed](main/device-wall.svg)
 
-本版沿用原始实测数据。现场日志保留测量时的格式，报告及中英文回放按每卡展示吞吐。
+TPOT = Device wall / 3.5. Throughput per physical card = B × 1,000 / TPOT (ms). Eight-card throughput uses the unrounded per-card value. Equivalent EP64 uses eight physical devices and static replica placement. It does not include communication beyond these eight cards.
 
-This edition uses the original measurements. Live logs retain their original format. Reports and both replays show throughput per physical card.
+设备健康检查出现告警 `81AF8009`，对计时的影响未单独测定。
 
-## 与原始配置对照 / Comparison with the original configuration
+[Device wall 换算 CSV](main/device-wall.csv) · [脚本原始 CSV](main/zh/performance.csv) · [原始数据](main/perf/ep64) · [精度数据](main/accuracy/accuracy_result.json) · [中文回放](main/zh/report.log) · [English replay](main/en/report.log)
 
-| 测试 / Test | 原始 / Original | 本轮 / Current |
-|---|---|---|
-| 等效 / Equivalent EP64 | Real · EPLB ON · 1 request/card | Forced balanced · EPLB OFF · 1 request/card |
+## 复现 / Reproduction
 
-等效 EP64 沿用上轮真实 KV。每卡的 1 条原始请求按批量扩展到独立 KV 页。强制均衡分发仅用于性能测量。
-
-Equivalent EP64 reuses the verified KV from the previous run. Each card expands one source request into private KV pages for each batch entry. Forced balanced dispatch applies only to performance measurements.
-
-模型、权重、PyPTO 和 simpler 均保持不变。下表对比的是两组配置，包含分开上板的运行波动，无法从等效 EP64 的数据单独推断路由或 EPLB 的贡献。
-
-The model, weights, PyPTO and simpler are unchanged. These measurements include run-to-run variation. The equivalent EP64 comparison combines the effects of routing and EPLB.
-
-[原始配置报告 / Original report](https://github.com/lwDavid/pypto-lib/tree/b9ebf9da0ef376ac8fa37aa1572d63cce8ad591d) · [对照 CSV / Comparison](main/comparison.csv)
-
-各列按原始配置 → 当前配置排列。Values run from original → current.
-
-| EP | 每卡 B | AICore wall (ms) | Device wall (ms) | TPOT (ms) | 每卡 DPS (tok/s) | 吞吐变化 / Change |
-|---|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 9.3467 → 8.6461 | 9.3856 → 8.6872 | 2.6705 → 2.4703 | 2,995.71 → 3,238.45 | +8.10% |
-| 等效 EP64 | 16 | 11.8365 → 9.7606 | 11.8754 → 9.8008 | 3.3819 → 2.7887 | 4,731.13 → 5,737.35 | +21.27% |
-| 等效 EP64 | 32 | 17.1649 → 13.6530 | 17.2054 → 13.6955 | 4.9043 → 3.9009 | 6,524.94 → 8,203.33 | +25.72% |
-| 等效 EP64 | 64 | 28.4944 → 22.5781 | 28.5362 → 22.6221 | 8.1413 → 6.4509 | 7,861.19 → 9,921.12 | +26.20% |
-| 等效 EP64 | 128 | 52.4067 → 41.7386 | 52.4476 → 41.7820 | 14.9733 → 11.9253 | 8,548.53 → 10,733.47 | +25.56% |
-| 等效 EP64 | 256 | 99.3821 → 78.6571 | 99.4224 → 78.6973 | 28.3949 → 22.4735 | 9,015.71 → 11,391.22 | +26.35% |
-
-吞吐几何平均变化 / Geometric mean throughput change
-
-- 等效 EP64 / Equivalent EP64 · 6 cases · **+22.02%**
-
-性能测试期间记录到设备告警 `81AF8009`，对测量的影响未确定。
-
-Device health checks recorded `81AF8009` during the performance runs. The effect on timing is unknown.
-
-## 复现环境 / Reproduction environment
-
-8 × Ascend A5 · 96 GiB HBM/card · Linux 6.6.0 (aarch64)
-
-CANN `9.3.0` · PTOAS `0.80` · Python `3.11.6` · PyTorch `2.7.1+cpu`
+8 × Ascend A5，每卡 96 GiB HBM，Linux aarch64。CANN `9.3.0`，PTOAS `0.80`，Python `3.11.6`，PyTorch `2.7.1+cpu`。
 
 | 组件 / Component | Commit |
 |---|---|
-| 上板测量 / Measurement | `b437df91c50e0e6c7162f2bc1fc4b578533bfaa3` |
-| 报告生成 / Report | `8b4af976d294a33054c129a36b77c3bbd7a9b0eb` |
-| pypto-lib (model) | `16d15428bfe76ca621795834e00f78704e2ac76c` |
-| pypto | `0fe61b9c6c0487761a68ef2076e8a5ed836c5b64` |
+| PR #2198 · 评测与报告 | `abca55aa8e2334a9c7c8fcfbd28b978e2c236daf` |
+| pypto-lib · 模型主线 | `2ad8c30d3b764feeffd7e52ea7695e2976504591` |
+| PyPTO | `0fe61b9c6c0487761a68ef2076e8a5ed836c5b64` |
 | simpler | `6fd84a3e4271acacba80d0241442b5c7e89fffd4` |
 | pypto-serving | `e4173a7bc00de475894555ca1ca7e08a06e91ce3` |
 | PTO ISA | `b226bae3f4908b808f460882563df14c4d11b01f` |
 
-PyPTO `0fe61b9c` 的 runtime 子模块指向 `ceb99e6a`。复现时需单独锁定 simpler 到 `6fd84a3e`，已核对本轮实际加载的原生扩展。
+复现时使用独立锁定的 simpler `6fd84a3e`。已核对实际加载的原生扩展。使用新的工作目录，按[评测说明](https://github.com/lwDavid/pypto-lib/blob/abca55aa8e2334a9c7c8fcfbd28b978e2c236daf/scripts/v41_dspark_eval/README.md)准备依赖和权重。初始化时显式选择本次模型版本。
 
-Pin simpler separately at `6fd84a3e`. PyPTO `0fe61b9c` records `ceb99e6a` for its runtime submodule. The loaded native extension matched the separate pin.
+```bash
+EVAL=scripts/v41_dspark_eval/eval.py
+python3 "$EVAL" init-config -o eval_config.json --pypto-lib-commit 2ad8c30d3b764feeffd7e52ea7695e2976504591
+```
 
-[中文自检](diagnostics/doctor-zh.log) · [English checks](diagnostics/doctor-en.log)
+按照套件说明完成 `sync`、`doctor` 和 `prepare --serving-precompile`，再用所附请求文件采集 40 步参考记录。精度验证设置 `--max-steps 40`。性能参数为 `--ep-mode 64 --routing-mode balanced --eplb --batches 8,16,32,64,128,256 --warmup 3 --rounds 10 --accept-control --target-accept-rate 3.5`。
 
-下载后将 `BUNDLE` 设为解压目录，`OUTPUT` 设为新的输出目录。在套件仓库运行报告末尾的回放命令。
+[版本与编译日志](diagnostics) · [Previous run, 6/2 slots](https://github.com/lwDavid/pypto-lib/blob/4c55aa6a45acbcf9249b87e037f66d88039c5f58/README.md) · [Earlier short chat, separate run](https://github.com/lwDavid/pypto-lib/blob/4c55aa6a45acbcf9249b87e037f66d88039c5f58/chat/zh/report.md)
 
-Set `BUNDLE` to the extracted archive and `OUTPUT` to a new directory. Run the replay commands from the suite checkout.
+Run the CLI from the PR checkout. To replay without devices, set `BUNDLE` to the extracted results and `OUTPUT` to a fresh directory. Use the commands in the Chinese or English report. Log paths and machine identifiers have been redacted.

@@ -1,0 +1,1192 @@
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+21:29:09  +00:01.7  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+21:29:09  +00:01.7  [配置]  配置已读取  $OUTPUT/eval.json
+21:29:09  +00:01.7  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+21:29:09  +00:01.7  [环境]  检查源码和编译工具
+21:29:10  +00:02.3  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+21:29:10  +00:02.3  [版本]  pypto           0fe61b9c6c04  已匹配
+21:29:10  +00:02.3  [版本]  simpler         6fd84a3e4271  已匹配
+21:29:10  +00:02.3  [版本]  pypto-serving   e4173a7bc00d  已匹配
+21:29:10  +00:02.3  [版本]  pto-isa         b226bae3f490  已匹配
+21:29:10  +00:02.3  [版本]  PTOAS           0.80          已匹配
+21:29:10  +00:02.9  [检查]  simpler 原生扩展与源码一致
+21:29:10  +00:02.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+21:29:10  +00:02.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+21:29:11  +00:03.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+21:29:12  +00:04.2  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+21:29:12  +00:04.2  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+21:29:12  +00:04.5  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+21:29:12  +00:04.5  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+21:29:12  +00:04.5  [服务端]  加载分词器与模型元数据，检查缓存配置…
+21:29:13  +00:05.7  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+21:29:15  +00:07.8  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+21:29:16  +00:09.0  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+21:29:16  +00:09.0  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.01s。
+21:29:17  +00:09.2  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+21:29:17  +00:09.2  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.01s。
+21:29:17  +00:09.2  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+21:29:17  +00:09.2  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+21:29:20  [服务端]  等待下一条进度 3s
+21:29:23  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.18s
+21:29:26  [服务端]  等待下一条进度 9s  ·  进程 CPU +5.46s
+21:29:29  [服务端]  等待下一条进度 12s  ·  进程 CPU +4.60s
+21:29:30  +00:22.5  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+21:29:30  +00:22.8  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+21:29:33  [会话]  等待下一条进度 3s
+21:29:36  [会话]  等待下一条进度 6s  ·  磁盘读取 +3.1 MiB  ·  进程 CPU +0.76s
+21:29:39  [会话]  等待下一条进度 9s  ·  进程 CPU +0.01s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+21:29:42  +00:34.2  [会话]  服务端工作进程已就绪，用时 11.37s。
+21:29:42  +00:34.2  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+21:29:43  +00:35.2  [权重]    9.5%  EP8 目标模型共享权重  |  32.18 GiB / 337.74 GiB  |  用时 1.03s  |  31.28 GiB/s  |  剩余 9.77s
+21:29:44  +00:36.2  [权重]   18.9%  EP8 目标模型共享权重  |  63.84 GiB / 337.74 GiB  |  用时 2.03s  |  31.44 GiB/s  |  剩余 8.71s
+21:29:44  +00:36.3  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.18s  |  31.05 GiB/s  |  剩余 8.70s  |  本阶段 2.18s
+21:29:44  +00:37.0  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 2.86s  |  24.08 GiB/s  |  剩余 11.17s  |  本阶段 0.03s
+21:29:45  +00:38.0  [权重]   34.9%  路由专家 FP4 W1  |  117.80 GiB / 337.74 GiB  |  用时 3.86s  |  30.52 GiB/s  |  剩余 7.21s
+21:29:46  +00:39.0  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 4.80s  |  33.03 GiB/s  |  剩余 5.43s  |  本阶段 1.94s
+21:29:47  +00:40.0  [权重]   61.1%  路由专家 FP4 W2  |  206.20 GiB / 337.74 GiB  |  用时 5.80s  |  35.57 GiB/s  |  剩余 3.70s
+21:29:48  +00:40.9  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 6.71s  |  36.95 GiB/s  |  剩余 2.43s  |  本阶段 1.92s
+21:29:49  +00:41.9  [权重]   88.6%  路由专家 FP4 W3  |  299.10 GiB / 337.74 GiB  |  用时 7.72s  |  38.77 GiB/s  |  剩余 1.00s
+21:29:50  +00:42.8  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 8.66s  |  39.02 GiB/s  |  本阶段 1.94s
+21:29:50  +00:42.8  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 8.66s，总带宽 39.01 GiB/s。
+21:29:50  +00:42.8  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+21:29:51  +00:43.1  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+21:29:54  [Engram]  等待下一条进度 3s
+21:29:57  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+21:29:59  +00:51.5  [Engram]   10.5%  完整权重  ·  engram_payload  ·  L1  |  19.81 GiB / 188.84 GiB  |  用时 1.00s  |  19.79 GiB/s  |  剩余 8.54s
+21:30:00  +00:52.5  [Engram]   21.1%  完整权重  ·  engram_payload  ·  L1  |  39.81 GiB / 188.84 GiB  |  用时 2.01s  |  19.82 GiB/s  |  剩余 7.52s
+21:30:01  +00:53.5  [Engram]   32.1%  完整权重  ·  engram_payload  ·  L1  |  60.56 GiB / 188.84 GiB  |  用时 3.01s  |  20.12 GiB/s  |  剩余 6.38s
+21:30:02  +00:54.5  [Engram]   43.2%  完整权重  ·  engram_payload  ·  L1  |  81.56 GiB / 188.84 GiB  |  用时 4.01s  |  20.33 GiB/s  |  剩余 5.28s
+21:30:03  +00:55.5  [Engram]   55.6%  完整权重  ·  engram_payload  ·  L14  |  104.98 GiB / 188.84 GiB  |  用时 5.01s  |  20.94 GiB/s  |  剩余 4.00s
+21:30:04  +00:56.5  [Engram]   67.3%  完整权重  ·  engram_payload  ·  L14  |  127.12 GiB / 188.84 GiB  |  用时 6.02s  |  21.13 GiB/s  |  剩余 2.92s
+21:30:05  +00:57.5  [Engram]   78.6%  完整权重  ·  engram_payload  ·  L14  |  148.37 GiB / 188.84 GiB  |  用时 7.02s  |  21.15 GiB/s  |  剩余 1.91s
+21:30:06  +00:58.5  [Engram]   90.4%  完整权重  ·  engram_payload  ·  L14  |  170.70 GiB / 188.84 GiB  |  用时 8.02s  |  21.29 GiB/s  |  剩余 0.85s
+21:30:07  +00:59.5  [Engram]   95.5%  完整权重  ·  engram_payload  ·  L14  |  180.41 GiB / 188.84 GiB  |  用时 9.03s  |  19.98 GiB/s  |  剩余 0.42s
+21:30:08  +01:00.2  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.67s  |  18.93 GiB/s  |  剩余 0.30s
+21:30:08  +01:00.8  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.25s  |  18.43 GiB/s
+21:30:08  +01:00.8  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.26s，总带宽 18.41 GiB/s。
+21:30:08  +01:00.8  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+21:30:09  +01:01.5  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.65s，总带宽 18.69 GiB/s。
+21:30:09  +01:01.5  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+21:30:09  +01:01.8  [会话]  词嵌入上传完成，用时 0.30s。正在分配草稿缓存和解码缓冲区…
+21:30:09  +01:02.0  [服务端]  模型注册完成，用时 54.26s。
+21:30:10  +01:02.1  [预填充]  开始预填充，每条请求还需处理 131,072 个 token，分块上限 2,048。
+21:30:13  [预填充]  等待下一条进度 3s
+21:30:16  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:30:19  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:30:19  +01:11.3  [预填充]    1.6%  分块 [0, 2,048)  |  2048/131072  |  用时 9.25s  |  剩余 9m42.9s  |  全局 1771 tok/s  ·  本块 9.17s  ·  总用时 1m08.1s
+21:30:22  [预填充]  等待下一条进度 3s
+21:30:25  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+21:30:28  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:30:28  +01:20.4  [预填充]    3.1%  分块 [2,048, 4,096)  |  4096/131072  |  用时 18.32s  |  剩余 9m27.9s  |  全局 1789 tok/s  ·  本块 9.07s  ·  总用时 1m17.1s
+21:30:31  [预填充]  等待下一条进度 3s
+21:30:34  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.08s
+21:30:37  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:30:37  +01:29.5  [预填充]    4.7%  分块 [4,096, 6,144)  |  6144/131072  |  用时 27.42s  |  剩余 9m17.6s  |  全局 1792 tok/s  ·  本块 9.10s  ·  总用时 1m26.2s
+21:30:40  [预填充]  等待下一条进度 3s
+21:30:43  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+21:30:46  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:30:46  +01:38.9  [预填充]    6.2%  分块 [6,144, 8,192)  |  8192/131072  |  用时 36.88s  |  剩余 9m13.3s  |  全局 1777 tok/s  ·  本块 9.46s  ·  总用时 1m35.7s
+21:30:49  [预填充]  等待下一条进度 3s
+21:30:52  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.08s
+21:30:55  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:30:56  +01:48.3  [预填充]    7.8%  分块 [8,192, 10,240)  |  10240/131072  |  用时 46.24s  |  剩余 9m05.6s  |  全局 1772 tok/s  ·  本块 9.36s  ·  总用时 1m45.1s
+21:30:59  [预填充]  等待下一条进度 3s
+21:31:02  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:31:05  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:31:05  +01:57.8  [预填充]    9.4%  分块 [10,240, 12,288)  |  12288/131072  |  用时 55.79s  |  剩余 8m59.3s  |  全局 1762 tok/s  ·  本块 9.55s  ·  总用时 1m54.6s
+21:31:08  [预填充]  等待下一条进度 3s
+21:31:11  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+21:31:14  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+21:31:15  +02:07.3  [预填充]   10.9%  分块 [12,288, 14,336)  |  14336/131072  |  用时 1m05.3s  |  剩余 8m51.6s  |  全局 1757 tok/s  ·  本块 9.50s  ·  总用时 2m04.1s
+21:31:18  [预填充]  等待下一条进度 3s
+21:31:21  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:31:24  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:31:24  +02:16.9  [预填充]   12.5%  分块 [14,336, 16,384)  |  16384/131072  |  用时 1m14.8s  |  剩余 8m43.9s  |  全局 1751 tok/s  ·  本块 9.55s  ·  总用时 2m13.7s
+21:31:27  [预填充]  等待下一条进度 3s
+21:31:30  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+21:31:33  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:31:34  +02:26.6  [预填充]   14.1%  分块 [16,384, 18,432)  |  18432/131072  |  用时 1m24.5s  |  剩余 8m36.5s  |  全局 1745 tok/s  ·  本块 9.68s  ·  总用时 2m23.3s
+21:31:37  [预填充]  等待下一条进度 3s
+21:31:40  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+21:31:43  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:31:44  +02:36.2  [预填充]   15.6%  分块 [18,432, 20,480)  |  20480/131072  |  用时 1m34.1s  |  剩余 8m28.2s  |  全局 1741 tok/s  ·  本块 9.59s  ·  总用时 2m32.9s
+21:31:44  +02:36.2  [预填充]  已达到时间预算，正在保存位置 20,480 的 6 个缓存池和请求状态。
+21:31:44  +02:36.7  [预填充]  已暂停并保存预填充断点 20,480/131,072，用时 0.57s。再次运行相同命令可继续。
+21:31:44  +02:36.7  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+21:31:46  +02:39.0  [会话]  服务端会话已关闭，用时 2.30s
+21:31:47  +02:39.1  [结果]  命令已结束  ·  dump  ·  2m39.1s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+21:52:20  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+21:52:20  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+21:52:20  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+21:52:20  +00:01.1  [环境]  检查源码和编译工具
+21:52:21  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+21:52:21  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+21:52:21  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+21:52:21  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+21:52:21  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+21:52:21  +00:01.4  [版本]  PTOAS           0.80          已匹配
+21:52:21  +00:01.8  [检查]  simpler 原生扩展与源码一致
+21:52:21  +00:01.8  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+21:52:21  +00:01.8  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+21:52:22  +00:02.2  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+21:52:22  +00:03.1  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+21:52:22  +00:03.1  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+21:52:23  +00:03.2  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+21:52:23  +00:03.2  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+21:52:23  +00:03.2  [服务端]  加载分词器与模型元数据，检查缓存配置…
+21:52:23  +00:04.1  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+21:52:25  +00:06.1  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+21:52:27  +00:07.3  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+21:52:27  +00:07.3  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+21:52:27  +00:07.4  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+21:52:27  +00:07.4  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+21:52:27  +00:07.4  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+21:52:27  +00:07.4  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+21:52:30  [服务端]  等待下一条进度 3s
+21:52:33  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.43s
+21:52:36  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.70s
+21:52:38  +00:18.6  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+21:52:38  +00:18.9  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+21:52:41  [会话]  等待下一条进度 3s
+21:52:44  [会话]  等待下一条进度 6s  ·  进程 CPU +0.03s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+21:52:48  +00:29.1  [会话]  服务端工作进程已就绪，用时 10.27s。
+21:52:48  +00:29.1  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+21:52:49  +00:30.1  [权重]    7.1%  EP8 目标模型共享权重  |  24.00 GiB / 337.74 GiB  |  用时 1.00s  |  23.90 GiB/s  |  剩余 13.13s
+21:52:50  +00:31.1  [权重]   14.1%  EP8 目标模型共享权重  |  47.70 GiB / 337.74 GiB  |  用时 2.01s  |  23.71 GiB/s  |  剩余 12.23s
+21:52:51  +00:32.1  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.94s  |  23.03 GiB/s  |  剩余 11.73s  |  本阶段 2.94s
+21:52:52  +00:32.8  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.66s  |  18.82 GiB/s  |  剩余 14.29s  |  本阶段 0.03s
+21:52:53  +00:33.8  [权重]   36.7%  路由专家 FP4 W1  |  123.80 GiB / 337.74 GiB  |  用时 4.67s  |  26.53 GiB/s  |  剩余 8.07s
+21:52:54  +00:34.5  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.42s  |  29.25 GiB/s  |  剩余 6.13s  |  本阶段 1.76s
+21:52:55  +00:35.5  [权重]   63.0%  路由专家 FP4 W2  |  212.95 GiB / 337.74 GiB  |  用时 6.42s  |  33.19 GiB/s  |  剩余 3.76s
+21:52:56  +00:36.3  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 7.14s  |  34.74 GiB/s  |  剩余 2.58s  |  本阶段 1.72s
+21:52:57  +00:37.3  [权重]   91.4%  路由专家 FP4 W3  |  308.60 GiB / 337.74 GiB  |  用时 8.14s  |  37.91 GiB/s  |  剩余 0.77s
+21:52:57  +00:38.0  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 8.91s  |  37.89 GiB/s  |  本阶段 1.77s
+21:52:57  +00:38.0  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 8.92s，总带宽 37.88 GiB/s。
+21:52:57  +00:38.0  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+21:52:58  +00:38.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+21:53:01  [Engram]  等待下一条进度 3s
+21:53:04  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.16s
+21:53:06  +00:46.9  [Engram]   11.2%  完整权重  ·  engram_payload  ·  L1  |  21.06 GiB / 188.84 GiB  |  用时 1.00s  |  20.98 GiB/s  |  剩余 8.00s
+21:53:07  +00:47.9  [Engram]   22.7%  完整权重  ·  engram_payload  ·  L1  |  42.94 GiB / 188.84 GiB  |  用时 2.01s  |  21.41 GiB/s  |  剩余 6.81s
+21:53:08  +00:48.9  [Engram]   34.5%  完整权重  ·  engram_payload  ·  L1  |  65.12 GiB / 188.84 GiB  |  用时 3.01s  |  21.64 GiB/s  |  剩余 5.72s
+21:53:09  +00:49.9  [Engram]   46.9%  完整权重  ·  engram_payload  ·  L1  |  88.64 GiB / 188.84 GiB  |  用时 4.02s  |  22.05 GiB/s  |  剩余 4.54s
+21:53:10  +00:50.9  [Engram]   59.1%  完整权重  ·  engram_payload  ·  L14  |  111.62 GiB / 188.84 GiB  |  用时 5.02s  |  22.23 GiB/s  |  剩余 3.47s
+21:53:11  +00:51.9  [Engram]   71.0%  完整权重  ·  engram_payload  ·  L14  |  133.99 GiB / 188.84 GiB  |  用时 6.03s  |  22.24 GiB/s  |  剩余 2.47s
+21:53:12  +00:52.9  [Engram]   83.2%  完整权重  ·  engram_payload  ·  L14  |  157.12 GiB / 188.84 GiB  |  用时 7.03s  |  22.36 GiB/s  |  剩余 1.42s
+21:53:13  +00:53.9  [Engram]   92.7%  完整权重  ·  engram_payload  ·  L14  |  175.14 GiB / 188.84 GiB  |  用时 8.03s  |  21.82 GiB/s  |  剩余 0.63s
+21:53:14  +00:54.8  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 8.91s  |  20.55 GiB/s  |  剩余 0.28s
+21:53:15  +00:55.4  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.49s  |  19.89 GiB/s
+21:53:15  +00:55.4  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.50s，总带宽 19.87 GiB/s。
+21:53:15  +00:55.4  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+21:53:16  +00:56.2  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.73s，总带宽 16.82 GiB/s。
+21:53:16  +00:56.2  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+21:53:16  +00:56.6  [会话]  词嵌入上传完成，用时 0.41s。正在分配草稿缓存和解码缓冲区…
+21:53:16  +00:56.9  [服务端]  模型注册完成，用时 50.72s。
+21:53:16  +00:56.9  [预填充]  正在检查并恢复预填充断点…
+21:53:17  +00:57.2  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+21:53:17  +00:57.2  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+21:53:17  +00:57.7  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+21:53:17  +00:57.8  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+21:53:17  +00:57.8  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+21:53:17  +00:57.8  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+21:53:17  +00:57.8  [预填充]  已恢复预填充进度 20,480/131,072，用时 0.91s。
+21:53:17  +00:57.8  [预填充]  开始预填充，每条请求还需处理 110,592 个 token，分块上限 2,048。
+21:53:20  [预填充]  等待下一条进度 3s
+21:53:23  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:53:26  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:53:27  +01:07.5  [预填充]   17.2%  分块 [20,480, 22,528)  |  22528/131072  |  全局 1546 tok/s  ·  本块 9.61s  ·  总用时 1m05.3s
+21:53:30  [预填充]  等待下一条进度 3s
+21:53:33  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:53:36  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.07s
+21:53:36  +01:16.9  [预填充]   18.8%  分块 [22,528, 24,576)  |  24576/131072  |  全局 1637 tok/s  ·  本块 9.41s  ·  总用时 1m14.7s
+21:53:39  [预填充]  等待下一条进度 3s
+21:53:42  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:53:45  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:53:45  +01:26.1  [预填充]   20.3%  分块 [24,576, 26,624)  |  26624/131072  |  全局 1679 tok/s  ·  本块 9.26s  ·  总用时 1m24.0s
+21:53:48  [预填充]  等待下一条进度 3s
+21:53:51  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:53:54  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:53:55  +01:35.6  [预填充]   21.9%  分块 [26,624, 28,672)  |  28672/131072  |  全局 1691 tok/s  ·  本块 9.49s  ·  总用时 1m33.4s
+21:53:58  [预填充]  等待下一条进度 3s
+21:54:01  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.06s
+21:54:04  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:54:04  +01:45.0  [预填充]   23.4%  分块 [28,672, 30,720)  |  30720/131072  |  全局 1702 tok/s  ·  本块 9.37s  ·  总用时 1m42.8s
+21:54:07  [预填充]  等待下一条进度 3s
+21:54:10  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:54:13  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+21:54:14  +01:54.4  [预填充]   25.0%  分块 [30,720, 32,768)  |  32768/131072  |  全局 1708 tok/s  ·  本块 9.42s  ·  总用时 1m52.2s
+21:54:17  [预填充]  等待下一条进度 3s
+21:54:20  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+21:54:23  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:54:23  +02:04.0  [预填充]   26.6%  分块 [32,768, 34,816)  |  34816/131072  |  全局 1708 tok/s  ·  本块 9.58s  ·  总用时 2m01.8s
+21:54:26  [预填充]  等待下一条进度 3s
+21:54:29  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+21:54:32  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:54:33  +02:13.7  [预填充]   28.1%  分块 [34,816, 36,864)  |  36864/131072  |  全局 1706 tok/s  ·  本块 9.69s  ·  总用时 2m11.5s
+21:54:36  [预填充]  等待下一条进度 3s
+21:54:39  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:54:42  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.14s
+21:54:43  +02:23.4  [预填充]   29.7%  分块 [36,864, 38,912)  |  38912/131072  |  全局 1705 tok/s  ·  本块 9.67s  ·  总用时 2m21.2s
+21:54:46  [预填充]  等待下一条进度 3s
+21:54:49  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:54:52  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+21:54:52  +02:33.1  [预填充]   31.2%  分块 [38,912, 40,960)  |  40960/131072  |  全局 1702 tok/s  ·  本块 9.77s  ·  总用时 2m30.9s
+21:54:55  [预填充]  等待下一条进度 3s
+21:54:58  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.08s
+21:55:01  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:55:02  +02:43.1  [预填充]   32.8%  分块 [40,960, 43,008)  |  43008/131072  |  全局 1697 tok/s  ·  本块 9.95s  ·  总用时 2m40.9s
+21:55:02  +02:43.1  [预填充]  已达到时间预算，正在保存位置 43,008 的 6 个缓存池和请求状态。
+21:55:03  +02:43.8  [预填充]  已暂停并保存预填充断点 43,008/131,072，用时 0.68s。再次运行相同命令可继续。
+21:55:03  +02:43.8  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+21:55:06  +02:46.2  [会话]  服务端会话已关闭，用时 2.45s
+21:55:06  +02:46.3  [结果]  命令已结束  ·  dump  ·  2m46.3s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+21:55:12  +00:01.2  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+21:55:12  +00:01.2  [配置]  配置已读取  $OUTPUT/eval.json
+21:55:12  +00:01.2  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+21:55:12  +00:01.2  [环境]  检查源码和编译工具
+21:55:12  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+21:55:12  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+21:55:12  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+21:55:12  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+21:55:12  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+21:55:12  +00:01.4  [版本]  PTOAS           0.80          已匹配
+21:55:13  +00:01.9  [检查]  simpler 原生扩展与源码一致
+21:55:13  +00:01.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+21:55:13  +00:01.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+21:55:13  +00:02.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+21:55:14  +00:03.1  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+21:55:14  +00:03.1  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+21:55:14  +00:03.3  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+21:55:14  +00:03.3  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+21:55:14  +00:03.3  [服务端]  加载分词器与模型元数据，检查缓存配置…
+21:55:15  +00:04.2  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+21:55:17  +00:06.2  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+21:55:18  +00:07.4  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+21:55:18  +00:07.4  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+21:55:18  +00:07.5  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+21:55:18  +00:07.5  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+21:55:18  +00:07.5  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+21:55:18  +00:07.5  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+21:55:21  [服务端]  等待下一条进度 3s
+21:55:24  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.46s
+21:55:27  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.74s
+21:55:29  +00:18.5  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+21:55:30  +00:18.8  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+21:55:33  [会话]  等待下一条进度 3s
+21:55:36  [会话]  等待下一条进度 6s  ·  进程 CPU +0.02s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+21:55:40  +00:29.1  [会话]  服务端工作进程已就绪，用时 10.23s。
+21:55:40  +00:29.1  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+21:55:41  +00:30.1  [权重]    8.3%  EP8 目标模型共享权重  |  28.01 GiB / 337.74 GiB  |  用时 1.02s  |  27.57 GiB/s  |  剩余 11.23s
+21:55:42  +00:31.1  [权重]   17.5%  EP8 目标模型共享权重  |  59.02 GiB / 337.74 GiB  |  用时 2.02s  |  29.22 GiB/s  |  剩余 9.54s
+21:55:42  +00:31.4  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.36s  |  28.63 GiB/s  |  剩余 9.44s  |  本阶段 2.36s
+21:55:43  +00:32.1  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.08s  |  22.31 GiB/s  |  剩余 12.06s  |  本阶段 0.03s
+21:55:44  +00:33.2  [权重]   35.8%  路由专家 FP4 W1  |  120.80 GiB / 337.74 GiB  |  用时 4.09s  |  29.54 GiB/s  |  剩余 7.34s
+21:55:45  +00:34.1  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 4.99s  |  31.74 GiB/s  |  剩余 5.65s  |  本阶段 1.91s
+21:55:46  +00:35.1  [权重]   61.8%  路由专家 FP4 W2  |  208.70 GiB / 337.74 GiB  |  用时 6.00s  |  34.78 GiB/s  |  剩余 3.71s
+21:55:47  +00:36.0  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 6.91s  |  35.90 GiB/s  |  剩余 2.50s  |  本阶段 1.92s
+21:55:48  +00:37.0  [权重]   89.2%  路由专家 FP4 W3  |  301.35 GiB / 337.74 GiB  |  用时 7.91s  |  38.09 GiB/s  |  剩余 0.96s
+21:55:49  +00:38.0  [权重]   99.9%  路由专家 FP4 W3  |  337.58 GiB / 337.74 GiB  |  用时 8.93s  |  37.81 GiB/s  |  剩余 0.00s
+21:55:49  +00:38.0  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 8.95s  |  37.73 GiB/s  |  本阶段 2.04s
+21:55:49  +00:38.0  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 8.95s，总带宽 37.73 GiB/s。
+21:55:49  +00:38.0  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+21:55:49  +00:38.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+21:55:52  [Engram]  等待下一条进度 3s
+21:55:55  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+21:55:58  +00:46.8  [Engram]   10.4%  完整权重  ·  engram_payload  ·  L1  |  19.62 GiB / 188.84 GiB  |  用时 1.01s  |  19.47 GiB/s  |  剩余 8.69s
+21:55:59  +00:47.8  [Engram]   20.8%  完整权重  ·  engram_payload  ·  L1  |  39.25 GiB / 188.84 GiB  |  用时 2.01s  |  19.50 GiB/s  |  剩余 7.67s
+21:56:00  +00:48.8  [Engram]   32.3%  完整权重  ·  engram_payload  ·  L1  |  61.06 GiB / 188.84 GiB  |  用时 3.02s  |  20.25 GiB/s  |  剩余 6.31s
+21:56:01  +00:49.8  [Engram]   43.9%  完整权重  ·  engram_payload  ·  L1  |  82.82 GiB / 188.84 GiB  |  用时 4.02s  |  20.62 GiB/s  |  剩余 5.14s
+21:56:02  +00:50.8  [Engram]   55.2%  完整权重  ·  engram_payload  ·  L14  |  104.18 GiB / 188.84 GiB  |  用时 5.02s  |  20.74 GiB/s  |  剩余 4.08s
+21:56:03  +00:51.8  [Engram]   66.1%  完整权重  ·  engram_payload  ·  L14  |  124.87 GiB / 188.84 GiB  |  用时 6.02s  |  20.73 GiB/s  |  剩余 3.09s
+21:56:04  +00:52.8  [Engram]   77.2%  完整权重  ·  engram_payload  ·  L14  |  145.74 GiB / 188.84 GiB  |  用时 7.03s  |  20.74 GiB/s  |  剩余 2.08s
+21:56:05  +00:53.8  [Engram]   88.3%  完整权重  ·  engram_payload  ·  L14  |  166.68 GiB / 188.84 GiB  |  用时 8.03s  |  20.75 GiB/s  |  剩余 1.07s
+21:56:06  +00:54.8  [Engram]   96.1%  完整权重  ·  engram_payload  ·  L14  |  181.54 GiB / 188.84 GiB  |  用时 9.03s  |  20.10 GiB/s  |  剩余 0.36s
+21:56:06  +00:55.2  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.39s  |  19.50 GiB/s  |  剩余 0.29s
+21:56:07  +00:55.7  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.94s  |  18.99 GiB/s
+21:56:07  +00:55.7  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.95s，总带宽 18.98 GiB/s。
+21:56:07  +00:55.8  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+21:56:07  +00:56.6  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.75s，总带宽 16.24 GiB/s。
+21:56:07  +00:56.6  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+21:56:08  +00:56.9  [会话]  词嵌入上传完成，用时 0.34s。正在分配草稿缓存和解码缓冲区…
+21:56:08  +00:57.1  [服务端]  模型注册完成，用时 50.93s。
+21:56:08  +00:57.2  [预填充]  正在检查并恢复预填充断点…
+21:56:09  +00:57.7  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+21:56:09  +00:57.7  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+21:56:09  +00:58.1  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+21:56:09  +00:58.2  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+21:56:09  +00:58.2  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+21:56:09  +00:58.2  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+21:56:09  +00:58.3  [预填充]  已恢复预填充进度 43,008/131,072，用时 1.09s。
+21:56:09  +00:58.3  [预填充]  开始预填充，每条请求还需处理 88,064 个 token，分块上限 2,048。
+21:56:12  [预填充]  等待下一条进度 3s
+21:56:15  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+21:56:18  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:56:19  +01:07.9  [预填充]   34.4%  分块 [43,008, 45,056)  |  45056/131072  |  全局 1528 tok/s  ·  本块 9.56s  ·  总用时 1m05.7s
+21:56:22  [预填充]  等待下一条进度 3s
+21:56:25  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:56:28  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+21:56:28  +01:17.1  [预填充]   35.9%  分块 [45,056, 47,104)  |  47104/131072  |  全局 1639 tok/s  ·  本块 9.26s  ·  总用时 1m14.9s
+21:56:31  [预填充]  等待下一条进度 3s
+21:56:34  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+21:56:37  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+21:56:37  +01:26.6  [预填充]   37.5%  分块 [47,104, 49,152)  |  49152/131072  |  全局 1670 tok/s  ·  本块 9.44s  ·  总用时 1m24.4s
+21:56:40  [预填充]  等待下一条进度 3s
+21:56:43  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:56:46  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:56:47  +01:36.3  [预填充]   39.1%  分块 [49,152, 51,200)  |  51200/131072  |  全局 1674 tok/s  ·  本块 9.70s  ·  总用时 1m34.1s
+21:56:50  [预填充]  等待下一条进度 3s
+21:56:53  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+21:56:56  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+21:56:57  +01:45.9  [预填充]   40.6%  分块 [51,200, 53,248)  |  53248/131072  |  全局 1681 tok/s  ·  本块 9.58s  ·  总用时 1m43.7s
+21:57:00  [预填充]  等待下一条进度 3s
+21:57:03  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:57:06  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:57:06  +01:55.5  [预填充]   42.2%  分块 [53,248, 55,296)  |  55296/131072  |  全局 1683 tok/s  ·  本块 9.69s  ·  总用时 1m53.3s
+21:57:09  [预填充]  等待下一条进度 3s
+21:57:12  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:57:15  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:57:16  +02:05.3  [预填充]   43.8%  分块 [55,296, 57,344)  |  57344/131072  |  全局 1681 tok/s  ·  本块 9.79s  ·  总用时 2m03.1s
+21:57:19  [预填充]  等待下一条进度 3s
+21:57:22  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+21:57:25  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+21:57:26  +02:15.1  [预填充]   45.3%  分块 [57,344, 59,392)  |  59392/131072  |  全局 1681 tok/s  ·  本块 9.78s  ·  总用时 2m12.9s
+21:57:29  [预填充]  等待下一条进度 3s
+21:57:32  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:57:35  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+21:57:36  +02:25.1  [预填充]   46.9%  分块 [59,392, 61,440)  |  61440/131072  |  全局 1676 tok/s  ·  本块 9.98s  ·  总用时 2m22.9s
+21:57:39  [预填充]  等待下一条进度 3s
+21:57:42  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+21:57:45  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.15s
+21:57:46  +02:35.1  [预填充]   48.4%  分块 [61,440, 63,488)  |  63488/131072  |  全局 1673 tok/s  ·  本块 9.95s  ·  总用时 2m32.9s
+21:57:46  +02:35.1  [预填充]  已达到时间预算，正在保存位置 63,488 的 6 个缓存池和请求状态。
+21:57:47  +02:35.8  [预填充]  已暂停并保存预填充断点 63,488/131,072，用时 0.74s。再次运行相同命令可继续。
+21:57:47  +02:35.8  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+21:57:49  +02:38.2  [会话]  服务端会话已关闭，用时 2.43s
+21:57:49  +02:38.3  [结果]  命令已结束  ·  dump  ·  2m38.3s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+21:57:53  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+21:57:53  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+21:57:53  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+21:57:53  +00:01.1  [环境]  检查源码和编译工具
+21:57:53  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+21:57:53  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+21:57:53  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+21:57:53  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+21:57:53  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+21:57:53  +00:01.4  [版本]  PTOAS           0.80          已匹配
+21:57:54  +00:01.9  [检查]  simpler 原生扩展与源码一致
+21:57:54  +00:01.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+21:57:54  +00:01.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+21:57:54  +00:02.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+21:57:55  +00:03.2  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+21:57:55  +00:03.2  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+21:57:55  +00:03.3  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+21:57:55  +00:03.3  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+21:57:55  +00:03.3  [服务端]  加载分词器与模型元数据，检查缓存配置…
+21:57:56  +00:04.3  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+21:57:58  +00:06.4  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+21:57:59  +00:07.8  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+21:57:59  +00:07.8  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+21:58:00  +00:07.9  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+21:58:00  +00:07.9  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+21:58:00  +00:07.9  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+21:58:00  +00:07.9  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+21:58:03  [服务端]  等待下一条进度 3s
+21:58:06  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.43s
+21:58:09  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.47s
+21:58:11  +00:19.2  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+21:58:11  +00:19.5  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+21:58:14  [会话]  等待下一条进度 3s
+21:58:17  [会话]  等待下一条进度 6s  ·  进程 CPU +0.02s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+21:58:22  +00:30.0  [会话]  服务端工作进程已就绪，用时 10.54s。
+21:58:22  +00:30.0  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+21:58:23  +00:31.1  [权重]    8.3%  EP8 目标模型共享权重  |  28.01 GiB / 337.74 GiB  |  用时 1.03s  |  27.31 GiB/s  |  剩余 11.34s
+21:58:24  +00:32.1  [权重]   15.7%  EP8 目标模型共享权重  |  53.02 GiB / 337.74 GiB  |  用时 2.04s  |  25.96 GiB/s  |  剩余 10.97s
+21:58:24  +00:32.7  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.63s  |  25.72 GiB/s  |  剩余 10.50s  |  本阶段 2.63s
+21:58:25  +00:33.4  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.33s  |  20.69 GiB/s  |  剩余 13.00s  |  本阶段 0.03s
+21:58:26  +00:34.4  [权重]   38.2%  路由专家 FP4 W1  |  129.05 GiB / 337.74 GiB  |  用时 4.33s  |  29.82 GiB/s  |  剩余 7.00s
+21:58:27  +00:34.9  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 4.91s  |  32.26 GiB/s  |  剩余 5.56s  |  本阶段 1.59s
+21:58:28  +00:36.0  [权重]   64.8%  路由专家 FP4 W2  |  218.95 GiB / 337.74 GiB  |  用时 5.92s  |  36.95 GiB/s  |  剩余 3.21s
+21:58:28  +00:36.7  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 6.69s  |  37.10 GiB/s  |  剩余 2.42s  |  本阶段 1.78s
+21:58:29  +00:37.7  [权重]   92.4%  路由专家 FP4 W3  |  312.10 GiB / 337.74 GiB  |  用时 7.69s  |  40.59 GiB/s  |  剩余 0.63s
+21:58:30  +00:38.7  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 8.66s  |  38.99 GiB/s  |  本阶段 1.97s
+21:58:30  +00:38.7  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 8.66s，总带宽 38.99 GiB/s。
+21:58:30  +00:38.7  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+21:58:31  +00:39.0  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+21:58:34  [Engram]  等待下一条进度 3s
+21:58:37  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+21:58:39  +00:47.3  [Engram]   11.0%  完整权重  ·  engram_payload  ·  L1  |  20.75 GiB / 188.84 GiB  |  用时 1.00s  |  20.72 GiB/s  |  剩余 8.11s
+21:58:40  +00:48.4  [Engram]   22.3%  完整权重  ·  engram_payload  ·  L1  |  42.19 GiB / 188.84 GiB  |  用时 2.00s  |  21.06 GiB/s  |  剩余 6.96s
+21:58:41  +00:49.4  [Engram]   34.0%  完整权重  ·  engram_payload  ·  L1  |  64.12 GiB / 188.84 GiB  |  用时 3.00s  |  21.34 GiB/s  |  剩余 5.84s
+21:58:42  +00:50.4  [Engram]   45.6%  完整权重  ·  engram_payload  ·  L1  |  86.02 GiB / 188.84 GiB  |  用时 4.00s  |  21.48 GiB/s  |  剩余 4.79s
+21:58:43  +00:51.4  [Engram]   58.8%  完整权重  ·  engram_payload  ·  L14  |  111.05 GiB / 188.84 GiB  |  用时 5.01s  |  22.18 GiB/s  |  剩余 3.51s
+21:58:44  +00:52.4  [Engram]   71.4%  完整权重  ·  engram_payload  ·  L14  |  134.74 GiB / 188.84 GiB  |  用时 6.01s  |  22.40 GiB/s  |  剩余 2.41s
+21:58:45  +00:53.4  [Engram]   83.2%  完整权重  ·  engram_payload  ·  L14  |  157.06 GiB / 188.84 GiB  |  用时 7.02s  |  22.38 GiB/s  |  剩余 1.42s
+21:58:46  +00:54.4  [Engram]   94.3%  完整权重  ·  engram_payload  ·  L14  |  178.16 GiB / 188.84 GiB  |  用时 8.02s  |  22.20 GiB/s  |  剩余 0.48s
+21:58:47  +00:55.4  [Engram]   96.8%  完整权重  ·  engram_payload  ·  L14  |  182.86 GiB / 188.84 GiB  |  用时 9.03s  |  20.26 GiB/s  |  剩余 0.30s
+21:58:47  +00:55.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.13s  |  20.06 GiB/s  |  剩余 0.29s
+21:58:48  +00:56.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.72s  |  19.44 GiB/s
+21:58:48  +00:56.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.72s，总带宽 19.42 GiB/s。
+21:58:48  +00:56.1  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+21:58:49  +00:56.9  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.76s，总带宽 16.11 GiB/s。
+21:58:49  +00:56.9  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+21:58:49  +00:57.3  [会话]  词嵌入上传完成，用时 0.37s。正在分配草稿缓存和解码缓冲区…
+21:58:49  +00:57.5  [服务端]  模型注册完成，用时 51.12s。
+21:58:49  +00:57.6  [预填充]  正在检查并恢复预填充断点…
+21:58:50  +00:58.2  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+21:58:50  +00:58.3  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+21:58:50  +00:58.7  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+21:58:51  +00:58.8  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+21:58:51  +00:58.9  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+21:58:51  +00:58.9  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+21:58:51  +00:58.9  [预填充]  已恢复预填充进度 63,488/131,072，用时 1.34s。
+21:58:51  +00:58.9  [预填充]  开始预填充，每条请求还需处理 67,584 个 token，分块上限 2,048。
+21:58:54  [预填充]  等待下一条进度 3s
+21:58:57  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+21:59:00  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:59:00  +01:08.5  [预填充]   50.0%  分块 [63,488, 65,536)  |  65536/131072  |  全局 1487 tok/s  ·  本块 9.59s  ·  总用时 1m06.3s
+21:59:03  [预填充]  等待下一条进度 3s
+21:59:06  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+21:59:09  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+21:59:10  +01:17.9  [预填充]   51.6%  分块 [65,536, 67,584)  |  67584/131072  |  全局 1610 tok/s  ·  本块 9.33s  ·  总用时 1m15.6s
+21:59:13  [预填充]  等待下一条进度 3s
+21:59:16  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+21:59:19  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+21:59:19  +01:27.4  [预填充]   53.1%  分块 [67,584, 69,632)  |  69632/131072  |  全局 1647 tok/s  ·  本块 9.50s  ·  总用时 1m25.1s
+21:59:22  [预填充]  等待下一条进度 3s
+21:59:25  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+21:59:28  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+21:59:29  +01:37.1  [预填充]   54.7%  分块 [69,632, 71,680)  |  71680/131072  |  全局 1654 tok/s  ·  本块 9.76s  ·  总用时 1m34.9s
+21:59:32  [预填充]  等待下一条进度 3s
+21:59:35  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+21:59:38  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+21:59:39  +01:46.8  [预填充]   56.2%  分块 [71,680, 73,728)  |  73728/131072  |  全局 1661 tok/s  ·  本块 9.69s  ·  总用时 1m44.6s
+21:59:42  [预填充]  等待下一条进度 3s
+21:59:45  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+21:59:48  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+21:59:48  +01:56.5  [预填充]   57.8%  分块 [73,728, 75,776)  |  75776/131072  |  全局 1665 tok/s  ·  本块 9.72s  ·  总用时 1m54.3s
+21:59:51  [预填充]  等待下一条进度 3s
+21:59:54  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.15s
+21:59:57  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+21:59:58  +02:06.3  [预填充]   59.4%  分块 [75,776, 77,824)  |  77824/131072  |  全局 1666 tok/s  ·  本块 9.79s  ·  总用时 2m04.1s
+22:00:01  [预填充]  等待下一条进度 3s
+22:00:04  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:00:07  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+22:00:08  +02:16.2  [预填充]   60.9%  分块 [77,824, 79,872)  |  79872/131072  |  全局 1667 tok/s  ·  本块 9.81s  ·  总用时 2m13.9s
+22:00:11  [预填充]  等待下一条进度 3s
+22:00:14  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:00:17  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+22:00:18  +02:26.1  [预填充]   62.5%  分块 [79,872, 81,920)  |  81920/131072  |  全局 1666 tok/s  ·  本块 9.89s  ·  总用时 2m23.8s
+22:00:21  [预填充]  等待下一条进度 3s
+22:00:24  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:00:27  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.11s
+22:00:28  +02:36.0  [预填充]   64.1%  分块 [81,920, 83,968)  |  83968/131072  |  全局 1663 tok/s  ·  本块 9.99s  ·  总用时 2m33.8s
+22:00:28  +02:36.0  [预填充]  已达到时间预算，正在保存位置 83,968 的 6 个缓存池和请求状态。
+22:00:29  +02:36.9  [预填充]  已暂停并保存预填充断点 83,968/131,072，用时 0.81s。再次运行相同命令可继续。
+22:00:29  +02:36.9  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+22:00:31  +02:39.4  [会话]  服务端会话已关闭，用时 2.52s
+22:00:31  +02:39.5  [结果]  命令已结束  ·  dump  ·  2m39.5s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+22:00:35  +00:01.2  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+22:00:35  +00:01.2  [配置]  配置已读取  $OUTPUT/eval.json
+22:00:35  +00:01.2  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+22:00:35  +00:01.2  [环境]  检查源码和编译工具
+22:00:35  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+22:00:35  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+22:00:35  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+22:00:35  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+22:00:35  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+22:00:35  +00:01.4  [版本]  PTOAS           0.80          已匹配
+22:00:35  +00:01.9  [检查]  simpler 原生扩展与源码一致
+22:00:35  +00:01.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+22:00:35  +00:01.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+22:00:36  +00:02.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+22:00:36  +00:03.1  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+22:00:36  +00:03.1  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+22:00:37  +00:03.2  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+22:00:37  +00:03.3  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+22:00:37  +00:03.3  [服务端]  加载分词器与模型元数据，检查缓存配置…
+22:00:37  +00:04.1  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+22:00:40  +00:06.2  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+22:00:41  +00:07.6  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+22:00:41  +00:07.6  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+22:00:41  +00:07.7  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+22:00:41  +00:07.7  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+22:00:41  +00:07.7  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+22:00:41  +00:07.7  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+22:00:44  [服务端]  等待下一条进度 3s
+22:00:47  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.12s
+22:00:50  [服务端]  等待下一条进度 9s  ·  进程 CPU +5.53s
+22:00:53  [服务端]  等待下一条进度 12s  ·  进程 CPU +4.64s
+22:00:55  +00:21.7  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+22:00:55  +00:22.0  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+22:00:58  [会话]  等待下一条进度 3s
+22:01:01  [会话]  等待下一条进度 6s  ·  进程 CPU +0.04s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+22:01:06  +00:32.4  [会话]  服务端工作进程已就绪，用时 10.43s。
+22:01:06  +00:32.4  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+22:01:07  +00:33.5  [权重]    8.1%  EP8 目标模型共享权重  |  27.44 GiB / 337.74 GiB  |  用时 1.05s  |  26.25 GiB/s  |  剩余 11.82s
+22:01:08  +00:34.5  [权重]   15.3%  EP8 目标模型共享权重  |  51.52 GiB / 337.74 GiB  |  用时 2.05s  |  25.10 GiB/s  |  剩余 11.40s
+22:01:08  +00:35.1  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.63s  |  25.72 GiB/s  |  剩余 10.50s  |  本阶段 2.63s
+22:01:09  +00:35.8  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.32s  |  20.69 GiB/s  |  剩余 13.00s  |  本阶段 0.03s
+22:01:10  +00:36.8  [权重]   37.0%  路由专家 FP4 W1  |  124.80 GiB / 337.74 GiB  |  用时 4.33s  |  28.85 GiB/s  |  剩余 7.38s
+22:01:11  +00:37.6  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.14s  |  30.80 GiB/s  |  剩余 5.82s  |  本阶段 1.82s
+22:01:12  +00:38.6  [权重]   62.8%  路由专家 FP4 W2  |  211.95 GiB / 337.74 GiB  |  用时 6.14s  |  34.49 GiB/s  |  剩余 3.65s
+22:01:13  +00:39.3  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 6.91s  |  35.92 GiB/s  |  剩余 2.50s  |  本阶段 1.76s
+22:01:14  +00:40.3  [权重]   90.9%  路由专家 FP4 W3  |  306.85 GiB / 337.74 GiB  |  用时 7.91s  |  38.80 GiB/s  |  剩余 0.80s
+22:01:14  +00:41.0  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 8.60s  |  39.28 GiB/s  |  本阶段 1.69s
+22:01:14  +00:41.0  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 8.60s，总带宽 39.28 GiB/s。
+22:01:14  +00:41.0  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+22:01:15  +00:41.3  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+22:01:18  [Engram]  等待下一条进度 3s
+22:01:21  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.12s
+22:01:23  +00:49.6  [Engram]   10.7%  完整权重  ·  engram_payload  ·  L1  |  20.25 GiB / 188.84 GiB  |  用时 1.00s  |  20.22 GiB/s  |  剩余 8.34s
+22:01:24  +00:50.6  [Engram]   21.5%  完整权重  ·  engram_payload  ·  L1  |  40.62 GiB / 188.84 GiB  |  用时 2.00s  |  20.29 GiB/s  |  剩余 7.31s
+22:01:25  +00:51.6  [Engram]   32.6%  完整权重  ·  engram_payload  ·  L1  |  61.50 GiB / 188.84 GiB  |  用时 3.00s  |  20.47 GiB/s  |  剩余 6.22s
+22:01:26  +00:52.6  [Engram]   43.8%  完整权重  ·  engram_payload  ·  L1  |  82.63 GiB / 188.84 GiB  |  用时 4.01s  |  20.60 GiB/s  |  剩余 5.16s
+22:01:27  +00:53.6  [Engram]   56.1%  完整权重  ·  engram_payload  ·  L14  |  105.92 GiB / 188.84 GiB  |  用时 5.01s  |  21.13 GiB/s  |  剩余 3.92s
+22:01:28  +00:54.6  [Engram]   67.7%  完整权重  ·  engram_payload  ·  L14  |  127.81 GiB / 188.84 GiB  |  用时 6.02s  |  21.24 GiB/s  |  剩余 2.87s
+22:01:29  +00:55.6  [Engram]   80.0%  完整权重  ·  engram_payload  ·  L14  |  151.06 GiB / 188.84 GiB  |  用时 7.02s  |  21.52 GiB/s  |  剩余 1.76s
+22:01:30  +00:56.6  [Engram]   91.2%  完整权重  ·  engram_payload  ·  L14  |  172.14 GiB / 188.84 GiB  |  用时 8.02s  |  21.46 GiB/s  |  剩余 0.78s
+22:01:31  +00:57.7  [Engram]   96.9%  完整权重  ·  engram_payload  ·  L14  |  182.98 GiB / 188.84 GiB  |  用时 9.04s  |  20.23 GiB/s  |  剩余 0.29s
+22:01:31  +00:57.7  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.09s  |  20.14 GiB/s  |  剩余 0.28s
+22:01:32  +00:58.2  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.64s  |  19.59 GiB/s
+22:01:32  +00:58.3  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.65s，总带宽 19.57 GiB/s。
+22:01:32  +00:58.3  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+22:01:32  +00:59.0  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.70s，总带宽 17.52 GiB/s。
+22:01:32  +00:59.0  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+22:01:33  +00:59.4  [会话]  词嵌入上传完成，用时 0.35s。正在分配草稿缓存和解码缓冲区…
+22:01:33  +00:59.6  [服务端]  模型注册完成，用时 53.44s。
+22:01:33  +00:59.7  [预填充]  正在检查并恢复预填充断点…
+22:01:34  +01:00.5  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+22:01:34  +01:00.6  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+22:01:34  +01:01.0  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+22:01:35  +01:01.1  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+22:01:35  +01:01.1  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+22:01:35  +01:01.1  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+22:01:35  +01:01.2  [预填充]  已恢复预填充进度 83,968/131,072，用时 1.52s。
+22:01:35  +01:01.2  [预填充]  开始预填充，每条请求还需处理 47,104 个 token，分块上限 2,048。
+22:01:38  [预填充]  等待下一条进度 3s
+22:01:41  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.13s
+22:01:44  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+22:01:44  +01:10.9  [预填充]   65.6%  分块 [83,968, 86,016)  |  86016/131072  |  全局 1449 tok/s  ·  本块 9.70s  ·  总用时 1m08.7s
+22:01:47  [预填充]  等待下一条进度 3s
+22:01:50  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:01:53  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+22:01:54  +01:20.3  [预填充]   67.2%  分块 [86,016, 88,064)  |  88064/131072  |  全局 1582 tok/s  ·  本块 9.41s  ·  总用时 1m18.1s
+22:01:57  [预填充]  等待下一条进度 3s
+22:02:00  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+22:02:03  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+22:02:03  +01:29.8  [预填充]   68.8%  分块 [88,064, 90,112)  |  90112/131072  |  全局 1630 tok/s  ·  本块 9.45s  ·  总用时 1m27.6s
+22:02:06  [预填充]  等待下一条进度 3s
+22:02:09  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:02:12  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+22:02:13  +01:39.6  [预填充]   70.3%  分块 [90,112, 92,160)  |  92160/131072  |  全局 1639 tok/s  ·  本块 9.82s  ·  总用时 1m37.4s
+22:02:16  [预填充]  等待下一条进度 3s
+22:02:19  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+22:02:22  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+22:02:23  +01:49.2  [预填充]   71.9%  分块 [92,160, 94,208)  |  94208/131072  |  全局 1651 tok/s  ·  本块 9.65s  ·  总用时 1m47.0s
+22:02:26  [预填充]  等待下一条进度 3s
+22:02:29  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.08s
+22:02:32  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+22:02:32  +01:59.0  [预填充]   73.4%  分块 [94,208, 96,256)  |  96256/131072  |  全局 1655 tok/s  ·  本块 9.75s  ·  总用时 1m56.8s
+22:02:35  [预填充]  等待下一条进度 3s
+22:02:38  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.08s
+22:02:41  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.08s
+22:02:42  +02:09.0  [预填充]   75.0%  分块 [96,256, 98,304)  |  98304/131072  |  全局 1654 tok/s  ·  本块 9.96s  ·  总用时 2m06.8s
+22:02:45  [预填充]  等待下一条进度 3s
+22:02:48  [预填充]  等待下一条进度 6s  ·  进程 CPU +28.25s
+22:02:51  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+22:02:52  +02:19.0  [预填充]   76.6%  分块 [98,304, 100,352)  |  100352/131072  |  全局 1651 tok/s  ·  本块 10.07s  ·  总用时 2m16.8s
+22:02:55  [预填充]  等待下一条进度 3s
+22:02:58  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.03s
+22:03:01  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:03:02  +02:29.1  [预填充]   78.1%  分块 [100,352, 102,400)  |  102400/131072  |  全局 1648 tok/s  ·  本块 10.09s  ·  总用时 2m26.9s
+22:03:05  [预填充]  等待下一条进度 3s
+22:03:08  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:03:11  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+22:03:13  +02:39.3  [预填充]   79.7%  分块 [102,400, 104,448)  |  104448/131072  |  全局 1644 tok/s  ·  本块 10.17s  ·  总用时 2m37.1s
+22:03:13  +02:39.3  [预填充]  已达到时间预算，正在保存位置 104,448 的 6 个缓存池和请求状态。
+22:03:14  +02:40.2  [预填充]  已暂停并保存预填充断点 104,448/131,072，用时 0.92s。再次运行相同命令可继续。
+22:03:14  +02:40.2  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+22:03:16  +02:42.6  [会话]  服务端会话已关闭，用时 2.38s
+22:03:16  +02:42.7  [结果]  命令已结束  ·  dump  ·  2m42.7s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+22:05:44  +00:01.1  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+22:05:44  +00:01.1  [配置]  配置已读取  $OUTPUT/eval.json
+22:05:44  +00:01.1  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+22:05:44  +00:01.1  [环境]  检查源码和编译工具
+22:05:44  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+22:05:44  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+22:05:44  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+22:05:44  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+22:05:44  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+22:05:44  +00:01.4  [版本]  PTOAS           0.80          已匹配
+22:05:44  +00:01.9  [检查]  simpler 原生扩展与源码一致
+22:05:44  +00:01.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+22:05:44  +00:01.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+22:05:45  +00:02.2  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+22:05:45  +00:03.1  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+22:05:45  +00:03.1  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+22:05:46  +00:03.2  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+22:05:46  +00:03.2  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+22:05:46  +00:03.2  [服务端]  加载分词器与模型元数据，检查缓存配置…
+22:05:47  +00:04.1  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+22:05:49  +00:06.2  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+22:05:50  +00:07.4  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+22:05:50  +00:07.4  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+22:05:50  +00:07.5  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+22:05:50  +00:07.5  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+22:05:50  +00:07.5  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+22:05:50  +00:07.5  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+22:05:53  [服务端]  等待下一条进度 3s
+22:05:56  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.40s
+22:05:59  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.74s
+22:06:01  +00:18.6  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+22:06:01  +00:18.9  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+22:06:04  [会话]  等待下一条进度 3s
+22:06:07  [会话]  等待下一条进度 6s  ·  进程 CPU +0.03s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+22:06:12  +00:29.1  [会话]  服务端工作进程已就绪，用时 10.24s。
+22:06:12  +00:29.1  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+22:06:13  +00:30.2  [权重]    7.4%  EP8 目标模型共享权重  |  24.93 GiB / 337.74 GiB  |  用时 1.04s  |  24.05 GiB/s  |  剩余 13.01s
+22:06:14  +00:31.2  [权重]   15.0%  EP8 目标模型共享权重  |  50.56 GiB / 337.74 GiB  |  用时 2.04s  |  24.73 GiB/s  |  剩余 11.61s
+22:06:14  +00:31.9  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.77s  |  24.39 GiB/s  |  剩余 11.08s  |  本阶段 2.77s
+22:06:15  +00:32.6  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.46s  |  19.88 GiB/s  |  剩余 13.53s  |  本阶段 0.03s
+22:06:16  +00:33.6  [权重]   36.8%  路由专家 FP4 W1  |  124.30 GiB / 337.74 GiB  |  用时 4.46s  |  27.86 GiB/s  |  剩余 7.66s
+22:06:17  +00:34.4  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.28s  |  30.01 GiB/s  |  剩余 5.97s  |  本阶段 1.82s
+22:06:18  +00:35.4  [权重]   63.1%  路由专家 FP4 W2  |  213.20 GiB / 337.74 GiB  |  用时 6.28s  |  33.94 GiB/s  |  剩余 3.67s
+22:06:19  +00:36.3  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 7.22s  |  34.38 GiB/s  |  剩余 2.61s  |  本阶段 1.94s
+22:06:20  +00:37.3  [权重]   90.9%  路由专家 FP4 W3  |  307.10 GiB / 337.74 GiB  |  用时 8.22s  |  37.36 GiB/s  |  剩余 0.82s
+22:06:21  +00:38.3  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 9.21s  |  36.69 GiB/s  |  本阶段 1.99s
+22:06:21  +00:38.3  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 9.21s，总带宽 36.68 GiB/s。
+22:06:21  +00:38.3  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+22:06:21  +00:38.6  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+22:06:24  [Engram]  等待下一条进度 3s
+22:06:27  [Engram]  等待下一条进度 6s  ·  进程 CPU +23.89s
+22:06:30  +00:47.1  [Engram]   11.2%  完整权重  ·  engram_payload  ·  L1  |  21.12 GiB / 188.84 GiB  |  用时 1.00s  |  21.04 GiB/s  |  剩余 7.97s
+22:06:31  +00:48.1  [Engram]   23.4%  完整权重  ·  engram_payload  ·  L1  |  44.19 GiB / 188.84 GiB  |  用时 2.00s  |  22.04 GiB/s  |  剩余 6.56s
+22:06:32  +00:49.1  [Engram]   35.0%  完整权重  ·  engram_payload  ·  L1  |  66.06 GiB / 188.84 GiB  |  用时 3.01s  |  21.96 GiB/s  |  剩余 5.59s
+22:06:33  +00:50.1  [Engram]   47.4%  完整权重  ·  engram_payload  ·  L1  |  89.52 GiB / 188.84 GiB  |  用时 4.01s  |  22.32 GiB/s  |  剩余 4.45s
+22:06:34  +00:51.1  [Engram]   60.6%  完整权重  ·  engram_payload  ·  L14  |  114.49 GiB / 188.84 GiB  |  用时 5.01s  |  22.85 GiB/s  |  剩余 3.25s
+22:06:35  +00:52.1  [Engram]   72.8%  完整权重  ·  engram_payload  ·  L14  |  137.56 GiB / 188.84 GiB  |  用时 6.01s  |  22.88 GiB/s  |  剩余 2.24s
+22:06:36  +00:53.1  [Engram]   85.9%  完整权重  ·  engram_payload  ·  L14  |  162.13 GiB / 188.84 GiB  |  用时 7.02s  |  23.10 GiB/s  |  剩余 1.16s
+22:06:37  +00:54.1  [Engram]   95.2%  完整权重  ·  engram_payload  ·  L14  |  179.70 GiB / 188.84 GiB  |  用时 8.03s  |  22.39 GiB/s  |  剩余 0.41s
+22:06:37  +00:54.6  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 8.52s  |  21.49 GiB/s  |  剩余 0.27s
+22:06:38  +00:55.2  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 9.07s  |  20.81 GiB/s
+22:06:38  +00:55.2  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 9.08s，总带宽 20.79 GiB/s。
+22:06:38  +00:55.2  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+22:06:38  +00:56.0  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.76s，总带宽 16.07 GiB/s。
+22:06:38  +00:56.0  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+22:06:39  +00:56.4  [会话]  词嵌入上传完成，用时 0.37s。正在分配草稿缓存和解码缓冲区…
+22:06:39  +00:56.6  [服务端]  模型注册完成，用时 50.43s。
+22:06:39  +00:56.7  [预填充]  正在检查并恢复预填充断点…
+22:06:40  +00:57.7  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+22:06:40  +00:57.8  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+22:06:41  +00:58.2  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+22:06:41  +00:58.3  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+22:06:41  +00:58.3  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+22:06:41  +00:58.3  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+22:06:41  +00:58.4  [预填充]  已恢复预填充进度 104,448/131,072，用时 1.70s。
+22:06:41  +00:58.4  [预填充]  开始预填充，每条请求还需处理 26,624 个 token，分块上限 2,048。
+22:06:44  [预填充]  等待下一条进度 3s
+22:06:47  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:06:50  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:06:51  +01:08.5  [预填充]   81.2%  分块 [104,448, 106,496)  |  106496/131072  |  全局 1380 tok/s  ·  本块 10.10s  ·  总用时 1m06.3s
+22:06:54  [预填充]  等待下一条进度 3s
+22:06:57  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:07:00  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.10s
+22:07:01  +01:18.1  [预填充]   82.8%  分块 [106,496, 108,544)  |  108544/131072  |  全局 1523 tok/s  ·  本块 9.64s  ·  总用时 1m15.9s
+22:07:04  [预填充]  等待下一条进度 3s
+22:07:07  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+22:07:10  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+22:07:10  +01:28.0  [预填充]   84.4%  分块 [108,544, 110,592)  |  110592/131072  |  全局 1564 tok/s  ·  本块 9.92s  ·  总用时 1m25.8s
+22:07:13  [预填充]  等待下一条进度 3s
+22:07:16  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.04s
+22:07:19  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.14s
+22:07:21  +01:38.1  [预填充]   85.9%  分块 [110,592, 112,640)  |  112640/131072  |  全局 1580 tok/s  ·  本块 10.04s  ·  总用时 1m35.9s
+22:07:24  [预填充]  等待下一条进度 3s
+22:07:27  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.12s
+22:07:30  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:07:30  +01:48.0  [预填充]   87.5%  分块 [112,640, 114,688)  |  114688/131072  |  全局 1593 tok/s  ·  本块 9.94s  ·  总用时 1m45.8s
+22:07:33  [预填充]  等待下一条进度 3s
+22:07:36  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.09s
+22:07:39  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:07:40  +01:58.0  [预填充]   89.1%  分块 [114,688, 116,736)  |  116736/131072  |  全局 1600 tok/s  ·  本块 10.01s  ·  总用时 1m55.8s
+22:07:43  [预填充]  等待下一条进度 3s
+22:07:46  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.10s
+22:07:49  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+22:07:51  +02:08.2  [预填充]   90.6%  分块 [116,736, 118,784)  |  118784/131072  |  全局 1601 tok/s  ·  本块 10.18s  ·  总用时 2m06.0s
+22:07:54  [预填充]  等待下一条进度 3s
+22:07:57  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:08:00  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:08:01  +02:18.3  [预填充]   92.2%  分块 [118,784, 120,832)  |  120832/131072  |  全局 1604 tok/s  ·  本块 10.12s  ·  总用时 2m16.2s
+22:08:04  [预填充]  等待下一条进度 3s
+22:08:07  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:08:10  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.09s
+22:08:11  +02:28.5  [预填充]   93.8%  分块 [120,832, 122,880)  |  122880/131072  |  全局 1605 tok/s  ·  本块 10.13s  ·  总用时 2m26.3s
+22:08:11  +02:28.5  [预填充]  已达到时间预算，正在保存位置 122,880 的 6 个缓存池和请求状态。
+22:08:12  +02:29.4  [预填充]  已暂停并保存预填充断点 122,880/131,072，用时 0.96s。再次运行相同命令可继续。
+22:08:12  +02:29.4  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+22:08:14  +02:31.8  [会话]  服务端会话已关闭，用时 2.40s
+22:08:14  +02:31.9  [结果]  命令已结束  ·  dump  ·  2m31.9s
+终端日志已保存  main/prefill-zh.log
+记录本次运行  main/prefill-zh.log
+────────────────────────────────────────────────────────────────────────────────────────
+22:13:15  +00:01.2  [阶段]  DeepSeek V4.1 Flash  ·  DSpark
+  任务   dump
+  语言   中文
+  显示   详细进度 · 逐行输出
+────────────────────────────────────────────────────────────────────────────────────────
+22:13:15  +00:01.2  [配置]  配置已读取  $OUTPUT/eval.json
+22:13:15  +00:01.2  [环境]  Python 3.11.6  ·  PyTorch 2.7.1+cpu  ·  aarch64
+22:13:15  +00:01.2  [环境]  检查源码和编译工具
+22:13:15  +00:01.4  [版本]  pypto-lib       2ad8c30d3b76  已匹配
+22:13:15  +00:01.4  [版本]  pypto           0fe61b9c6c04  已匹配
+22:13:15  +00:01.4  [版本]  simpler         6fd84a3e4271  已匹配
+22:13:15  +00:01.4  [版本]  pypto-serving   e4173a7bc00d  已匹配
+22:13:15  +00:01.4  [版本]  pto-isa         b226bae3f490  已匹配
+22:13:15  +00:01.4  [版本]  PTOAS           0.80          已匹配
+22:13:16  +00:01.9  [检查]  simpler 原生扩展与源码一致
+22:13:16  +00:01.9  [版本]  PyPTO 记录的 runtime 为 ceb99e6a1b48，本次使用独立锁定的 simpler 6fd84a3e4271。
+22:13:16  +00:01.9  [环境]  已设置源码搜索路径  ·  工作目录 $OUTPUT
+22:13:16  +00:02.3  [Engram]  核验 checkpoint 并生成 device-full 哈希表…
+────────────────────────────────────────────────────────────────────────────────────────
+22:13:17  +00:03.1  [阶段]  pypto-serving 推理中间快照与参考轨迹
+  并行配置          EP8  ·  EPLB 关闭  ·  LM-Head TP=8  ·  设备 [0, 1, 2, 3, 4, 5, 6, 7]
+  Engram            device-full
+  预填充容量 / 卡   4096
+  上下文            输入 131,072 个 token，最大长度 131,584，共 8 个请求，每卡 1 个
+  执行计划          预填充分块 2,048，预热 2 步，验证 40 步，断点续跑开启
+  输出目录          $OUTPUT/snapshots/full_128k_r1
+────────────────────────────────────────────────────────────────────────────────────────
+22:13:17  +00:03.1  [服务端]  核对 PyPTO、服务端源码及编译配置，检查预编译程序…
+22:13:17  +00:03.3  [权重]  正在核验共享主干和 EP8 专家权重来源并建立只读内存映射…
+22:13:17  +00:03.3  [权重]  已映射 EP8 预打包权重（MAP_SHARED DMA）  ·  $OUTPUT/prepacked
+22:13:17  +00:03.3  [服务端]  加载分词器与模型元数据，检查缓存配置…
+22:13:18  +00:04.2  [服务端]  正在生成 8 条输入，每条 131,072 个 token。
+22:13:20  +00:06.3  [服务端]  正在注册 deepseek-v41-flash，加载程序、权重与缓存…
+22:13:21  +00:07.5  [服务端]  复用服务端预编译程序 v41_decode_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_decode_fwd_dspark/compiled
+22:13:21  +00:07.5  [服务端]  v41_decode_fwd_dspark 已加载，绑定 144 个参数，用时 0.00s。
+22:13:21  +00:07.6  [服务端]  复用服务端预编译程序 v41_prefill_fwd_dspark  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_prefill_fwd_dspark/compiled
+22:13:21  +00:07.6  [服务端]  v41_prefill_fwd_dspark 已加载，绑定 100 个参数，用时 0.00s。
+22:13:21  +00:07.6  [服务端]  复用服务端预编译程序 v41_generation_head  ·  $OUTPUT/serving_prebuilt/device-full_tp8/v41_generation_head/compiled
+22:13:21  +00:07.6  [服务端]  v41_generation_head 已加载，绑定 12 个参数，用时 0.00s。
+22:13:24  [服务端]  等待下一条进度 3s
+22:13:27  [服务端]  等待下一条进度 6s  ·  进程 CPU +4.32s
+22:13:30  [服务端]  等待下一条进度 9s  ·  进程 CPU +4.65s
+22:13:33  +00:18.8  [Engram]  服务端词表、乘数、素数和偏移已核对，完整表共 384,016,688 行（含对齐）。
+22:13:33  +00:19.1  [会话]  正在启动服务端分布式工作进程，绑定 11 个预打包权重文件…
+$SUITE/scripts/v41_dspark_eval/serving_dump.py:645: RuntimeWarning: DistributedWorker: 11 of 189 inherited_host_tensors cannot be verified as cross-process visible (torch.is_shared() is False, which is inconclusive for external MAP_SHARED mappings). Naming them relies on the caller's guarantee; a MAP_PRIVATE backing yields stale or incorrect data.
+  worker = base_wf(programs, run_config, extra + tuple(inherited), **wk)
+22:13:36  [会话]  等待下一条进度 3s
+22:13:39  [会话]  等待下一条进度 6s  ·  进程 CPU +0.04s
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+22:13:43  +00:29.4  [会话]  服务端工作进程已就绪，用时 10.39s。
+22:13:43  +00:29.4  [权重]  通过 MAP_SHARED DMA 向 8 张 A5 上传 EP8 目标模型权重，每卡 42.22 GiB，合计 337.74 GiB。
+22:13:44  +00:30.5  [权重]    7.2%  EP8 目标模型共享权重  |  24.31 GiB / 337.74 GiB  |  用时 1.05s  |  23.16 GiB/s  |  剩余 13.54s
+22:13:45  +00:31.5  [权重]   13.9%  EP8 目标模型共享权重  |  46.82 GiB / 337.74 GiB  |  用时 2.06s  |  22.74 GiB/s  |  剩余 12.79s
+22:13:46  +00:32.4  [权重]   20.0%  [1/2] 目标模型共享权重（38 个张量）  |  67.63 GiB / 337.74 GiB  |  用时 2.97s  |  22.80 GiB/s  |  剩余 11.85s  |  本阶段 2.97s
+22:13:47  +00:33.1  [权重]   20.4%  [2/2] EP8 门控与偏置（8 卡并行）  |  68.80 GiB / 337.74 GiB  |  用时 3.65s  |  18.86 GiB/s  |  剩余 14.26s  |  本阶段 0.03s
+22:13:48  +00:34.1  [权重]   38.1%  路由专家 FP4 W1  |  128.55 GiB / 337.74 GiB  |  用时 4.65s  |  27.66 GiB/s  |  剩余 7.56s
+22:13:49  +00:34.8  [权重]   46.9%  [2/2] EP8 路由专家 FP4 W1（8 卡并行）  |  158.45 GiB / 337.74 GiB  |  用时 5.34s  |  29.69 GiB/s  |  剩余 6.04s  |  本阶段 1.69s
+22:13:50  +00:35.8  [权重]   64.5%  路由专家 FP4 W2  |  217.70 GiB / 337.74 GiB  |  用时 6.34s  |  34.34 GiB/s  |  剩余 3.50s
+22:13:50  +00:36.6  [权重]   73.5%  [2/2] EP8 路由专家 FP4 W2（8 卡并行）  |  248.10 GiB / 337.74 GiB  |  用时 7.17s  |  34.60 GiB/s  |  剩余 2.59s  |  本阶段 1.83s
+22:13:51  +00:37.6  [权重]   91.0%  路由专家 FP4 W3  |  307.35 GiB / 337.74 GiB  |  用时 8.17s  |  37.62 GiB/s  |  剩余 0.81s
+22:13:52  +00:38.6  [权重]   99.8%  路由专家 FP4 W3  |  337.04 GiB / 337.74 GiB  |  用时 9.18s  |  36.73 GiB/s  |  剩余 0.02s
+22:13:53  +00:38.8  [权重]  100.0%  [2/2] EP8 路由专家 FP4 W3（8 卡并行）  |  337.74 GiB / 337.74 GiB  |  用时 9.33s  |  36.22 GiB/s  |  本阶段 2.15s
+22:13:53  +00:38.8  [权重]  已上传 46 个 EP8 目标模型张量，每卡 42.22 GiB，用时 9.33s，总带宽 36.22 GiB/s。
+22:13:53  +00:38.8  [权重]  开始装载输出层与 Engram 参数，随后分配 KV 缓存。
+22:13:53  +00:39.0  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+22:13:56  [Engram]  等待下一条进度 3s
+22:13:59  [Engram]  等待下一条进度 6s  ·  进程 CPU +24.13s
+22:14:01  +00:47.5  [Engram]   11.4%  完整权重  ·  engram_payload  ·  L1  |  21.50 GiB / 188.84 GiB  |  用时 1.00s  |  21.41 GiB/s  |  剩余 7.81s
+22:14:02  +00:48.5  [Engram]   23.3%  完整权重  ·  engram_payload  ·  L1  |  44.06 GiB / 188.84 GiB  |  用时 2.01s  |  21.97 GiB/s  |  剩余 6.59s
+22:14:03  +00:49.5  [Engram]   35.7%  完整权重  ·  engram_payload  ·  L1  |  67.50 GiB / 188.84 GiB  |  用时 3.01s  |  22.46 GiB/s  |  剩余 5.40s
+22:14:04  +00:50.5  [Engram]   48.5%  完整权重  ·  engram_payload  ·  L1  |  91.53 GiB / 188.84 GiB  |  用时 4.01s  |  22.85 GiB/s  |  剩余 4.26s
+22:14:05  +00:51.5  [Engram]   61.8%  完整权重  ·  engram_payload  ·  L14  |  116.74 GiB / 188.84 GiB  |  用时 5.01s  |  23.31 GiB/s  |  剩余 3.09s
+22:14:06  +00:52.5  [Engram]   75.4%  完整权重  ·  engram_payload  ·  L14  |  142.43 GiB / 188.84 GiB  |  用时 6.01s  |  23.69 GiB/s  |  剩余 1.96s
+22:14:07  +00:53.5  [Engram]   88.5%  完整权重  ·  engram_payload  ·  L14  |  167.13 GiB / 188.84 GiB  |  用时 7.01s  |  23.84 GiB/s  |  剩余 0.91s
+22:14:08  +00:54.5  [Engram]   96.3%  完整权重  ·  engram_payload  ·  L14  |  181.85 GiB / 188.84 GiB  |  用时 8.02s  |  22.68 GiB/s  |  剩余 0.31s
+22:14:09  +00:54.9  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 8.44s  |  21.71 GiB/s  |  剩余 0.26s
+22:14:09  +00:55.4  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 8.95s  |  21.11 GiB/s
+22:14:09  +00:55.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 8.95s，总带宽 21.09 GiB/s。
+22:14:09  +00:55.5  [权重]  开始上传 DSpark 草稿模型与 Markov 权重，共 12.23 GiB。
+22:14:10  +00:56.3  [权重]  DSpark 草稿模型权重上传完成，每卡 1.53 GiB，用时 0.76s，总带宽 16.17 GiB/s。
+22:14:10  +00:56.3  [权重]  正在向 8 张卡上传词嵌入，每卡 1.23 GiB。
+22:14:11  +00:56.7  [会话]  词嵌入上传完成，用时 0.38s。正在分配草稿缓存和解码缓冲区…
+22:14:11  +00:56.9  [服务端]  模型注册完成，用时 50.60s。
+22:14:11  +00:57.0  [预填充]  正在检查并恢复预填充断点…
+22:14:12  +00:58.2  [KV 缓存]  恢复预填充断点 [1/6]  ·  window_cache_pool
+22:14:12  +00:58.3  [KV 缓存]  恢复预填充断点 [2/6]  ·  compressed_cache_pool
+22:14:13  +00:58.7  [KV 缓存]  恢复预填充断点 [3/6]  ·  index_cache_pool
+22:14:13  +00:58.7  [KV 缓存]  恢复预填充断点 [4/6]  ·  index_cache_scale_pool
+22:14:13  +00:58.8  [KV 缓存]  恢复预填充断点 [5/6]  ·  state_cache_pool
+22:14:13  +00:58.8  [KV 缓存]  恢复预填充断点 [6/6]  ·  draft_window_cache
+22:14:13  +00:58.8  [预填充]  已恢复预填充进度 122,880/131,072，用时 1.86s。
+22:14:13  +00:58.8  [预填充]  开始预填充，每条请求还需处理 8,192 个 token，分块上限 2,048。
+22:14:16  [预填充]  等待下一条进度 3s
+22:14:19  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:14:22  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.12s
+22:14:23  +01:08.9  [预填充]   95.3%  分块 [122,880, 124,928)  |  124928/131072  |  全局 1363 tok/s  ·  本块 10.08s  ·  总用时 1m06.7s
+22:14:26  [预填充]  等待下一条进度 3s
+22:14:29  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.11s
+22:14:32  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.14s
+22:14:32  +01:18.5  [预填充]   96.9%  分块 [124,928, 126,976)  |  126976/131072  |  全局 1513 tok/s  ·  本块 9.63s  ·  总用时 1m16.3s
+22:14:35  [预填充]  等待下一条进度 3s
+22:14:38  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+22:14:41  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.04s
+22:14:42  +01:28.4  [预填充]   98.4%  分块 [126,976, 129,024)  |  129024/131072  |  全局 1560 tok/s  ·  本块 9.86s  ·  总用时 1m26.2s
+22:14:45  [预填充]  等待下一条进度 3s
+22:14:48  [预填充]  等待下一条进度 6s  ·  进程 CPU +27.14s
+22:14:51  [预填充]  等待下一条进度 9s  ·  进程 CPU +27.13s
+22:14:54  [预填充]  等待下一条进度 12s  ·  进程 CPU +27.09s
+22:14:55  +01:41.2  [预填充]  100.0%  分块 [129,024, 131,072)  |  131072/131072  |  全局 1478 tok/s  ·  本块 12.82s  ·  总用时 1m39.0s
+22:14:55  +01:41.2  [预填充]  正在初始化解码请求槽位与锚点…
+22:14:55  +01:41.2  [预填充]  预填充完成，共 8 个请求，每个请求 131,072 个 token，本次用时 44.34s。
+22:14:56  +01:42.3  [预热]  解码预热完成 1/2，首个序列长度为 131,077。
+22:14:56  +01:42.3  [预热]  解码预热完成 2/2，首个序列长度为 131,080。
+22:14:56  +01:42.3  [KV 缓存]  开始保存 6 个 KV 缓存池与 DSpark 状态，按块压缩并写入 CRC32。
+22:14:56  +01:42.4  [KV 缓存]  [1/6] 已保存 window_cache_pool  |  形状 [8, 160, 128, 1, 528]  |  原始 0.08 GiB，LZ4 压缩后 0.04 GiB（2.00 倍），用时 0.06s。
+22:14:57  +01:42.8  [KV 缓存]  [2/6] 已保存 compressed_cache_pool  |  形状 [8, 5145, 64, 1, 288]  |  原始 0.71 GiB，LZ4 压缩后 0.70 GiB（1.01 倍），用时 0.36s。
+22:14:57  +01:42.9  [KV 缓存]  [3/6] 已保存 index_cache_pool  |  形状 [8, 5145, 64, 1, 64]  |  原始 0.16 GiB，LZ4 压缩后 0.15 GiB（1.08 倍），用时 0.11s。
+22:14:57  +01:42.9  [KV 缓存]  [4/6] 已保存 index_cache_scale_pool  |  形状 [8, 5145, 64, 1, 4]  |  原始 0.01 GiB，LZ4 压缩后 0.00 GiB（2.95 倍），用时 0.02s。
+22:14:57  +01:42.9  [KV 缓存]  [5/6] 已保存 state_cache_pool  |  形状 [8, 6, 8, 1024]  |  原始 0.00 GiB，LZ4 压缩后 0.00 GiB（1.98 倍），用时 0.01s。
+22:14:57  +01:42.9  [KV 缓存]  [6/6] 已保存 draft_window_cache  |  形状 [8, 3, 48, 128, 1, 528]  |  原始 0.07 GiB，LZ4 压缩后 0.00 GiB（39.06 倍），用时 0.03s。
+22:14:57  +01:43.0  [KV 缓存]  快照已保存至 $OUTPUT/snapshots/full_128k_r1/_snapshot_next  |  原始 1.03 GiB，压缩后 0.89 GiB（1.15 倍），用时 0.64s。
+22:14:57  +01:43.0  [参考轨迹]  开始记录 40 步自然解码，包含首步隐藏状态和各步 MTP 数据。
+22:14:57  +01:43.1  [参考轨迹]    2.5%  记录参考解码输出  |  1/40  |  用时 0.14s  |  剩余 5.60s  |  平均接受 2.25，首序列长度 131,081
+22:14:57  +01:43.5  [参考轨迹]   10.0%  记录参考解码输出  |  4/40  |  用时 0.52s  |  剩余 4.69s  |  平均接受 2.25，首序列长度 131,091
+22:14:58  +01:44.1  [参考轨迹]   20.0%  记录参考解码输出  |  8/40  |  用时 1.14s  |  剩余 4.55s  |  平均接受 2.38，首序列长度 131,101
+22:14:58  +01:44.6  [参考轨迹]   30.0%  记录参考解码输出  |  12/40  |  用时 1.62s  |  剩余 3.79s  |  平均接受 1.75，首序列长度 131,109
+22:14:59  +01:45.2  [参考轨迹]   40.0%  记录参考解码输出  |  16/40  |  用时 2.24s  |  剩余 3.36s  |  平均接受 2.38，首序列长度 131,117
+22:15:00  +01:45.7  [参考轨迹]   50.0%  记录参考解码输出  |  20/40  |  用时 2.72s  |  剩余 2.72s  |  平均接受 2.12，首序列长度 131,125
+22:15:00  +01:46.3  [参考轨迹]   60.0%  记录参考解码输出  |  24/40  |  用时 3.33s  |  剩余 2.22s  |  平均接受 2.25，首序列长度 131,134
+22:15:01  +01:46.8  [参考轨迹]   70.0%  记录参考解码输出  |  28/40  |  用时 3.83s  |  剩余 1.64s  |  平均接受 1.88，首序列长度 131,143
+22:15:01  +01:47.4  [参考轨迹]   80.0%  记录参考解码输出  |  32/40  |  用时 4.43s  |  剩余 1.11s  |  平均接受 3.12，首序列长度 131,152
+22:15:02  +01:47.9  [参考轨迹]   90.0%  记录参考解码输出  |  36/40  |  用时 4.92s  |  剩余 0.55s  |  平均接受 2.50，首序列长度 131,160
+22:15:02  +01:48.5  [参考轨迹]  100.0%  记录参考解码输出  |  40/40  |  用时 5.53s  |  平均接受 2.75，首序列长度 131,168
+22:15:02  +01:48.5  [参考轨迹]  已记录 40 步，正在写入参考轨迹并发布快照。
+22:15:02  +01:48.6  [服务端]  快照和参考轨迹已保存至 $OUTPUT/snapshots/full_128k_r1  |  共 40 步，自然接受率 2.319 token/步，总用时 1m46.4s。
+22:15:02  +01:48.6  [会话]  释放服务端权重、缓存和通信域，关闭工作进程…
+22:15:05  +01:50.6  [会话]  服务端会话已关闭，用时 2.03s
+22:15:05  +01:50.7  [结果]  命令已结束  ·  dump  ·  1m50.7s
+终端日志已保存  main/prefill-zh.log

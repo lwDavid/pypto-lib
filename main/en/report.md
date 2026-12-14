@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-14T14:54:58+08:00 · 2026-12-14T06:54:58+00:00 UTC
+2026-12-14T22:28:54+08:00 · 2026-12-14T14:28:54+00:00 UTC
 
 ## Results at a glance
 
@@ -21,9 +21,9 @@ A dash indicates an unrecorded or inapplicable value.
 | Prompt tokens | 131072 |
 | Sequence lengths at capture | 131080, 131081, 131078, 131081, 131079, 131077, 131081, 131079 |
 | Requests per card / total | 1, 8 |
-| KV snapshot | $CAPTURE_DIR/snapshots/full_128k_r1 |
-| Snapshot ID | 0b2922a16d6f45c7917af73fd5bd7452 |
-| Verification time | 1m02.0s |
+| KV snapshot | $OUTPUT/snapshots/full_128k_r1 |
+| Snapshot ID | e8f4b5e385b440aca4f09736d7dd3c4b |
+| Verification time | 2m13.9s |
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -85,7 +85,7 @@ Confidence error limit 1.00e-04
 
 | EP | Routing | EPLB | Max replicas | Source requests/card | Snapshot ID | KV source |
 |---|---|---|---|---|---|---|
-| EP64 equivalent | Forced balance | Off | — | 1 | 0b2922a16d6f45c7917af73fd5bd7452 | $CAPTURE_DIR/snapshots/full_128k_r1 |
+| EP64 equivalent | Forced balance | On | 8 | 1 | e8f4b5e385b440aca4f09736d7dd3c4b | $OUTPUT/snapshots/full_128k_r1 |
 
 | Setting | Configuration |
 |---|---|
@@ -108,7 +108,7 @@ B counts requests per physical card. GB = 8 × B. Equivalent EP adjusts local ex
 
 | EP | Target experts | Target slots/card | Draft experts | Draft slots/card | B/card | Global batches |
 |---|---:|---:|---:|---:|---:|---:|
-| EP64 equivalent | 48 | 6 | 16 | 2 | 8, 16, 32, 64, 128, 256 | 64, 128, 256, 512, 1024, 2048 |
+| EP64 equivalent | 48 | 7 | 16 | 3 | 8, 16, 32, 64, 128, 256 | 64, 128, 256, 512, 1024, 2048 |
 
 One decode call processes the entire batch per step. Verification covers every active request's width and accepted count on every round, and its final decode position after timing.
 
@@ -116,12 +116,12 @@ One decode call processes the entire batch per step. Verification covers every a
 
 | EP | B/card | GB | Routing | EPLB | Measured acceptance | AICore wall (ms) | Device wall (ms) | Primary TPOT (ms) | Fastest TPOT (ms) | DPS/card (tok/s) |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| EP64 equivalent | 8 | 64 | Forced balance | Off | 3.50000 | 8.6461 | 8.6872 | 2.4703 | 2.4394 | 3,238.45 |
-| EP64 equivalent | 16 | 128 | Forced balance | Off | 3.50000 | 9.7606 | 9.8008 | 2.7887 | 2.7701 | 5,737.35 |
-| EP64 equivalent | 32 | 256 | Forced balance | Off | 3.50000 | 13.6530 | 13.6955 | 3.9009 | 3.8617 | 8,203.33 |
-| EP64 equivalent | 64 | 512 | Forced balance | Off | 3.50000 | 22.5781 | 22.6221 | 6.4509 | 6.4325 | 9,921.12 |
-| EP64 equivalent | 128 | 1024 | Forced balance | Off | 3.50000 | 41.7386 | 41.7820 | 11.9253 | 11.9026 | 10,733.47 |
-| EP64 equivalent | 256 | 2048 | Forced balance | Off | 3.50000 | 78.6571 | 78.6973 | 22.4735 | 22.4386 | 11,391.22 |
+| EP64 equivalent | 8 | 64 | Forced balance | On | 3.50000 | 8.8996 | 8.9420 | 2.5427 | 2.4985 | 3,146.21 |
+| EP64 equivalent | 16 | 128 | Forced balance | On | 3.50000 | 10.0359 | 10.0728 | 2.8674 | 2.8331 | 5,579.97 |
+| EP64 equivalent | 32 | 256 | Forced balance | On | 3.50000 | 13.7010 | 13.7384 | 3.9146 | 3.8900 | 8,174.59 |
+| EP64 equivalent | 64 | 512 | Forced balance | On | 3.50000 | 22.6067 | 22.6436 | 6.4591 | 6.4291 | 9,908.57 |
+| EP64 equivalent | 128 | 1024 | Forced balance | On | 3.50000 | 41.2306 | 41.2677 | 11.7802 | 11.7611 | 10,865.72 |
+| EP64 equivalent | 256 | 2048 | Forced balance | On | 3.50000 | 79.2904 | 79.3308 | 22.6544 | 22.5167 | 11,300.23 |
 
 ### Decode and verification
 
@@ -138,35 +138,35 @@ One decode call processes the entire batch per step. Verification covers every a
 
 | EP | B/card | GB | Timing source | Fastest | Slowest | Collective | Launch skew |
 |---|---|---|---|---:|---:|---:|---:|
-| EP64 equivalent | 8 | 64 | aicore_wall_us | 8.538 | 8.646 | 8.646 | 0.142 |
-| EP64 equivalent | 16 | 128 | aicore_wall_us | 9.695 | 9.761 | 9.767 | 0.154 |
-| EP64 equivalent | 32 | 256 | aicore_wall_us | 13.516 | 13.653 | 13.653 | 0.211 |
-| EP64 equivalent | 64 | 512 | aicore_wall_us | 22.514 | 22.578 | 22.581 | 0.182 |
-| EP64 equivalent | 128 | 1024 | aicore_wall_us | 41.659 | 41.739 | 41.739 | 0.154 |
-| EP64 equivalent | 256 | 2048 | aicore_wall_us | 78.535 | 78.657 | 78.680 | 0.257 |
+| EP64 equivalent | 8 | 64 | aicore_wall_us | 8.745 | 8.900 | 8.910 | 0.140 |
+| EP64 equivalent | 16 | 128 | aicore_wall_us | 9.916 | 10.036 | 10.039 | 0.167 |
+| EP64 equivalent | 32 | 256 | aicore_wall_us | 13.615 | 13.701 | 13.711 | 0.169 |
+| EP64 equivalent | 64 | 512 | aicore_wall_us | 22.502 | 22.607 | 22.607 | 0.221 |
+| EP64 equivalent | 128 | 1024 | aicore_wall_us | 41.164 | 41.231 | 41.240 | 0.198 |
+| EP64 equivalent | 256 | 2048 | aicore_wall_us | 78.808 | 79.290 | 79.290 | 0.158 |
 
 ### Median step latency by rank (ms)
 
 | EP | B/card | GB | R0 | R1 | R2 | R3 | R4 | R5 | R6 | R7 | Spread | Collective min / mean / max |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP64 equivalent | 8 | 64 | 8.576 | 8.646 | 8.616 | 8.614 | 8.611 | 8.610 | 8.610 | 8.538 | 0.108 | 8.627 / 8.650 / 8.690 |
-| EP64 equivalent | 16 | 128 | 9.760 | 9.748 | 9.747 | 9.761 | 9.746 | 9.708 | 9.724 | 9.695 | 0.065 | 9.753 / 9.773 / 9.800 |
-| EP64 equivalent | 32 | 256 | 13.653 | 13.619 | 13.637 | 13.599 | 13.611 | 13.585 | 13.516 | 13.560 | 0.137 | 13.612 / 13.649 / 13.685 |
-| EP64 equivalent | 64 | 512 | 22.578 | 22.578 | 22.531 | 22.544 | 22.547 | 22.520 | 22.514 | 22.535 | 0.064 | 22.533 / 22.577 / 22.608 |
-| EP64 equivalent | 128 | 1024 | 41.722 | 41.673 | 41.689 | 41.739 | 41.702 | 41.710 | 41.659 | 41.687 | 0.080 | 41.534 / 41.710 / 41.764 |
-| EP64 equivalent | 256 | 2048 | 78.657 | 78.641 | 78.637 | 78.614 | 78.601 | 78.535 | 78.561 | 78.650 | 0.122 | 78.338 / 78.656 / 78.897 |
+| EP64 equivalent | 8 | 64 | 8.831 | 8.874 | 8.900 | 8.896 | 8.745 | 8.784 | 8.767 | 8.866 | 0.155 | 8.895 / 8.920 / 8.974 |
+| EP64 equivalent | 16 | 128 | 10.026 | 9.969 | 10.023 | 10.036 | 9.972 | 9.916 | 9.944 | 9.996 | 0.120 | 10.020 / 10.049 / 10.101 |
+| EP64 equivalent | 32 | 256 | 13.664 | 13.665 | 13.701 | 13.676 | 13.668 | 13.659 | 13.651 | 13.615 | 0.086 | 13.662 / 13.724 / 13.822 |
+| EP64 equivalent | 64 | 512 | 22.607 | 22.502 | 22.525 | 22.575 | 22.567 | 22.533 | 22.530 | 22.542 | 0.105 | 22.570 / 22.607 / 22.637 |
+| EP64 equivalent | 128 | 1024 | 41.231 | 41.177 | 41.213 | 41.164 | 41.217 | 41.195 | 41.176 | 41.174 | 0.067 | 41.183 / 41.238 / 41.288 |
+| EP64 equivalent | 256 | 2048 | 78.988 | 78.894 | 79.158 | 78.954 | 78.870 | 78.957 | 78.808 | 79.290 | 0.482 | 77.664 / 79.302 / 80.708 |
 
 ## Data loading and HBM per card
 
 | Case | Transfer | Weights/time | Total GiB/s | Engram/time | KV/time | KV mode | CRC32 | Resident tensors | Ring heap |
 |---|---|---|---|---|---|---|---|---|---|
-| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 14.12s | 24.61 | 23.60 GiB / 10.68s | 0.13 GiB / 2.88s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
-| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.23 GiB / 6.75s | 16.86 | 23.60 GiB / 13.57s | 0.94 GiB / 2.87s | real_snapshot_expanded | Verified | 38.87 GiB | 2.00 GiB |
-| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.23 GiB / 7.05s | 16.14 | 23.60 GiB / 11.39s | 1.88 GiB / 2.82s | real_snapshot_expanded | Verified | 39.81 GiB | 2.00 GiB |
-| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.23 GiB / 6.46s | 17.62 | 23.60 GiB / 10.50s | 3.76 GiB / 2.07s | real_snapshot_expanded | Verified | 41.70 GiB | 4.00 GiB |
-| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.23 GiB / 6.33s | 17.99 | 23.60 GiB / 10.97s | 7.51 GiB / 3.55s | real_snapshot_expanded | Verified | 45.46 GiB | 8.00 GiB |
-| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.23 GiB / 6.75s | 16.87 | 23.60 GiB / 10.99s | 15.01 GiB / 8.81s | real_snapshot_expanded | Verified | 52.98 GiB | 16.00 GiB |
-| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.23 GiB / 6.44s | 17.67 | 23.60 GiB / 11.14s | 30.03 GiB / 15.38s | real_snapshot_expanded | Verified | 68.04 GiB | 16.00 GiB |
+| Accuracy | MAP_SHARED-DMA | 43.43 GiB / 1m42.2s | 3.40 | 23.60 GiB / 12.58s | 0.13 GiB / 0.71s | real_snapshot_exact | Verified | 67.27 GiB | 2.00 GiB |
+| EP64 equivalent · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 5.12s | 23.41 | 23.60 GiB / 14.05s | 0.94 GiB / 0.81s | real_snapshot_expanded | Verified | 39.63 GiB | 2.00 GiB |
+| EP64 equivalent · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 5.92s | 20.26 | 23.60 GiB / 10.82s | 1.88 GiB / 1.08s | real_snapshot_expanded | Verified | 40.57 GiB | 2.00 GiB |
+| EP64 equivalent · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 5.82s | 20.60 | 23.60 GiB / 21.88s | 3.76 GiB / 2.09s | real_snapshot_expanded | Verified | 42.45 GiB | 4.00 GiB |
+| EP64 equivalent · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.05s | 19.80 | 23.60 GiB / 15.33s | 7.51 GiB / 4.13s | real_snapshot_expanded | Verified | 46.21 GiB | 8.00 GiB |
+| EP64 equivalent · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 5.83s | 20.55 | 23.60 GiB / 10.51s | 15.01 GiB / 7.15s | real_snapshot_expanded | Verified | 53.74 GiB | 16.00 GiB |
+| EP64 equivalent · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 5.89s | 20.34 | 23.60 GiB / 9.94s | 30.03 GiB / 16.40s | real_snapshot_expanded | Verified | 68.79 GiB | 16.00 GiB |
 
 ## Metric definitions
 
@@ -182,18 +182,17 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 
 ## Measurement environments
 
-8 × Ascend A5 with 96 GiB HBM per card. Measurement script `b437df91`, report script `8b4af976`.
-
-This run measures equivalent EP64 performance only. Enable native EP8 performance with `--ep-mode 8` or `--ep-mode 8,64`. Accuracy and chat always use native EP8.
-
 - Accuracy · devices 0,1,2,3,4,5,6,7
 - Performance · EP64 · devices 0,1,2,3,4,5,6,7 · GB 64, 128, 256, 512, 1024, 2048
-- [Measurement log](../run-zh.log)
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
+- Measurement log main/run-zh.log
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | b437df91c50e0e6c7162f2bc1fc4b578533bfaa3 | — | lwDavid/test-scripts | No | $SUITE |
-| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | abca55aa8e2334a9c7c8fcfbd28b978e2c236daf | — | lwDavid/test-scripts | No | $SUITE |
+| pypto-lib | 2ad8c30d3b764feeffd7e52ea7695e2976504591 | 2ad8c30d3b764feeffd7e52ea7695e2976504591 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -206,9 +205,9 @@ Verified the loaded simpler native extension at `6fd84a3e4271acacba80d0241442b5c
 
 | Runtime | Recorded value |
 |---|---|
-| Host and OS | Linux 6.6.0 (aarch64) |
+| Host and OS | [host redacted], Linux (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | 9.3.0 / 0.80 |
+| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
 | Working directory | $OUTPUT |
 
@@ -218,8 +217,8 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 8b4af976d294a33054c129a36b77c3bbd7a9b0eb | — | lwDavid/test-scripts | No | $SUITE |
-| pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
+| Evaluation suite | — | abca55aa8e2334a9c7c8fcfbd28b978e2c236daf | — | lwDavid/test-scripts | No | $SUITE |
+| pypto-lib | 2ad8c30d3b764feeffd7e52ea7695e2976504591 | 2ad8c30d3b764feeffd7e52ea7695e2976504591 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
 | pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | Matched | main | No | $PYPTO_SERVING |
@@ -230,9 +229,9 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Runtime | Recorded value |
 |---|---|
-| Host and OS | Linux 6.6.0 (aarch64) |
+| Host and OS | [host redacted], Linux (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
-| CANN / PTOAS | 9.3.0 / 0.80 |
+| CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
 | Working directory | $OUTPUT |
 
@@ -240,7 +239,7 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261214_145458 |
+| Report ID | v41_dspark_eval_20261214_222854 |
 | Schema | v41_dspark_eval_report/v2 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |

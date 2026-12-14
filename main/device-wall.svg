@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-labelledby="title desc">
+<title id="title">DeepSeek V4.1 Flash  ·  128K decode</title>
+<desc id="desc">Device wall throughput versus per-user decode speed for 8 physical Ascend A5 devices emulating EP64. The right axis shows eight times the per-card throughput.</desc>
+<style>text{font-family:system-ui,Arial,sans-serif;fill:#233950;font-variant-numeric:tabular-nums}.muted{fill:#4e687c;font-size:15px}.tick{fill:#536e83;font-size:14px}.label{fill:#006c68;font-size:15px;font-weight:650}.heavy{font-weight:650;font-size:16px}</style>
+<rect width="960" height="490" fill="#fff"/>
+<text x="42.00" y="43.00" class="" text-anchor="start" font-size="25" font-weight="700">DeepSeek V4.1 Flash  ·  128K decode</text>
+<text x="42.00" y="72.00" class="muted" text-anchor="start" >8 × A5    /    Equivalent EP64    /    7 target + 3 draft slots per card    /    DSpark K=3    /    3.5 tokens per step</text>
+<text x="42.00" y="106.00" class="heavy" text-anchor="start" >Tokens/s per card</text>
+<text x="918.00" y="106.00" class="heavy" text-anchor="end" >Tokens/s across 8 cards</text>
+<path d="M99.0 396.0L861.0 396.0" stroke="#d5e1eb"/>
+<text x="87.00" y="401.00" class="tick" text-anchor="end" >0</text>
+<text x="873.00" y="401.00" class="tick" text-anchor="start" >0</text>
+<path d="M99.0 351.0L861.0 351.0" stroke="#d5e1eb"/>
+<text x="87.00" y="356.00" class="tick" text-anchor="end" >2,000</text>
+<text x="873.00" y="356.00" class="tick" text-anchor="start" >16,000</text>
+<path d="M99.0 306.0L861.0 306.0" stroke="#d5e1eb"/>
+<text x="87.00" y="311.00" class="tick" text-anchor="end" >4,000</text>
+<text x="873.00" y="311.00" class="tick" text-anchor="start" >32,000</text>
+<path d="M99.0 261.0L861.0 261.0" stroke="#d5e1eb"/>
+<text x="87.00" y="266.00" class="tick" text-anchor="end" >6,000</text>
+<text x="873.00" y="266.00" class="tick" text-anchor="start" >48,000</text>
+<path d="M99.0 216.0L861.0 216.0" stroke="#d5e1eb"/>
+<text x="87.00" y="221.00" class="tick" text-anchor="end" >8,000</text>
+<text x="873.00" y="221.00" class="tick" text-anchor="start" >64,000</text>
+<path d="M99.0 171.0L861.0 171.0" stroke="#d5e1eb"/>
+<text x="87.00" y="176.00" class="tick" text-anchor="end" >10,000</text>
+<text x="873.00" y="176.00" class="tick" text-anchor="start" >80,000</text>
+<path d="M99.0 126.0L861.0 126.0" stroke="#d5e1eb"/>
+<text x="87.00" y="131.00" class="tick" text-anchor="end" >12,000</text>
+<text x="873.00" y="131.00" class="tick" text-anchor="start" >96,000</text>
+<path d="M99.0 396.0L99.0 402.0" stroke="#d5e1eb"/>
+<text x="99.00" y="423.00" class="tick" text-anchor="middle" >0</text>
+<path d="M188.6 396.0L188.6 402.0" stroke="#d5e1eb"/>
+<text x="188.65" y="423.00" class="tick" text-anchor="middle" >50</text>
+<path d="M278.3 396.0L278.3 402.0" stroke="#d5e1eb"/>
+<text x="278.29" y="423.00" class="tick" text-anchor="middle" >100</text>
+<path d="M367.9 396.0L367.9 402.0" stroke="#d5e1eb"/>
+<text x="367.94" y="423.00" class="tick" text-anchor="middle" >150</text>
+<path d="M457.6 396.0L457.6 402.0" stroke="#d5e1eb"/>
+<text x="457.59" y="423.00" class="tick" text-anchor="middle" >200</text>
+<path d="M547.2 396.0L547.2 402.0" stroke="#d5e1eb"/>
+<text x="547.24" y="423.00" class="tick" text-anchor="middle" >250</text>
+<path d="M636.9 396.0L636.9 402.0" stroke="#d5e1eb"/>
+<text x="636.88" y="423.00" class="tick" text-anchor="middle" >300</text>
+<path d="M726.5 396.0L726.5 402.0" stroke="#d5e1eb"/>
+<text x="726.53" y="423.00" class="tick" text-anchor="middle" >350</text>
+<path d="M816.2 396.0L816.2 402.0" stroke="#d5e1eb"/>
+<text x="816.18" y="423.00" class="tick" text-anchor="middle" >400</text>
+<text x="480.00" y="458.00" class="heavy" text-anchor="middle" >Per-user speed (tokens/s)  =  1,000 / TPOT (ms/token)</text>
+<polyline stroke="#007d73" fill="none" stroke-linejoin="round" stroke-width="3.5" points="800.775,325.546 721.993,270.911 555.770,212.573 376.135,173.421 251.059,151.741 178.105,141.874"/>
+<circle cx="800.775" cy="325.546" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="824.78" y="331.55" class="label" text-anchor="middle" >B8</text>
+<circle cx="721.993" cy="270.911" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="742.99" y="282.91" class="label" text-anchor="middle" >B16</text>
+<circle cx="555.770" cy="212.573" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="555.77" y="198.57" class="label" text-anchor="middle" >B32</text>
+<circle cx="376.135" cy="173.421" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="376.13" y="159.42" class="label" text-anchor="middle" >B64</text>
+<circle cx="251.059" cy="151.741" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="251.06" y="185.74" class="label" text-anchor="middle" >B128</text>
+<circle cx="178.105" cy="141.874" r="5.3" fill="#fff" stroke="#007d73" stroke-width="3"/>
+<text x="178.10" y="162.87" class="label" text-anchor="middle" >B256</text>
+</svg>
