@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · 128K DSpark K=3
 
-[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [Measurement b437df91](https://github.com/lwDavid/pypto-lib/tree/b437df91c50e0e6c7162f2bc1fc4b578533bfaa3/scripts/v41_dspark_eval) · [Report de1c6b7a](https://github.com/lwDavid/pypto-lib/tree/de1c6b7a2bde1239bd058579ccdc2821eba8c661/scripts/v41_dspark_eval) · [Model 16d15428](https://github.com/hw-native-sys/pypto-lib/commit/16d15428bfe76ca621795834e00f78704e2ac76c) · [PyPTO 0fe61b9c](https://github.com/hw-native-sys/pypto/commit/0fe61b9c6c0487761a68ef2076e8a5ed836c5b64) · [simpler 6fd84a3e](https://github.com/hw-native-sys/simpler/commit/6fd84a3e4271acacba80d0241442b5c7e89fffd4)
+[PR #2198](https://github.com/hw-native-sys/pypto-lib/pull/2198) · [Measurement b437df91](https://github.com/lwDavid/pypto-lib/tree/b437df91c50e0e6c7162f2bc1fc4b578533bfaa3/scripts/v41_dspark_eval) · [Report 8b4af976](https://github.com/lwDavid/pypto-lib/tree/8b4af976d294a33054c129a36b77c3bbd7a9b0eb/scripts/v41_dspark_eval) · [Model 16d15428](https://github.com/hw-native-sys/pypto-lib/commit/16d15428bfe76ca621795834e00f78704e2ac76c) · [PyPTO 0fe61b9c](https://github.com/hw-native-sys/pypto/commit/0fe61b9c6c0487761a68ef2076e8a5ed836c5b64) · [simpler 6fd84a3e](https://github.com/hw-native-sys/simpler/commit/6fd84a3e4271acacba80d0241442b5c7e89fffd4)
 
 | 测试 / Test | 逐位一致 / Exact steps | 中文 | English | 现场打屏 / Live log | 报告回放 / Replay |
 |---|---:|---|---|---|---|
@@ -11,30 +11,34 @@
 
 ## 性能实测 / Performance
 
-| EP | 每卡 B | 八卡 GB | AICore wall (ms) | Device wall (ms) | Host wall (ms) | TPOT (ms) | 八卡 tok/s |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 64 | 8.6461 | 8.6872 | 50.6715 | 2.4703 | 25,907.63 |
-| 等效 EP64 | 16 | 128 | 9.7606 | 9.8008 | 49.6624 | 2.7887 | 45,898.82 |
-| 等效 EP64 | 32 | 256 | 13.6530 | 13.6955 | 55.0847 | 3.9009 | 65,626.60 |
-| 等效 EP64 | 64 | 512 | 22.5781 | 22.6221 | 63.8677 | 6.4509 | 79,368.95 |
-| 等效 EP64 | 128 | 1024 | 41.7386 | 41.7820 | 85.3781 | 11.9253 | 85,867.76 |
-| 等效 EP64 | 256 | 2048 | 78.6571 | 78.6973 | 124.4601 | 22.4735 | 91,129.73 |
+| EP | 每卡 B | 八卡 GB | AICore wall (ms) | Device wall (ms) | TPOT (ms) | 每卡 DPS (tok/s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 等效 EP64 | 8 | 64 | 8.6461 | 8.6872 | 2.4703 | 3,238.45 |
+| 等效 EP64 | 16 | 128 | 9.7606 | 9.8008 | 2.7887 | 5,737.35 |
+| 等效 EP64 | 32 | 256 | 13.6530 | 13.6955 | 3.9009 | 8,203.33 |
+| 等效 EP64 | 64 | 512 | 22.5781 | 22.6221 | 6.4509 | 9,921.12 |
+| 等效 EP64 | 128 | 1024 | 41.7386 | 41.7820 | 11.9253 | 10,733.47 |
+| 等效 EP64 | 256 | 2048 | 78.6571 | 78.6973 | 22.4735 | 11,391.22 |
 
-本轮跳过原生 EP8 性能测试。表内六档均为等效 EP64 实测，采用强制均衡路由，关闭 EPLB。在 8 张物理卡上将每卡目标专家数调整为 6，草稿专家数调整为 2。通信仅限这 8 张卡。
+原生 EP8 多请求性能测试需显式启用，本轮未运行。表内六档均为等效 EP64 实测，采用强制均衡路由，关闭 EPLB。在 8 张物理卡上将每卡目标专家数调整为 6，草稿专家数调整为 2。通信仅限这 8 张卡。
 
-This run omits native EP8 performance. All six measurements use equivalent EP64 with forced balanced routing and EPLB off. Each physical card holds six target experts and two draft experts. Communication stays within the eight physical cards.
+Native EP8 performance is opt-in and was omitted here. All six measurements use equivalent EP64 with forced balanced routing and EPLB off. Each physical card holds six target experts and two draft experts. Communication stays within the eight physical cards.
 
 精度和问答使用原生 EP8、真实路由和自然接受数，关闭 EPLB。两次独立解码均从同版本的已核验 serving 快照开始。性能每轮调用一次整批解码，每步每请求平均接受 3.5 个 token。每个测点预热 3 轮、计时 10 轮。
 
 Accuracy and chat use native EP8 with real routing, EPLB off and natural acceptance. Both standalone runs start from verified serving snapshots of the same model. Each performance step uses one full-batch decode averaging 3.5 accepted tokens per request. Each case includes three warmup rounds and ten measured rounds.
 
-AICore wall 统计执行核耗时，Device wall 统计设备端整次调度耗时。两列分别取八卡各自时延中位数的最大值。Host wall 为主机端调用 `worker.run` 到返回的耗时中位数。三列范围有重叠，不能相加。TPOT 为 AICore wall 除以 3.5，吞吐为八卡合计。
+AICore wall 统计执行核耗时，Device wall 统计设备端整次调度耗时。两列分别取八卡各自时延中位数的最大值。TPOT 为 AICore wall 除以 3.5。每卡 DPS（tok/s）为每卡 B 乘以 1,000 再除以 TPOT（ms），按 8 张物理卡折算。
 
-AICore wall covers the compute cores. Device wall covers the on-device dispatch. Both columns independently take the largest of eight rank medians. Host wall is the median duration of the entire `worker.run` call. The intervals overlap. TPOT uses AICore wall divided by 3.5. Throughput covers all eight cards.
+AICore wall covers the compute cores. Device wall covers the on-device dispatch. Both columns independently take the largest of eight rank medians. TPOT uses AICore wall divided by 3.5. DPS/card is the batch per physical card multiplied by 1,000 and divided by TPOT in milliseconds.
 
-## 与上轮的配置和结果对照 / Changes from the previous run
+本版沿用原始实测数据。现场日志保留测量时的格式，报告及中英文回放按每卡展示吞吐。
 
-| 测试 / Test | 上轮 / Previous | 本轮 / Current |
+This edition uses the original measurements. Live logs retain their original format. Reports and both replays show throughput per physical card.
+
+## 与原始配置对照 / Comparison with the original configuration
+
+| 测试 / Test | 原始 / Original | 本轮 / Current |
 |---|---|---|
 | 等效 / Equivalent EP64 | Real · EPLB ON · 1 request/card | Forced balanced · EPLB OFF · 1 request/card |
 
@@ -46,18 +50,18 @@ Equivalent EP64 reuses the verified KV from the previous run. Each card expands 
 
 The model, weights, PyPTO and simpler are unchanged. These measurements include run-to-run variation. The equivalent EP64 comparison combines the effects of routing and EPLB.
 
-[上轮报告 / Previous report](https://github.com/lwDavid/pypto-lib/tree/b9ebf9da0ef376ac8fa37aa1572d63cce8ad591d) · [对照 CSV / Comparison](main/comparison.csv)
+[原始配置报告 / Original report](https://github.com/lwDavid/pypto-lib/tree/b9ebf9da0ef376ac8fa37aa1572d63cce8ad591d) · [对照 CSV / Comparison](main/comparison.csv)
 
-各列按上轮 → 本轮排列。Values run from previous → current.
+各列按原始配置 → 当前配置排列。Values run from original → current.
 
-| EP | 每卡 B | AICore wall (ms) | Device wall (ms) | Host wall (ms) | TPOT (ms) | 八卡 tok/s | 吞吐变化 / Change |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 9.3467 → 8.6461 | 9.3856 → 8.6872 | 46.2409 → 50.6715 | 2.6705 → 2.4703 | 23,965.68 → 25,907.63 | +8.10% |
-| 等效 EP64 | 16 | 11.8365 → 9.7606 | 11.8754 → 9.8008 | 49.9806 → 49.6624 | 3.3819 → 2.7887 | 37,849.03 → 45,898.82 | +21.27% |
-| 等效 EP64 | 32 | 17.1649 → 13.6530 | 17.2054 → 13.6955 | 57.5965 → 55.0847 | 4.9043 → 3.9009 | 52,199.55 → 65,626.60 | +25.72% |
-| 等效 EP64 | 64 | 28.4944 → 22.5781 | 28.5362 → 22.6221 | 66.2668 → 63.8677 | 8.1413 → 6.4509 | 62,889.55 → 79,368.95 | +26.20% |
-| 等效 EP64 | 128 | 52.4067 → 41.7386 | 52.4476 → 41.7820 | 93.6398 → 85.3781 | 14.9733 → 11.9253 | 68,388.20 → 85,867.76 | +25.56% |
-| 等效 EP64 | 256 | 99.3821 → 78.6571 | 99.4224 → 78.6973 | 145.3136 → 124.4601 | 28.3949 → 22.4735 | 72,125.66 → 91,129.73 | +26.35% |
+| EP | 每卡 B | AICore wall (ms) | Device wall (ms) | TPOT (ms) | 每卡 DPS (tok/s) | 吞吐变化 / Change |
+|---|---:|---:|---:|---:|---:|---:|
+| 等效 EP64 | 8 | 9.3467 → 8.6461 | 9.3856 → 8.6872 | 2.6705 → 2.4703 | 2,995.71 → 3,238.45 | +8.10% |
+| 等效 EP64 | 16 | 11.8365 → 9.7606 | 11.8754 → 9.8008 | 3.3819 → 2.7887 | 4,731.13 → 5,737.35 | +21.27% |
+| 等效 EP64 | 32 | 17.1649 → 13.6530 | 17.2054 → 13.6955 | 4.9043 → 3.9009 | 6,524.94 → 8,203.33 | +25.72% |
+| 等效 EP64 | 64 | 28.4944 → 22.5781 | 28.5362 → 22.6221 | 8.1413 → 6.4509 | 7,861.19 → 9,921.12 | +26.20% |
+| 等效 EP64 | 128 | 52.4067 → 41.7386 | 52.4476 → 41.7820 | 14.9733 → 11.9253 | 8,548.53 → 10,733.47 | +25.56% |
+| 等效 EP64 | 256 | 99.3821 → 78.6571 | 99.4224 → 78.6973 | 28.3949 → 22.4735 | 9,015.71 → 11,391.22 | +26.35% |
 
 吞吐几何平均变化 / Geometric mean throughput change
 

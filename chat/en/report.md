@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-14T14:39:27+08:00 · 2026-12-14T06:39:27+00:00 UTC
+2026-12-14T14:55:01+08:00 · 2026-12-14T06:55:01+00:00 UTC
 
 ## Results at a glance
 
@@ -131,7 +131,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | de1c6b7a2bde1239bd058579ccdc2821eba8c661 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 8b4af976d294a33054c129a36b77c3bbd7a9b0eb | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -153,8 +153,8 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261214_143927 |
-| Schema | v41_dspark_eval_report/v1 |
+| Report ID | v41_dspark_eval_20261214_145501 |
+| Schema | v41_dspark_eval_report/v2 |
 | Markdown | chat/en/report.md |
 | JSON | chat/en/report.json |
 | Terminal log | chat/en/report.log |

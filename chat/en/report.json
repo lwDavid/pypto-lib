@@ -1277,8 +1277,8 @@
   "engram_scope": "full",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-14T14:39:27+08:00",
-    "captured_at_utc": "2026-12-14T06:39:27+00:00",
+    "captured_at_local": "2026-12-14T14:55:01+08:00",
+    "captured_at_utc": "2026-12-14T06:55:01+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -1363,7 +1363,7 @@
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "de1c6b7a2bde1239bd058579ccdc2821eba8c661",
+        "commit": "8b4af976d294a33054c129a36b77c3bbd7a9b0eb",
         "dirty": false,
         "path": "$SUITE",
         "present": true
@@ -1379,13 +1379,13 @@
     "markdown": "chat/en/report.md",
     "terminal_log": "chat/en/report.log"
   },
-  "generated_at_local": "2026-12-14T14:39:27+08:00",
-  "generated_at_utc": "2026-12-14T06:39:27+00:00",
+  "generated_at_local": "2026-12-14T14:55:01+08:00",
+  "generated_at_utc": "2026-12-14T06:55:01+00:00",
   "language": "en",
   "overall_status": "PASS",
   "performance": null,
-  "report_id": "v41_dspark_eval_20261214_143927",
-  "schema_version": "v41_dspark_eval_report/v1",
+  "report_id": "v41_dspark_eval_20261214_145501",
+  "schema_version": "v41_dspark_eval_report/v2",
   "scope": "Accuracy Verification Only",
   "verbosity": "verbose"
 }

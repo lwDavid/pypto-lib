@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-14T14:39:23+08:00 · 2026-12-14T06:39:23+00:00 UTC
+2026-12-14T14:54:58+08:00 · 2026-12-14T06:54:58+00:00 UTC
 
 ## Results at a glance
 
@@ -114,14 +114,14 @@ One decode call processes the entire batch per step. Verification covers every a
 
 ### Step latency, TPOT and throughput
 
-| EP | B/card | GB | Routing | EPLB | Measured acceptance | AICore wall (ms) | Device wall (ms) | Host wall (ms) | Primary TPOT (ms) | Fastest TPOT (ms) | tok/s/card | 8-card tok/s |
-|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| EP64 equivalent | 8 | 64 | Forced balance | Off | 3.50000 | 8.6461 | 8.6872 | 50.6715 | 2.4703 | 2.4394 | 3,238.4 | 25,907.6 |
-| EP64 equivalent | 16 | 128 | Forced balance | Off | 3.50000 | 9.7606 | 9.8008 | 49.6624 | 2.7887 | 2.7701 | 5,737.4 | 45,898.8 |
-| EP64 equivalent | 32 | 256 | Forced balance | Off | 3.50000 | 13.6530 | 13.6955 | 55.0847 | 3.9009 | 3.8617 | 8,203.3 | 65,626.6 |
-| EP64 equivalent | 64 | 512 | Forced balance | Off | 3.50000 | 22.5781 | 22.6221 | 63.8677 | 6.4509 | 6.4325 | 9,921.1 | 79,368.9 |
-| EP64 equivalent | 128 | 1024 | Forced balance | Off | 3.50000 | 41.7386 | 41.7820 | 85.3781 | 11.9253 | 11.9026 | 10,733.5 | 85,867.8 |
-| EP64 equivalent | 256 | 2048 | Forced balance | Off | 3.50000 | 78.6571 | 78.6973 | 124.4601 | 22.4735 | 22.4386 | 11,391.2 | 91,129.7 |
+| EP | B/card | GB | Routing | EPLB | Measured acceptance | AICore wall (ms) | Device wall (ms) | Primary TPOT (ms) | Fastest TPOT (ms) | DPS/card (tok/s) |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| EP64 equivalent | 8 | 64 | Forced balance | Off | 3.50000 | 8.6461 | 8.6872 | 2.4703 | 2.4394 | 3,238.45 |
+| EP64 equivalent | 16 | 128 | Forced balance | Off | 3.50000 | 9.7606 | 9.8008 | 2.7887 | 2.7701 | 5,737.35 |
+| EP64 equivalent | 32 | 256 | Forced balance | Off | 3.50000 | 13.6530 | 13.6955 | 3.9009 | 3.8617 | 8,203.33 |
+| EP64 equivalent | 64 | 512 | Forced balance | Off | 3.50000 | 22.5781 | 22.6221 | 6.4509 | 6.4325 | 9,921.12 |
+| EP64 equivalent | 128 | 1024 | Forced balance | Off | 3.50000 | 41.7386 | 41.7820 | 11.9253 | 11.9026 | 10,733.47 |
+| EP64 equivalent | 256 | 2048 | Forced balance | Off | 3.50000 | 78.6571 | 78.6973 | 22.4735 | 22.4386 | 11,391.22 |
 
 ### Decode and verification
 
@@ -136,14 +136,14 @@ One decode call processes the entire batch per step. Verification covers every a
 
 ### Step latency (ms)
 
-| EP | B/card | GB | Timing source | Fastest | Slowest | Collective | Host | Launch skew |
-|---|---|---|---|---:|---:|---:|---:|---:|
-| EP64 equivalent | 8 | 64 | aicore_wall_us | 8.538 | 8.646 | 8.646 | 50.672 | 0.142 |
-| EP64 equivalent | 16 | 128 | aicore_wall_us | 9.695 | 9.761 | 9.767 | 49.662 | 0.154 |
-| EP64 equivalent | 32 | 256 | aicore_wall_us | 13.516 | 13.653 | 13.653 | 55.085 | 0.211 |
-| EP64 equivalent | 64 | 512 | aicore_wall_us | 22.514 | 22.578 | 22.581 | 63.868 | 0.182 |
-| EP64 equivalent | 128 | 1024 | aicore_wall_us | 41.659 | 41.739 | 41.739 | 85.378 | 0.154 |
-| EP64 equivalent | 256 | 2048 | aicore_wall_us | 78.535 | 78.657 | 78.680 | 124.460 | 0.257 |
+| EP | B/card | GB | Timing source | Fastest | Slowest | Collective | Launch skew |
+|---|---|---|---|---:|---:|---:|---:|
+| EP64 equivalent | 8 | 64 | aicore_wall_us | 8.538 | 8.646 | 8.646 | 0.142 |
+| EP64 equivalent | 16 | 128 | aicore_wall_us | 9.695 | 9.761 | 9.767 | 0.154 |
+| EP64 equivalent | 32 | 256 | aicore_wall_us | 13.516 | 13.653 | 13.653 | 0.211 |
+| EP64 equivalent | 64 | 512 | aicore_wall_us | 22.514 | 22.578 | 22.581 | 0.182 |
+| EP64 equivalent | 128 | 1024 | aicore_wall_us | 41.659 | 41.739 | 41.739 | 0.154 |
+| EP64 equivalent | 256 | 2048 | aicore_wall_us | 78.535 | 78.657 | 78.680 | 0.257 |
 
 ### Median step latency by rank (ms)
 
@@ -176,10 +176,9 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 - **Device time** uses dispatch durations per rank and round. The first complete metric is used in order of aicore_wall_us, device_wall_us and effective_us.
 - **Fastest and slowest** are the minimum and maximum of rank medians. Collective latency is the median of the per-round maxima.
 - **AICore wall** and **Device wall** each take the largest of eight rank medians. The former uses AICore spans and the latter uses the on-device runner_run.device_wall span. Their slowest ranks can differ.
-- **Host wall** is the median elapsed time of the blocking worker.run call. These three intervals overlap and cannot be added. Missing values leave the primary timing source unchanged.
 - **Launch skew** is the median gap between the earliest and latest rank starts of chip.run in each round.
 - **TPOT** = step latency in ms / measured acceptance. The primary metric uses the slowest rank, or host time for host-only rows.
-- **Eight-card throughput** = GB × 1,000 / primary TPOT. Per-card throughput divides this by eight.
+- **DPS/card (tok/s)** = batch per card × 1,000 / primary TPOT (ms). Equivalent EP64 also uses eight physical cards.
 
 ## Measurement environments
 
@@ -221,7 +220,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | de1c6b7a2bde1239bd058579ccdc2821eba8c661 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 8b4af976d294a33054c129a36b77c3bbd7a9b0eb | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -243,8 +242,8 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261214_143923 |
-| Schema | v41_dspark_eval_report/v1 |
+| Report ID | v41_dspark_eval_20261214_145458 |
+| Schema | v41_dspark_eval_report/v2 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |
 | CSV | main/en/performance.csv |

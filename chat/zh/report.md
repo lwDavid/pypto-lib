@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
-2026-12-14T14:39:25+08:00 · 2026-12-14T06:39:25+00:00 UTC
+2026-12-14T14:55:00+08:00 · 2026-12-14T06:55:00+00:00 UTC
 
 ## 结果概览
 
@@ -131,7 +131,7 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | de1c6b7a2bde1239bd058579ccdc2821eba8c661 | — | lwDavid/test-scripts | 否 | $SUITE |
+| 评测脚本 | — | 8b4af976d294a33054c129a36b77c3bbd7a9b0eb | — | lwDavid/test-scripts | 否 | $SUITE |
 | pypto-lib | 16d15428bfe76ca621795834e00f78704e2ac76c | 16d15428bfe76ca621795834e00f78704e2ac76c | 匹配 | HEAD | 否 | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 匹配 | HEAD | 否 | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 匹配 | HEAD | 否 | $SIMPLER_ROOT |
@@ -153,8 +153,8 @@ PyPTO 的 runtime 子模块记录为 `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c`�
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261214_143925 |
-| 数据格式 | v41_dspark_eval_report/v1 |
+| 报告标识 | v41_dspark_eval_20261214_145500 |
+| 数据格式 | v41_dspark_eval_report/v2 |
 | Markdown | chat/zh/report.md |
 | JSON | chat/zh/report.json |
 | 终端日志 | chat/zh/report.log |

@@ -1181,8 +1181,8 @@
   "engram_scope": "full",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-14T14:39:23+08:00",
-    "captured_at_utc": "2026-12-14T06:39:23+00:00",
+    "captured_at_local": "2026-12-14T14:54:58+08:00",
+    "captured_at_utc": "2026-12-14T06:54:58+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -1267,7 +1267,7 @@
       },
       "suite": {
         "branch": "lwDavid/test-scripts",
-        "commit": "de1c6b7a2bde1239bd058579ccdc2821eba8c661",
+        "commit": "8b4af976d294a33054c129a36b77c3bbd7a9b0eb",
         "dirty": false,
         "path": "$SUITE",
         "present": true
@@ -1284,8 +1284,8 @@
     "markdown": "main/en/report.md",
     "terminal_log": "main/en/report.log"
   },
-  "generated_at_local": "2026-12-14T14:39:23+08:00",
-  "generated_at_utc": "2026-12-14T06:39:23+00:00",
+  "generated_at_local": "2026-12-14T14:54:58+08:00",
+  "generated_at_utc": "2026-12-14T06:54:58+00:00",
   "language": "en",
   "overall_status": "PASS",
   "performance": {
@@ -1441,8 +1441,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 8.5378,
         "global_batch": 64,
-        "global_tok_per_s_fastest": 26236.27,
-        "global_tok_per_s_slowest": 25907.63,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -1454,7 +1452,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.1423,
-        "host_wall_median_ms": 50.6715,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -2097,8 +2094,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 9.6954,
         "global_batch": 128,
-        "global_tok_per_s_fastest": 46207.48,
-        "global_tok_per_s_slowest": 45898.82,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -2110,7 +2105,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.1541,
-        "host_wall_median_ms": 49.6624,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -2753,8 +2747,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 13.5158,
         "global_batch": 256,
-        "global_tok_per_s_fastest": 66292.78,
-        "global_tok_per_s_slowest": 65626.6,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -2766,7 +2758,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.2114,
-        "host_wall_median_ms": 55.0847,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -3409,8 +3400,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 22.5136,
         "global_batch": 512,
-        "global_tok_per_s_fastest": 79596.33,
-        "global_tok_per_s_slowest": 79368.95,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -3422,7 +3411,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.1822,
-        "host_wall_median_ms": 63.8677,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -4065,8 +4053,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 41.659,
         "global_batch": 1024,
-        "global_tok_per_s_fastest": 86031.83,
-        "global_tok_per_s_slowest": 85867.76,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -4078,7 +4064,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.1539,
-        "host_wall_median_ms": 85.3781,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -4721,8 +4706,6 @@
         "equivalent_ep": true,
         "fastest_rank_median_ms": 78.5351,
         "global_batch": 2048,
-        "global_tok_per_s_fastest": 91271.29,
-        "global_tok_per_s_slowest": 91129.73,
         "hbm_budget_bytes": 103079215104,
         "hbm_plan": {
           "engram": 25345101408,
@@ -4734,7 +4717,6 @@
           "weights": 15279154888
         },
         "host_launch_skew_median_ms": 0.2566,
-        "host_wall_median_ms": 124.4601,
         "input_identity": "63ab42bc146e0c80e89df9c8e3b58263bf2b17a1a2b4a2a430df5429d8c65337",
         "kv_source": "$CAPTURE_DIR/snapshots/full_128k_r1",
         "lm_head_tp": 1,
@@ -5230,8 +5212,8 @@
     ],
     "skipped": []
   },
-  "report_id": "v41_dspark_eval_20261214_143923",
-  "schema_version": "v41_dspark_eval_report/v1",
+  "report_id": "v41_dspark_eval_20261214_145458",
+  "schema_version": "v41_dspark_eval_report/v2",
   "scope": "End-to-End Accuracy + Performance",
   "verbosity": "verbose"
 }

@@ -1,7 +1,7 @@
-ep_mode,per_rank_batch,global_batch,previous_step_ms,current_step_ms,step_change_pct,previous_tpot_ms,current_tpot_ms,previous_8card_tok_per_s,current_8card_tok_per_s,throughput_change_pct,prior_routing,current_routing,prior_eplb,current_eplb,prior_requests_per_rank,current_requests_per_rank,previous_aicore_wall_ms,current_aicore_wall_ms,previous_device_wall_ms,current_device_wall_ms,previous_host_wall_ms,current_host_wall_ms
-64,8,64,9.3467,8.6461,-7.4957,2.6705,2.4703,23965.68,25907.63,8.103,real,balanced,1,0,1,1,9.3467,8.6461,9.3856,8.6872,46.2409,50.6715
-64,16,128,11.8365,9.7606,-17.5381,3.3819,2.7887,37849.03,45898.82,21.2682,real,balanced,1,0,1,1,11.8365,9.7606,11.8754,9.8008,49.9806,49.6624
-64,32,256,17.1649,13.653,-20.4598,4.9043,3.9009,52199.55,65626.6,25.7225,real,balanced,1,0,1,1,17.1649,13.653,17.2054,13.6955,57.5965,55.0847
-64,64,512,28.4944,22.5781,-20.763,8.1413,6.4509,62889.55,79368.95,26.2037,real,balanced,1,0,1,1,28.4944,22.5781,28.5362,22.6221,66.2668,63.8677
-64,128,1024,52.4067,41.7386,-20.3564,14.9733,11.9253,68388.2,85867.76,25.5593,real,balanced,1,0,1,1,52.4067,41.7386,52.4476,41.782,93.6398,85.3781
-64,256,2048,99.3821,78.6571,-20.8539,28.3949,22.4735,72125.66,91129.73,26.3486,real,balanced,1,0,1,1,99.3821,78.6571,99.4224,78.6973,145.3136,124.4601
+ep_mode,per_rank_batch,global_batch,previous_step_ms,current_step_ms,step_change_pct,previous_tpot_ms,current_tpot_ms,previous_per_card_tok_per_s,current_per_card_tok_per_s,throughput_change_pct,prior_routing,current_routing,prior_eplb,current_eplb,prior_requests_per_rank,current_requests_per_rank,previous_aicore_wall_ms,current_aicore_wall_ms,previous_device_wall_ms,current_device_wall_ms
+64,8,64,9.3467,8.6461,-7.4957,2.6705,2.4703,2995.71,3238.45,8.1029,real,balanced,1,0,1,1,9.3467,8.6461,9.3856,8.6872
+64,16,128,11.8365,9.7606,-17.5381,3.3819,2.7887,4731.13,5737.35,21.2681,real,balanced,1,0,1,1,11.8365,9.7606,11.8754,9.8008
+64,32,256,17.1649,13.653,-20.4598,4.9043,3.9009,6524.94,8203.33,25.7227,real,balanced,1,0,1,1,17.1649,13.653,17.2054,13.6955
+64,64,512,28.4944,22.5781,-20.763,8.1413,6.4509,7861.19,9921.12,26.2038,real,balanced,1,0,1,1,28.4944,22.5781,28.5362,22.6221
+64,128,1024,52.4067,41.7386,-20.3564,14.9733,11.9253,8548.53,10733.47,25.5592,real,balanced,1,0,1,1,52.4067,41.7386,52.4476,41.782
+64,256,2048,99.3821,78.6571,-20.8539,28.3949,22.4735,9015.71,11391.22,26.3486,real,balanced,1,0,1,1,99.3821,78.6571,99.4224,78.6973
