@@ -1,10 +1,10 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-15T10:38:21+08:00 · 2026-12-15T02:38:21+00:00 UTC
+2026-12-15T10:51:35+08:00 · 2026-12-15T02:51:35+00:00 UTC
 
 ## Results at a glance
 
-- **Accuracy passed (token)  ·  Token agreement  ·  8/8 requests, 512/512 matching output tokens  ·  Strict checks 40/40 steps passed, 40 bit-exact**
+- **Accuracy passed  ·  Token agreement  ·  8/8 requests, 512/512 matching output tokens**
 - **Performance** covers 6 cases across EP64 equivalent.
 
 A dash indicates an unrecorded or inapplicable value.
@@ -20,6 +20,7 @@ A dash indicates an unrecorded or inapplicable value.
 | Engram hash identity | 78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094 |
 | Prompt tokens | 131072 |
 | Sequence lengths at capture | 131080, 131081, 131078, 131081, 131079, 131077, 131081, 131079 |
+| Decode steps | 40 |
 | Requests per card / total | 1, 8 |
 | KV snapshot | $OUTPUT/snapshots/full_128k_r1 |
 | Snapshot ID | 91e8721935ee45a9a62ffcbb2f11ef13 |
@@ -31,7 +32,7 @@ Token agreement  ·  8/8 requests, 512/512 matching output tokens
 
 Compare the first 64 accepted output IDs per request after capture, ignoring padding and step boundaries. Early EOS must match at the same position and counts as a token. A shorter prefix without EOS fails.
 
-Derived offline from the matching reference trace and exact count and ID checks at every measured step. No inference was rerun.
+Derived offline from the saved accuracy record and matching reference trace. No inference was rerun.
 
 | Rank | Request | Actual length | Reference length | Matched / required | First mismatch (1-based) | Passed |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -49,66 +50,6 @@ Derived offline from the matching reference trace and exact count and ID checks 
 MTP draft Top-10 overlap 100.00% over 660 comparable positions (diagnostic only)
 
 Rank published MTP candidates by score and compare sets only for matching output and prior draft prefixes within the window. Overlap below 90% is a warning only.
-
-### Strict step checks
-
-Only token agreement determines the verdict. Step checks are diagnostic.
-
-Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
-Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
-Confidence error limit 1.00e-04
-
-### Step 0 hidden states
-
-| Tensor | Bitwise match | Max absolute error | Mean absolute error | Cosine similarity |
-|---|---|---:|---:|---:|
-| draft_head_hidden | Yes | 0.000000e+00 | 0.000000e+00 | 1.00000000 |
-| target_hidden_padded | Yes | 0.000000e+00 | 0.000000e+00 | 1.00000000 |
-
-### Step checks
-
-| Step | Result | Width | Counts | Accepted IDs | Last sample | Draft IDs | Committed | Max confidence error | Max MTP error | State differences | Mean accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 1 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
-| 2 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.125 |
-| 3 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 4 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
-| 5 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 6 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.500 |
-| 7 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 8 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 9 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 10 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 11 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
-| 12 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 13 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
-| 14 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 15 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.375 |
-| 16 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
-| 17 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.875 |
-| 18 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 19 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 20 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 21 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 22 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.625 |
-| 23 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 24 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 25 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
-| 26 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.375 |
-| 27 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.875 |
-| 28 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 1.750 |
-| 29 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 30 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.000 |
-| 31 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 3.125 |
-| 32 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.125 |
-| 33 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.250 |
-| 34 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
-| 35 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 36 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.625 |
-| 37 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 38 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.500 |
-| 39 | EXACT | Yes | Yes | Yes | Yes | Yes | Yes | 0.000e+00 | 0.000e+00 | None | 2.750 |
 
 ## Decode performance
 
@@ -256,7 +197,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 65a3647425b51df8146a5b26b6ea5eecaaf81fd5 | — | lwDavid/test-scripts | No | $SUITE |
+| Evaluation suite | — | 1d5c960ce52c8a9d72d617a4c0c053f9af9498fc | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | c9e13c9a489d78d937b6b530480ee29f86d51b51 | c9e13c9a489d78d937b6b530480ee29f86d51b51 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -278,7 +219,7 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261215_103821 |
+| Report ID | v41_dspark_eval_20261215_105135 |
 | Schema | v41_dspark_eval_report/v2 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |
@@ -293,7 +234,7 @@ python3 scripts/v41_dspark_eval/eval.py report --show-sample --lang en --accurac
 
 ## Model output sample
 
-Serving generated the initial token and 7 warmup tokens. The rest comes from verified standalone decode.
+Serving generated the initial token and 7 warmup tokens. The rest comes from standalone pypto-lib decode.
 
 | Rank | Request | Accepted tokens | Engram |
 |---|---|---|---|

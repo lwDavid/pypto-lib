@@ -1,0 +1,536 @@
+{
+  "accuracy_mode": "token",
+  "artifact_dir": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+  "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+  "devices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "dump_seq_lens": [
+    131080,
+    131081,
+    131078,
+    131081,
+    131079,
+    131077,
+    131081,
+    131079
+  ],
+  "elapsed_sec": 38.77,
+  "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+  "engram_layer_rows": [
+    384006168,
+    384016682
+  ],
+  "engram_mode": "device-full",
+  "environment": {
+    "cann_home": "$ASCEND_HOME_PATH",
+    "captured_at_local": "2026-12-15T02:17:03+08:00",
+    "captured_at_utc": "2026-12-14T18:17:03+00:00",
+    "hostname": "[host redacted]",
+    "model_dir": "$MODEL_DIR",
+    "model_dir_exists": true,
+    "os": "Linux (aarch64)",
+    "pins": {
+      "pto_isa": {
+        "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "path": "$PTO_ISA_ROOT",
+        "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "status": "ok"
+      },
+      "ptoas": {
+        "actual": "0.80",
+        "path": "$PTOAS_ROOT/ptoas.sh",
+        "requested": "0.80",
+        "status": "ok"
+      },
+      "pypto": {
+        "actual": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+        "extension_path": "$PYPTO_SRC/python/pypto/pypto_core.cpython-311-aarch64-linux-gnu.so",
+        "path": "$PYPTO_SRC",
+        "requested": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+        "runtime_gitlink": "ceb99e6a1b484c4dc94145ad17194dd1c69eb96c",
+        "status": "ok"
+      },
+      "pypto_lib": {
+        "actual": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+        "path": "$PYPTO_LIB_ROOT",
+        "requested": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+        "status": "ok",
+        "tree": "21925af85f6244d96f15ae2151afb9d84d71fe99"
+      },
+      "pypto_serving": {
+        "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "path": "$PYPTO_SERVING",
+        "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "status": "ok"
+      },
+      "simpler": {
+        "actual": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
+        "extension_path": "$SIMPLER_ROOT/python/_task_interface.cpython-311-aarch64-linux-gnu.so",
+        "native_commit": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
+        "path": "$SIMPLER_ROOT",
+        "requested": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
+        "status": "ok"
+      }
+    },
+    "ptoas_root": "$PTOAS_ROOT",
+    "python_version": "3.11.6",
+    "repos": {
+      "pto_isa": {
+        "branch": "HEAD",
+        "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "dirty": false,
+        "path": "$PTO_ISA_ROOT",
+        "present": true
+      },
+      "pypto": {
+        "branch": "HEAD",
+        "commit": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+        "dirty": false,
+        "path": "$PYPTO_SRC",
+        "present": true
+      },
+      "pypto_lib": {
+        "branch": "HEAD",
+        "commit": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+        "dirty": false,
+        "path": "$PYPTO_LIB_ROOT",
+        "present": true
+      },
+      "pypto_serving": {
+        "branch": "main",
+        "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "dirty": false,
+        "path": "$PYPTO_SERVING",
+        "present": true
+      },
+      "simpler": {
+        "branch": "HEAD",
+        "commit": "6fd84a3e4271acacba80d0241442b5c7e89fffd4",
+        "dirty": false,
+        "path": "$SIMPLER_ROOT",
+        "present": true
+      },
+      "suite": {
+        "branch": "HEAD",
+        "commit": "0260b8464984915b13b414f8c045729cc8d81453",
+        "dirty": false,
+        "path": "$SUITE",
+        "present": true
+      }
+    },
+    "terminal_log": "main/run-zh.log",
+    "torch_version": "2.7.1+cpu",
+    "workdir": "$OUTPUT"
+  },
+  "ep_mode": 8,
+  "eplb": false,
+  "generation_sample": {
+    "continuation": true,
+    "custom": true,
+    "engram_mode": "device-full",
+    "prefill_token_id": 2879,
+    "prompt": "请用两句话解释 KV 缓存为什么能加快语言模型的解码速度。",
+    "prompt_is_excerpt": false,
+    "prompt_kind": "question",
+    "rank": 0,
+    "request": 0,
+    "source": "accuracy_accepted_ids",
+    "stop_reason": "step_limit",
+    "text": "第一句：KV 缓存把已生成 token 的键和值保存下来，解码新 token 时只需计算当前 token 的 Q/K/V 并复用历史 K/V，避免对全部前缀重复做注意力投影，从而把每步解码的计算量从随序列长度平方增长降为线性增长。第二句：由于自回归解码每步只生成一个 token、计算高度受内存带宽限制，KV 缓存用额外显存换取大幅",
+    "token_ids": [
+      14171,
+      17840,
+      223,
+      301,
+      5353,
+      548,
+      2022,
+      16514,
+      6189,
+      303,
+      93130,
+      1043,
+      17840,
+      223,
+      625,
+      36893,
+      4339,
+      9053,
+      17840,
+      223,
+      301,
+      1646,
+      36056,
+      36816,
+      223,
+      1380,
+      126155,
+      5163,
+      657,
+      36816,
+      303,
+      9209,
+      693,
+      7422,
+      112831,
+      16761,
+      1460,
+      34081,
+      32755,
+      303,
+      8494,
+      1555,
+      1833,
+      1995,
+      93130,
+      45032,
+      1121,
+      1255,
+      2787,
+      22089,
+      15991,
+      14260,
+      6995,
+      3695,
+      545,
+      23775,
+      6995,
+      320,
+      3854,
+      3716,
+      768,
+      4389,
+      748,
+      22231,
+      93130,
+      1833,
+      1995,
+      1299,
+      14171,
+      1057,
+      17840,
+      410,
+      4339,
+      12037,
+      1746,
+      26127,
+      70359,
+      11113,
+      303,
+      81418,
+      223,
+      58603,
+      642,
+      51643,
+      2664,
+      2141,
+      92452,
+      22997
+    ],
+    "warmup_token_ids": [
+      3716,
+      768,
+      81418,
+      223,
+      58603,
+      1555,
+      1481
+    ]
+  },
+  "global_active_requests": 8,
+  "lm_head_tp": 8,
+  "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+  "mtp_draft_topk": {
+    "k": 10,
+    "overlap": 1.0,
+    "rows": 660,
+    "warning": false
+  },
+  "passed": true,
+  "prompt_tokens": 131072,
+  "requests_per_rank": 1,
+  "routing_mode": "real",
+  "serving_decode_batch": 16,
+  "snapshot_dir": "$OUTPUT/snapshots/full_128k_r1",
+  "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+  "telemetry": {
+    "artifact_dir": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+    "artifact_format": "v41_dspark_compiled_case_v3",
+    "build_identity": "caacbe5964c919a97e4b6c874ca11cf69d6171ccdc7795e89108609af597d941",
+    "engram": {
+      "agg_gib_per_s": 19.38,
+      "bytes_per_card": 25345101408,
+      "checkpoint_layer_rows": [
+        384006168,
+        384016682
+      ],
+      "elapsed_sec": 9.742,
+      "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+      "mode": "device-full",
+      "parallel_size": 8,
+      "shard_rows": 48002086,
+      "storage": "device",
+      "table_rows": 384016688,
+      "total_bytes_8cards": 202760811264,
+      "zero_fill": false
+    },
+    "entry_name": "l3_decode_fwd_dspark",
+    "hbm_per_card_bytes": {
+      "engram": 25345101408,
+      "estimated_total_with_ring": 74374911940,
+      "kv_cache_pools": 137965824,
+      "resident_tensors_total": 72227428292,
+      "ring_heap_reserved": 2147483648,
+      "rope_state_scratch": 107802396,
+      "weights": 46636558664
+    },
+    "host_orch_opt": {
+      "already_optimized": false,
+      "entry_digest_synced": true,
+      "entry_name": "l3_decode_fwd_dspark",
+      "hoisted_invariant_tensors": 6,
+      "hoisted_rank_columns": 136,
+      "inlined_rank_columns": 136,
+      "loops_rewritten": 1,
+      "optimized": true,
+      "orig_path": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682/compiled/orchestration/host_orch.py.orig",
+      "path": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682/compiled/orchestration/host_orch.py"
+    },
+    "kv_cache": {
+      "agg_gib_per_s": 1.5,
+      "bytes_per_card": 137965824,
+      "crc32_verified": true,
+      "elapsed_sec": 0.685,
+      "mode": "real_snapshot_exact",
+      "pools": [
+        {
+          "bytes_8cards": 86507520,
+          "bytes_per_card": 10813440,
+          "crc32_verified": true,
+          "elapsed_sec": 0.056,
+          "lz4_blocks_checked": 24,
+          "pool": "window_cache_pool"
+        },
+        {
+          "bytes_8cards": 758661120,
+          "bytes_per_card": 94832640,
+          "crc32_verified": true,
+          "elapsed_sec": 0.431,
+          "lz4_blocks_checked": 184,
+          "pool": "compressed_cache_pool"
+        },
+        {
+          "bytes_8cards": 168591360,
+          "bytes_per_card": 21073920,
+          "crc32_verified": true,
+          "elapsed_sec": 0.103,
+          "lz4_blocks_checked": 48,
+          "pool": "index_cache_pool"
+        },
+        {
+          "bytes_8cards": 10536960,
+          "bytes_per_card": 1317120,
+          "crc32_verified": true,
+          "elapsed_sec": 0.013,
+          "lz4_blocks_checked": 8,
+          "pool": "index_cache_scale_pool"
+        },
+        {
+          "bytes_8cards": 1572864,
+          "bytes_per_card": 196608,
+          "crc32_verified": true,
+          "elapsed_sec": 0.007,
+          "lz4_blocks_checked": 8,
+          "pool": "state_cache_pool"
+        },
+        {
+          "bytes_8cards": 77856768,
+          "bytes_per_card": 9732096,
+          "crc32_verified": true,
+          "elapsed_sec": 0.046,
+          "lz4_blocks_checked": 24,
+          "pool": "draft_window_cache"
+        }
+      ],
+      "snapshot_dir": "$OUTPUT/snapshots/full_128k_r1",
+      "total_bytes_8cards": 1103726592
+    },
+    "weights": {
+      "agg_gib_per_s": 28.62,
+      "backing_weight_profile": "ep8_eplb0_t384x48_d128x16",
+      "bytes_per_card": 46636558664,
+      "elapsed_sec": 12.14,
+      "per_card_gib_per_s": 3.58,
+      "phases": [
+        {
+          "agg_gib_per_s": 19.9,
+          "bytes_8cards": 14914818048,
+          "bytes_per_card": 1864352256,
+          "elapsed_sec": 0.698,
+          "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+        },
+        {
+          "agg_gib_per_s": 0.75,
+          "bytes_8cards": 1323827200,
+          "bytes_per_card": 165478400,
+          "elapsed_sec": 1.645,
+          "phase": "[2/6] LM-Head BF16-NZ (TP=8)"
+        },
+        {
+          "agg_gib_per_s": 22.55,
+          "bytes_8cards": 55396830720,
+          "bytes_per_card": 6924603840,
+          "elapsed_sec": 2.288,
+          "phase": "[3/6] Target backbone shared weights (40 layers)"
+        },
+        {
+          "agg_gib_per_s": 9.12,
+          "bytes_8cards": 4169464896,
+          "bytes_per_card": 521183112,
+          "elapsed_sec": 0.426,
+          "phase": "[4/6] Drafter shared weights (3 layers)"
+        },
+        {
+          "agg_gib_per_s": 41.92,
+          "bytes_8cards": 1258782720,
+          "bytes_per_card": 157347840,
+          "elapsed_sec": 0.028,
+          "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 39.57,
+          "bytes_8cards": 96259276800,
+          "bytes_per_card": 12032409600,
+          "elapsed_sec": 2.265,
+          "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 40.66,
+          "bytes_8cards": 96259276800,
+          "bytes_per_card": 12032409600,
+          "elapsed_sec": 2.205,
+          "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 59.39,
+          "bytes_8cards": 96259276800,
+          "bytes_per_card": 12032409600,
+          "elapsed_sec": 1.51,
+          "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+        },
+        {
+          "agg_gib_per_s": 53.4,
+          "bytes_8cards": 7250915328,
+          "bytes_per_card": 906364416,
+          "elapsed_sec": 0.126,
+          "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+        }
+      ],
+      "tensor_count": 83,
+      "total_bytes_8cards": 373092469312,
+      "transfer_mode": "MAP_SHARED-DMA",
+      "weight_profile": "ep8_eplb0_t384x48_d128x16"
+    },
+    "worker_prepare_sec": 1.766
+  },
+  "token_check": {
+    "limit": 64,
+    "matched_tokens": 512,
+    "passed": true,
+    "passed_requests": 8,
+    "requests": [
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 0,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 1,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 2,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 3,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 4,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 5,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 6,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      },
+      {
+        "actual_tokens": 64,
+        "first_mismatch": null,
+        "matched_tokens": 64,
+        "passed": true,
+        "rank": 7,
+        "reference_tokens": 64,
+        "request": 0,
+        "required_tokens": 64
+      }
+    ],
+    "required_tokens": 512,
+    "source": "verified_step_equalities",
+    "total_requests": 8
+  },
+  "verified_steps": 40
+}
