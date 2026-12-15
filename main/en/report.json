@@ -1,5 +1,6 @@
 {
   "accuracy": {
+    "accuracy_mode": "token",
     "artifact_dir": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682",
     "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
     "conf_atol": 0.0001,
@@ -250,6 +251,12 @@
     "global_active_requests": 8,
     "lm_head_tp": 8,
     "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+    "mtp_draft_topk": {
+      "k": 10,
+      "overlap": 1.0,
+      "rows": 660,
+      "warning": false
+    },
     "passed": true,
     "passed_steps": 40,
     "post_state_checked": true,
@@ -995,6 +1002,7 @@
         "step_wall_ms": 21.54
       }
     ],
+    "strict_passed": true,
     "telemetry": {
       "artifact_dir": "$OUTPUT/artifacts/ep8_eplb0_gb128_rb16_real_acc0_tp8_wb40_db3_pk1_eng-device-full_p8_rows384016682",
       "artifact_format": "v41_dspark_compiled_case_v3",
@@ -1175,14 +1183,105 @@
       },
       "worker_prepare_sec": 1.766
     },
+    "token_check": {
+      "limit": 64,
+      "matched_tokens": 512,
+      "passed": true,
+      "passed_requests": 8,
+      "requests": [
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 0,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 1,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 2,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 3,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 4,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 5,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 6,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        },
+        {
+          "actual_tokens": 64,
+          "first_mismatch": null,
+          "matched_tokens": 64,
+          "passed": true,
+          "rank": 7,
+          "reference_tokens": 64,
+          "request": 0,
+          "required_tokens": 64
+        }
+      ],
+      "required_tokens": 512,
+      "source": "verified_step_equalities",
+      "total_requests": 8
+    },
     "verified_steps": 40
   },
   "command_line": "python3 scripts/v41_dspark_eval/eval.py report --show-sample --lang en --accuracy \"$BUNDLE/main/accuracy\" --perf-dir \"$BUNDLE/main/perf\" --output-dir \"$OUTPUT/main/en\" --log-file \"$OUTPUT/main/en/report.log\"",
   "engram_scope": "full",
   "environment": {
     "cann_home": "$ASCEND_HOME_PATH",
-    "captured_at_local": "2026-12-15T02:23:26+08:00",
-    "captured_at_utc": "2026-12-14T18:23:26+00:00",
+    "captured_at_local": "2026-12-15T10:38:21+08:00",
+    "captured_at_utc": "2026-12-15T02:38:21+00:00",
     "hostname": "[host redacted]",
     "model_dir": "$MODEL_DIR",
     "model_dir_exists": true,
@@ -1266,8 +1365,8 @@
         "present": true
       },
       "suite": {
-        "branch": "HEAD",
-        "commit": "0260b8464984915b13b414f8c045729cc8d81453",
+        "branch": "lwDavid/test-scripts",
+        "commit": "65a3647425b51df8146a5b26b6ea5eecaaf81fd5",
         "dirty": false,
         "path": "$SUITE",
         "present": true
@@ -1284,8 +1383,8 @@
     "markdown": "main/en/report.md",
     "terminal_log": "main/en/report.log"
   },
-  "generated_at_local": "2026-12-15T02:23:26+08:00",
-  "generated_at_utc": "2026-12-14T18:23:26+00:00",
+  "generated_at_local": "2026-12-15T10:38:21+08:00",
+  "generated_at_utc": "2026-12-15T02:38:21+00:00",
   "language": "en",
   "overall_status": "PASS",
   "performance": {
@@ -1302,6 +1401,11 @@
         "compiled_per_rank_batch": 8,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 25102.26,
+        "device_tok_s_card": 3137.78,
+        "device_tok_s_user": 392.22,
+        "device_tpot_ms": 2.5496,
+        "device_wall_median_ms": 8.9235,
         "devices": [
           0,
           1,
@@ -1955,6 +2059,11 @@
         "compiled_per_rank_batch": 16,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 44611.74,
+        "device_tok_s_card": 5576.47,
+        "device_tok_s_user": 348.53,
+        "device_tpot_ms": 2.8692,
+        "device_wall_median_ms": 10.0422,
         "devices": [
           0,
           1,
@@ -2608,6 +2717,11 @@
         "compiled_per_rank_batch": 32,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 65275.67,
+        "device_tok_s_card": 8159.46,
+        "device_tok_s_user": 254.98,
+        "device_tpot_ms": 3.9218,
+        "device_wall_median_ms": 13.7264,
         "devices": [
           0,
           1,
@@ -3261,6 +3375,11 @@
         "compiled_per_rank_batch": 64,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 79310.28,
+        "device_tok_s_card": 9913.79,
+        "device_tok_s_user": 154.9,
+        "device_tpot_ms": 6.4557,
+        "device_wall_median_ms": 22.5948,
         "devices": [
           0,
           1,
@@ -3914,6 +4033,11 @@
         "compiled_per_rank_batch": 128,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 86621.31,
+        "device_tok_s_card": 10827.66,
+        "device_tok_s_user": 84.59,
+        "device_tpot_ms": 11.8216,
+        "device_wall_median_ms": 41.3755,
         "devices": [
           0,
           1,
@@ -4567,6 +4691,11 @@
         "compiled_per_rank_batch": 256,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 90817.64,
+        "device_tok_s_card": 11352.2,
+        "device_tok_s_user": 44.34,
+        "device_tpot_ms": 22.5507,
+        "device_wall_median_ms": 78.9274,
         "devices": [
           0,
           1,
@@ -5212,7 +5341,7 @@
     ],
     "skipped": []
   },
-  "report_id": "v41_dspark_eval_20261215_022326",
+  "report_id": "v41_dspark_eval_20261215_103821",
   "schema_version": "v41_dspark_eval_report/v2",
   "scope": "End-to-End Accuracy + Performance",
   "verbosity": "verbose"

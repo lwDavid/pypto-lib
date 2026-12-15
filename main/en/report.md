@@ -1,10 +1,10 @@
 # DeepSeek V4.1 Flash · DSpark evaluation report
 
-2026-12-15T02:23:26+08:00 · 2026-12-14T18:23:26+00:00 UTC
+2026-12-15T10:38:21+08:00 · 2026-12-15T02:38:21+00:00 UTC
 
 ## Results at a glance
 
-- **Accuracy PASS**. 40 of 40 steps passed and 40 matched bit for bit.
+- **Accuracy passed (token)  ·  Token agreement  ·  8/8 requests, 512/512 matching output tokens  ·  Strict checks 40/40 steps passed, 40 bit-exact**
 - **Performance** covers 6 cases across EP64 equivalent.
 
 A dash indicates an unrecorded or inapplicable value.
@@ -24,6 +24,35 @@ A dash indicates an unrecorded or inapplicable value.
 | KV snapshot | $OUTPUT/snapshots/full_128k_r1 |
 | Snapshot ID | 91e8721935ee45a9a62ffcbb2f11ef13 |
 | Verification time | 38.77s |
+
+### Token agreement
+
+Token agreement  ·  8/8 requests, 512/512 matching output tokens
+
+Compare the first 64 accepted output IDs per request after capture, ignoring padding and step boundaries. Early EOS must match at the same position and counts as a token. A shorter prefix without EOS fails.
+
+Derived offline from the matching reference trace and exact count and ID checks at every measured step. No inference was rerun.
+
+| Rank | Request | Actual length | Reference length | Matched / required | First mismatch (1-based) | Passed |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 1 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 2 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 3 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 4 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 5 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 6 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+| 7 | 0 | 64 | 64 | 64 / 64 | — | Yes |
+
+### Draft diagnostic
+
+MTP draft Top-10 overlap 100.00% over 660 comparable positions (diagnostic only)
+
+Rank published MTP candidates by score and compare sets only for matching output and prior draft prefixes within the window. Overlap below 90% is a warning only.
+
+### Strict step checks
+
+Only token agreement determines the verdict. Step checks are diagnostic.
 
 Each step checks live request state and MTP cache rows. The committed field checks proposal publication.
 Output and MTP confidences use an absolute tolerance. All other checked tensors, including recorded step 0 hidden states, must match bit for bit.
@@ -112,6 +141,19 @@ B counts requests per physical card. GB = 8 × B. Equivalent EP adjusts local ex
 
 One decode call processes the entire batch per step. Verification covers every active request's width and accepted count on every round, and its final decode position after timing.
 
+### Device performance (Device wall)
+
+This table divides Device wall by measured acceptance and uses unrounded TPOT for all throughputs. The detailed table below retains the original timing source.
+
+| EP | B/card | Accepted | Device wall (ms) | TPOT (ms/token) | User (tok/s) | Card (tok/s) | 8 cards (tok/s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| EP64 equivalent | 8 | 3.5 | 8.9235 | 2.5496 | 392.22 | 3,137.78 | 25,102.26 |
+| EP64 equivalent | 16 | 3.5 | 10.0422 | 2.8692 | 348.53 | 5,576.47 | 44,611.74 |
+| EP64 equivalent | 32 | 3.5 | 13.7264 | 3.9218 | 254.98 | 8,159.46 | 65,275.67 |
+| EP64 equivalent | 64 | 3.5 | 22.5948 | 6.4557 | 154.90 | 9,913.79 | 79,310.28 |
+| EP64 equivalent | 128 | 3.5 | 41.3755 | 11.8216 | 84.59 | 10,827.66 | 86,621.31 |
+| EP64 equivalent | 256 | 3.5 | 78.9274 | 22.5507 | 44.34 | 11,352.20 | 90,817.64 |
+
 ### Step latency, TPOT and throughput
 
 | EP | B/card | GB | Routing | EPLB | Measured acceptance | AICore wall (ms) | Device wall (ms) | Primary TPOT (ms) | Fastest TPOT (ms) | DPS/card (tok/s) |
@@ -185,9 +227,6 @@ DSpark proposes 3 tokens per step with a verification width of 4 per request.
 - Accuracy · devices 0,1,2,3,4,5,6,7
 - Performance · EP64 · devices 0,1,2,3,4,5,6,7 · GB 64, 128, 256, 512, 1024, 2048
 - Measurement log main/run-zh.log
-- Measurement log main/run-zh.log
-- Measurement log main/run-zh.log
-- Measurement log main/run-zh.log
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
@@ -205,7 +244,7 @@ Verified the loaded simpler native extension at `6fd84a3e4271acacba80d0241442b5c
 
 | Runtime | Recorded value |
 |---|---|
-| Host and OS | [host redacted], Linux (aarch64) |
+| Host and OS | &#91;host redacted&#93;, Linux (aarch64) |
 | Python / PyTorch | 3.11.6, 2.7.1+cpu |
 | CANN / PTOAS | $ASCEND_HOME_PATH, $PTOAS_ROOT |
 | Checkpoint | $MODEL_DIR |
@@ -217,7 +256,7 @@ These versions were detected when writing this report. Measurement records ident
 
 | Component | Requested | Actual version or commit | Check | Branch | Modified | Path |
 |---|---|---|---|---|---|---|
-| Evaluation suite | — | 0260b8464984915b13b414f8c045729cc8d81453 | — | HEAD | No | $SUITE |
+| Evaluation suite | — | 65a3647425b51df8146a5b26b6ea5eecaaf81fd5 | — | lwDavid/test-scripts | No | $SUITE |
 | pypto-lib | c9e13c9a489d78d937b6b530480ee29f86d51b51 | c9e13c9a489d78d937b6b530480ee29f86d51b51 | Matched | HEAD | No | $PYPTO_LIB_ROOT |
 | pypto | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | 0fe61b9c6c0487761a68ef2076e8a5ed836c5b64 | Matched | HEAD | No | $PYPTO_SRC |
 | simpler | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | 6fd84a3e4271acacba80d0241442b5c7e89fffd4 | Matched | HEAD | No | $SIMPLER_ROOT |
@@ -239,7 +278,7 @@ PyPTO records `ceb99e6a1b484c4dc94145ad17194dd1c69eb96c` for runtime. This run p
 
 | Item | Value |
 |---|---|
-| Report ID | v41_dspark_eval_20261215_022326 |
+| Report ID | v41_dspark_eval_20261215_103821 |
 | Schema | v41_dspark_eval_report/v2 |
 | Markdown | main/en/report.md |
 | JSON | main/en/report.json |
