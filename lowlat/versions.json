@@ -1,0 +1,28 @@
+{
+  "base_driver": "df1e7aa77fa069500d19f96abbbccd5cfbd6ba2a",
+  "build_id": "a7c4ed49f1eddae49aee26dfefba499d187d0f24bc772858b10c3be1fefab478",
+  "calendar_pgo": "default",
+  "cann": "9.3.0",
+  "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+  "driver": "c067ab5267402c79cb704121ecf436ad42ec22a6",
+  "measured_at": "2026-12-18T20:22:09+08:00",
+  "model_tree": "1d3e4e64c9fd1b694dae22ce8cd7f19a338ca251",
+  "outer_calendar_hash": "BLAKE2b-64 of ordered input specs for each case",
+  "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
+  "ptoas": "0.80",
+  "pypto": "6cf29c34128ea5af279380c4303e745a6012d746",
+  "pypto_lib": "c067ab5267402c79cb704121ecf436ad42ec22a6",
+  "serving": {
+    "build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
+    "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+    "pypto": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+    "pypto_lib": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+    "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+    "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
+  },
+  "simpler": "959e440f3b2aed675884daa4ba30cbde06c0ad6e",
+  "snapshot_ids": {
+    "131072": "91e8721935ee45a9a62ffcbb2f11ef13",
+    "16384": "8e7ee95bfa7641a1b70baf4e5e1e1709"
+  }
+}

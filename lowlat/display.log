@@ -1,0 +1,78 @@
+Lowlat Simpler 959e440f3b2aed675884daa4ba30cbde06c0ad6e
+TP8 · real · A5 (0, 1, 2, 3, 4, 5, 6, 7) · trace $LOCAL
+20:21:21  +00:06.0  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+20:21:29  +00:13.9  [Engram]   10.8%  完整权重  ·  engram_payload  ·  L1  |  20.31 GiB / 188.84 GiB  |  用时 1.00s  |  20.22 GiB/s  |  剩余 8.33s
+20:21:30  +00:14.9  [Engram]   21.4%  完整权重  ·  engram_payload  ·  L1  |  40.44 GiB / 188.84 GiB  |  用时 2.01s  |  20.07 GiB/s  |  剩余 7.39s
+20:21:31  +00:15.9  [Engram]   32.7%  完整权重  ·  engram_payload  ·  L1  |  61.75 GiB / 188.84 GiB  |  用时 3.02s  |  20.47 GiB/s  |  剩余 6.21s
+20:21:32  +00:16.9  [Engram]   43.4%  完整权重  ·  engram_payload  ·  L1  |  82.00 GiB / 188.84 GiB  |  用时 4.02s  |  20.39 GiB/s  |  剩余 5.24s
+20:21:33  +00:18.0  [Engram]   53.7%  完整权重  ·  engram_payload  ·  L14  |  101.49 GiB / 188.84 GiB  |  用时 5.03s  |  20.20 GiB/s  |  剩余 4.32s
+20:21:34  +00:19.0  [Engram]   63.5%  完整权重  ·  engram_payload  ·  L14  |  119.99 GiB / 188.84 GiB  |  用时 6.03s  |  19.89 GiB/s  |  剩余 3.46s
+20:21:35  +00:20.0  [Engram]   74.2%  完整权重  ·  engram_payload  ·  L14  |  140.18 GiB / 188.84 GiB  |  用时 7.04s  |  19.92 GiB/s  |  剩余 2.44s
+20:21:36  +00:21.0  [Engram]   84.4%  完整权重  ·  engram_payload  ·  L14  |  159.43 GiB / 188.84 GiB  |  用时 8.04s  |  19.83 GiB/s  |  剩余 1.48s
+20:21:37  +00:22.0  [Engram]   94.3%  完整权重  ·  engram_payload  ·  L14  |  178.01 GiB / 188.84 GiB  |  用时 9.04s  |  19.68 GiB/s  |  剩余 0.55s
+20:21:38  +00:22.7  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 9.76s  |  18.77 GiB/s  |  剩余 0.30s
+20:21:38  +00:23.3  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.33s  |  18.28 GiB/s
+20:21:38  +00:23.3  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.34s，总带宽 18.27 GiB/s。
+Uploading 88 resident weight tensors for TP8
+20:21:41  +00:26.5  [权重]   13.9%  TP8 R4 routed_w13  |  44.83 GiB / 323.15 GiB  |  用时 1.00s  |  44.65 GiB/s  |  剩余 6.23s
+20:21:42  +00:27.5  [权重]   27.3%  TP8 R5 routed_w13  |  88.08 GiB / 323.15 GiB  |  用时 2.01s  |  43.92 GiB/s  |  剩余 5.35s
+20:21:43  +00:28.5  [权重]   39.6%  TP8 R3 routed_w13  |  127.83 GiB / 323.15 GiB  |  用时 3.01s  |  42.48 GiB/s  |  剩余 4.60s
+20:21:44  +00:29.5  [权重]   53.1%  TP8 R2 routed_w13  |  171.58 GiB / 323.15 GiB  |  用时 4.01s  |  42.77 GiB/s  |  剩余 3.54s
+20:21:45  +00:30.5  [权重]   66.9%  TP8 R2 routed_w2  |  216.24 GiB / 323.15 GiB  |  用时 5.01s  |  43.14 GiB/s  |  剩余 2.48s
+20:21:46  +00:31.5  [权重]   79.4%  TP8 R4 routed_w2  |  256.49 GiB / 323.15 GiB  |  用时 6.03s  |  42.57 GiB/s  |  剩余 1.57s
+20:21:47  +00:32.5  [权重]   89.3%  TP8 R1 draft_routed_w2  |  288.59 GiB / 323.15 GiB  |  用时 7.03s  |  41.05 GiB/s  |  剩余 0.84s
+20:21:49  +00:34.0  [权重]   90.4%  TP8 R6 routed_w13  |  292.13 GiB / 323.15 GiB  |  用时 8.57s  |  34.07 GiB/s  |  剩余 0.91s
+20:21:50  +00:35.1  [权重]   92.4%  TP8 R5 routed_w2  |  298.43 GiB / 323.15 GiB  |  用时 9.58s  |  31.16 GiB/s  |  剩余 0.79s
+20:21:51  +00:36.1  [权重]   96.1%  TP8 R5 routed_w2  |  310.68 GiB / 323.15 GiB  |  用时 10.61s  |  29.29 GiB/s  |  剩余 0.43s
+20:21:52  +00:37.1  [权重]   97.5%  TP8 R6 routed_w2  |  315.17 GiB / 323.15 GiB  |  用时 11.63s  |  27.10 GiB/s  |  剩余 0.29s
+20:21:53  +00:38.3  [权重]   97.9%  TP8 R6 routed_w2  |  316.42 GiB / 323.15 GiB  |  用时 12.84s  |  24.64 GiB/s  |  剩余 0.27s
+20:21:54  +00:39.4  [权重]   98.1%  TP8 R6 routed_w2  |  317.17 GiB / 323.15 GiB  |  用时 13.97s  |  22.70 GiB/s  |  剩余 0.26s
+20:21:56  +00:40.8  [权重]   98.4%  TP8 R6 routed_w2  |  317.92 GiB / 323.15 GiB  |  用时 15.34s  |  20.73 GiB/s  |  剩余 0.25s
+20:21:57  +00:41.8  [权重]   99.9%  TP8 R6 draft_routed_w2  |  323.13 GiB / 323.15 GiB  |  用时 16.34s  |  19.77 GiB/s  |  剩余 0.00s
+20:21:57  +00:41.8  [权重]  100.0%  TP8  |  323.15 GiB / 323.15 GiB  |  用时 16.35s  |  19.77 GiB/s
+Restoring single request at position 16388
+Step 1/110 · anchor 16389 · accepted 1 tokens
+Step 20/110 · anchor 16484 · accepted 96 tokens
+Step 40/110 · anchor 16584 · accepted 196 tokens
+Step 60/110 · anchor 16684 · accepted 296 tokens
+Step 80/110 · anchor 16784 · accepted 396 tokens
+Step 100/110 · anchor 16884 · accepted 496 tokens
+Step 110/110 · anchor 16934 · accepted 546 tokens
+Restoring single request at position 131079
+Step 1/110 · anchor 131080 · accepted 1 tokens
+Step 20/110 · anchor 131175 · accepted 96 tokens
+Step 40/110 · anchor 131275 · accepted 196 tokens
+Step 60/110 · anchor 131375 · accepted 296 tokens
+Step 80/110 · anchor 131475 · accepted 396 tokens
+Step 100/110 · anchor 131575 · accepted 496 tokens
+Step 110/110 · anchor 131625 · accepted 546 tokens
+# DeepSeek V4.1 Flash · Single-request low-latency decode
+
+Each TP group serves one request. Warmup advances state and is excluded from timings and token totals.
+
+## Cases
+
+| Case | Mode / stage | TP | Prompt tokens | Measured positions [start, end) | Warmup / rounds | Accepted tokens | Tokens/step | Serving check | Repeat check |
+|---|---|---:|---:|---|---|---:|---:|---|---|
+| 1 | Real · B1 K7 fixed 5 / perf | 8 | 16384 | [16434, 16934) | 10 / 100 | 500 | 5.000 | Performance only | — |
+| 2 | Real · B1 K7 fixed 5 / perf | 8 | 131072 | [131125, 131625) | 10 / 100 | 500 | 5.000 | Performance only | — |
+
+## Latency
+
+Percentiles and means use the maximum rank time per step. The fastest rank has the lowest individual median. TPOT divides total measured time by accepted tokens counted once per TP group.
+
+| Case | Metric | Fastest rank median ms | P50 ms | P90 ms | P99 ms | Mean ms | TPOT ms | token/s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | AICore wall | R7 8.136 | 8.383 | 8.733 | 9.398 | 8.377 | 1.675 | 596.89 |
+| 1 | Device wall | R7 8.155 | 8.406 | 8.753 | 9.418 | 8.396 | 1.679 | 595.51 |
+| 2 | AICore wall | R2 8.346 | 8.663 | 8.886 | 9.054 | 8.635 | 1.727 | 579.04 |
+| 2 | Device wall | R2 8.365 | 8.683 | 8.905 | 9.072 | 8.654 | 1.731 | 577.80 |
+
+## Run details
+
+- **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `8e7ee95bfa7641a1b70baf4e5e1e1709` · rank 0 · request 0
+  - model `c067ab5267402c79cb704121ecf436ad42ec22a6` · Simpler `959e440f3b2aed675884daa4ba30cbde06c0ad6e` · build `a7c4ed49f1eddae49aee26dfefba499d187d0f24bc772858b10c3be1fefab478` · trace `strace.log`
+- **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `91e8721935ee45a9a62ffcbb2f11ef13` · rank 0 · request 0
+  - model `c067ab5267402c79cb704121ecf436ad42ec22a6` · Simpler `959e440f3b2aed675884daa4ba30cbde06c0ad6e` · build `a7c4ed49f1eddae49aee26dfefba499d187d0f24bc772858b10c3be1fefab478` · trace `strace.log`
+
+Report · $LOCAL
