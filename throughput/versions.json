@@ -1,0 +1,46 @@
+{
+  "base_driver": "df1e7aa77fa069500d19f96abbbccd5cfbd6ba2a",
+  "cann": "9.3.0",
+  "capture_driver": "b82c5785115129383db7917ab9ff4958b5be0442",
+  "capture_manifest_sha256": "3983f46080bce0f55424f3d01e0aff1bac1678ee3c1b734ad360438b8fdfd587",
+  "capture_pins": {
+    "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+    "ptoas": "0.80",
+    "pypto": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+    "pypto_lib": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+    "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+    "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
+  },
+  "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+  "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+  "decode_source_identity": "b764e787584cd1c47bc302499ac559eb935eae95c263f62cef3c5b2dfdc926db",
+  "driver": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+  "measured_at": "2026-12-18T19:16:19+08:00",
+  "pins": {
+    "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+    "ptoas": "0.80",
+    "pypto": "6cf29c34128ea5af279380c4303e745a6012d746",
+    "pypto_lib": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+    "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+    "simpler": "376e79aea27eeddfdc229483d07ec1e67e56cc7a"
+  },
+  "prompts_file_sha256": "466e653cdd6af2bcf6c77387458c94b9a766371626f77f4c261e8c78dec9bfaa",
+  "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+  "ptoas": "0.80",
+  "pypto": "6cf29c34128ea5af279380c4303e745a6012d746",
+  "pypto_lib": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+  "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+  "replay_patch_sha256": "273042fbc1c86ff592dadef3e0d6772c57248e9d92242f37dfe0b82d693bfdcc",
+  "scope": "Performance-only replay of the authentic public full-Engram 128K capture. The capture and decode programs use different model revisions.",
+  "serving": {
+    "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+    "ptoas": "0.80",
+    "pypto": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
+    "pypto_lib": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
+    "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+    "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
+  },
+  "serving_build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
+  "simpler": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+  "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13"
+}

@@ -1,0 +1,4072 @@
+{
+  "accuracy": null,
+  "command_line": "python3 $LOCAL report --config $LOCAL --perf-dir $LOCAL --output-dir $LOCAL --log-file $LOCAL --lang zh --no-show-sample",
+  "engram_scope": "full",
+  "environment": {
+    "cann_home": "$LOCAL",
+    "captured_at_local": "2026-12-18T19:16:30+08:00",
+    "captured_at_utc": "2026-12-18T11:16:30+00:00",
+    "hostname": "[host]",
+    "model_dir": "$LOCAL",
+    "model_dir_exists": true,
+    "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+    "pins": {
+      "pto_isa": {
+        "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "path": "$LOCAL",
+        "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "status": "ok"
+      },
+      "ptoas": {
+        "actual": "0.80",
+        "path": "$LOCAL",
+        "requested": "0.80",
+        "status": "ok"
+      },
+      "pypto": {
+        "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+        "path": "$LOCAL",
+        "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+        "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+        "status": "ok"
+      },
+      "pypto_lib": {
+        "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+        "path": "$LOCAL",
+        "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+        "status": "ok",
+        "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+      },
+      "pypto_serving": {
+        "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "path": "$LOCAL",
+        "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "status": "ok"
+      },
+      "simpler": {
+        "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+        "path": "$LOCAL",
+        "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+        "status": "ok"
+      }
+    },
+    "ptoas_root": "$LOCAL",
+    "python_version": "3.11.6",
+    "repos": {
+      "pto_isa": {
+        "branch": "HEAD",
+        "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+        "dirty": false,
+        "path": "$LOCAL",
+        "present": true
+      },
+      "pypto": {
+        "branch": "HEAD",
+        "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+        "dirty": true,
+        "path": "$LOCAL",
+        "present": true
+      },
+      "pypto_lib": {
+        "branch": "HEAD",
+        "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+        "dirty": false,
+        "path": "$LOCAL",
+        "present": true
+      },
+      "pypto_serving": {
+        "branch": "main",
+        "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+        "dirty": false,
+        "path": "$LOCAL",
+        "present": true
+      },
+      "simpler": {
+        "branch": "HEAD",
+        "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+        "dirty": false,
+        "path": "$LOCAL",
+        "present": true
+      },
+      "suite": {
+        "branch": "HEAD",
+        "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+        "dirty": false,
+        "path": "$LOCAL",
+        "present": true
+      }
+    },
+    "terminal_log": "$LOCAL",
+    "torch_version": "2.7.1+cpu",
+    "workdir": "$LOCAL"
+  },
+  "environment_scope": "report_generation",
+  "files": {
+    "csv": "$LOCAL",
+    "json": "$LOCAL",
+    "markdown": "$LOCAL",
+    "terminal_log": "$LOCAL"
+  },
+  "generated_at_local": "2026-12-18T19:16:30+08:00",
+  "generated_at_utc": "2026-12-18T11:16:30+00:00",
+  "language": "zh",
+  "overall_status": "COMPLETED",
+  "performance": {
+    "comparison": null,
+    "primary": [
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb64_rb8_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 35.69,
+        "case_key": "ep64_eplb1_gb64_rb8_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 8.482,
+        "compiled_per_rank_batch": 8,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 26297.87,
+        "device_tok_s_card": 3287.23,
+        "device_tok_s_user": 410.9,
+        "device_tpot_ms": 2.4337,
+        "device_wall_median_ms": 8.5178,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 32768,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T17:31:04+08:00",
+          "captured_at_utc": "2026-12-18T09:31:04+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 8.4079,
+        "global_batch": 64,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 44695925956,
+          "kv_cache_pools": 1010529536,
+          "resident_tensors_total": 42548442308,
+          "ring_heap_reserved": 2147483648,
+          "rope_state_scratch": 105228956,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.1556,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 195,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 3330.2,
+        "per_card_tok_per_s_slowest": 3301.77,
+        "per_rank_batch": 8,
+        "per_rank_verify_rows": 32,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "85e39f2a67e67318635818123ec5995b7f042584464aa3b6ba2cd0b785bb0073",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 64,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 8.4803,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 8.5136,
+          "collective_step_mean_ms": 8.483,
+          "collective_step_median_ms": 8.482,
+          "collective_step_min_ms": 8.444,
+          "device_wall_per_rank_median_ms": {
+            "0": 8.5178,
+            "1": 8.5082,
+            "2": 8.5017,
+            "3": 8.4741,
+            "4": 8.5006,
+            "5": 8.4661,
+            "6": 8.4537,
+            "7": 8.4437
+          },
+          "fastest_rank": 7,
+          "fastest_rank_median_ms": 8.4079,
+          "host_launch_skew_max_ms": 0.1739,
+          "host_launch_skew_median_ms": 0.1556,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 8.4803,
+            "1": 8.4706,
+            "2": 8.463,
+            "3": 8.4376,
+            "4": 8.4625,
+            "5": 8.4289,
+            "6": 8.4167,
+            "7": 8.4079
+          },
+          "per_rank_raw_us": {
+            "0": [
+              8513.632,
+              8492.525,
+              8473.892,
+              8478.029,
+              8480.393,
+              8499.429,
+              8473.592,
+              8480.164,
+              8488.449,
+              8444.005
+            ],
+            "1": [
+              8510.738,
+              8482.416,
+              8470.162,
+              8483.512,
+              8470.973,
+              8482.753,
+              8462.693,
+              8469.867,
+              8466.965,
+              8432.027
+            ],
+            "2": [
+              8501.447,
+              8480.071,
+              8434.883,
+              8475.948,
+              8460.058,
+              8476.378,
+              8459.457,
+              8465.971,
+              8446.884,
+              8432.726
+            ],
+            "3": [
+              8467.341,
+              8453.313,
+              8429.586,
+              8453.562,
+              8445.087,
+              8439.492,
+              8435.624,
+              8432.534,
+              8416.501,
+              8389.841
+            ],
+            "4": [
+              8457.938,
+              8464.989,
+              8464.463,
+              8461.617,
+              8464.747,
+              8457.419,
+              8463.706,
+              8420.282,
+              8463.338,
+              8439.549
+            ],
+            "5": [
+              8480.196,
+              8428.067,
+              8438.046,
+              8439.973,
+              8429.658,
+              8437.577,
+              8418.373,
+              8418.07,
+              8423.609,
+              8415.674
+            ],
+            "6": [
+              8442.268,
+              8406.303,
+              8416.629,
+              8416.793,
+              8420.795,
+              8444.338,
+              8415.948,
+              8447.483,
+              8402.995,
+              8410.354
+            ],
+            "7": [
+              8424.144,
+              8413.538,
+              8400.405,
+              8416.665,
+              8413.204,
+              8410.001,
+              8405.89,
+              8401.68,
+              8403.273,
+              8397.276
+            ]
+          },
+          "per_round_collective_ms": [
+            8.5136,
+            8.4925,
+            8.4739,
+            8.4835,
+            8.4804,
+            8.4994,
+            8.4736,
+            8.4802,
+            8.4884,
+            8.444
+          ],
+          "slowest_rank": 0,
+          "slowest_rank_median_ms": 8.4803,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 32768,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 17.07,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 11.065,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 44695925956,
+            "kv_cache_pools": 1010529536,
+            "resident_tensors_total": 42548442308,
+            "ring_heap_reserved": 2147483648,
+            "rope_state_scratch": 105228956,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 2.84,
+            "bytes_per_card": 1010529536,
+            "crc32_verified": true,
+            "elapsed_sec": 2.655,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 540672000,
+                "bytes_per_card": 67584000,
+                "crc32_verified": true,
+                "elapsed_sec": 0.362,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 6064128000,
+                "bytes_per_card": 758016000,
+                "crc32_verified": true,
+                "elapsed_sec": 2.04,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 1347584000,
+                "bytes_per_card": 168448000,
+                "crc32_verified": true,
+                "elapsed_sec": 0.091,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 84224000,
+                "bytes_per_card": 10528000,
+                "crc32_verified": true,
+                "elapsed_sec": 0.033,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 7077888,
+                "bytes_per_card": 884736,
+                "crc32_verified": true,
+                "elapsed_sec": 0.009,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 40550400,
+                "bytes_per_card": 5068800,
+                "crc32_verified": true,
+                "elapsed_sec": 0.028,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 64,
+            "target_requests_per_rank": 8,
+            "total_bytes_8cards": 8084236288,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 16.49,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 7.269,
+            "per_card_gib_per_s": 2.06,
+            "phases": [
+              {
+                "agg_gib_per_s": 17.0,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.817,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 5.98,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.65,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 19.25,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 2.681,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 6.65,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.584,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.07,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.008,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 20.78,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.007,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 37.45,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.349,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 36.71,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.356,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 37.0,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.353,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 32.2,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.039,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 2.874
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 2.4023,
+        "tpot_slowest_ms": 2.4229,
+        "verified_requests": 64,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      },
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb128_rb16_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 39.78,
+        "case_key": "ep64_eplb1_gb128_rb16_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 9.4431,
+        "compiled_per_rank_batch": 16,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 47257.38,
+        "device_tok_s_card": 5907.17,
+        "device_tok_s_user": 369.2,
+        "device_tpot_ms": 2.7086,
+        "device_wall_median_ms": 9.48,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 32768,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T17:31:04+08:00",
+          "captured_at_utc": "2026-12-18T09:31:04+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 9.3369,
+        "global_batch": 128,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 45705910596,
+          "kv_cache_pools": 2017940736,
+          "resident_tensors_total": 43558426948,
+          "ring_heap_reserved": 2147483648,
+          "rope_state_scratch": 107802396,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.1588,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 195,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 5997.71,
+        "per_card_tok_per_s_slowest": 5930.26,
+        "per_rank_batch": 16,
+        "per_rank_verify_rows": 64,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "5e06f248c04fe3c001754d9396141000dfcfffd21efbdd09f1dfd598899c87b7",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 128,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 9.4431,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 9.4939,
+          "collective_step_mean_ms": 9.4509,
+          "collective_step_median_ms": 9.4431,
+          "collective_step_min_ms": 9.4346,
+          "device_wall_per_rank_median_ms": {
+            "0": 9.48,
+            "1": 9.4717,
+            "2": 9.4106,
+            "3": 9.4453,
+            "4": 9.4741,
+            "5": 9.4388,
+            "6": 9.3729,
+            "7": 9.4274
+          },
+          "fastest_rank": 6,
+          "fastest_rank_median_ms": 9.3369,
+          "host_launch_skew_max_ms": 0.1883,
+          "host_launch_skew_median_ms": 0.1588,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 9.4431,
+            "1": 9.4359,
+            "2": 9.3711,
+            "3": 9.4092,
+            "4": 9.4379,
+            "5": 9.4003,
+            "6": 9.3369,
+            "7": 9.392
+          },
+          "per_rank_raw_us": {
+            "0": [
+              9460.609,
+              9442.222,
+              9442.582,
+              9443.571,
+              9463.267,
+              9434.437,
+              9440.481,
+              9431.545,
+              9445.049,
+              9493.875
+            ],
+            "1": [
+              9438.805,
+              9435.514,
+              9430.129,
+              9436.239,
+              9442.137,
+              9425.544,
+              9420.833,
+              9420.831,
+              9436.549,
+              9472.286
+            ],
+            "2": [
+              9378.319,
+              9379.886,
+              9368.97,
+              9380.351,
+              9372.833,
+              9368.012,
+              9364.503,
+              9363.98,
+              9369.464,
+              9405.054
+            ],
+            "3": [
+              9399.696,
+              9401.511,
+              9414.614,
+              9416.293,
+              9376.785,
+              9413.059,
+              9409.018,
+              9397.634,
+              9409.355,
+              9425.036
+            ],
+            "4": [
+              9421.07,
+              9408.818,
+              9436.73,
+              9425.411,
+              9439.101,
+              9440.661,
+              9442.427,
+              9434.594,
+              9443.945,
+              9444.978
+            ],
+            "5": [
+              9405.219,
+              9395.761,
+              9409.393,
+              9413.223,
+              9394.248,
+              9399.522,
+              9401.005,
+              9419.221,
+              9379.96,
+              9397.611
+            ],
+            "6": [
+              9341.203,
+              9329.225,
+              9337.695,
+              9346.619,
+              9351.903,
+              9339.25,
+              9336.161,
+              9330.932,
+              9325.309,
+              9331.358
+            ],
+            "7": [
+              9391.925,
+              9389.188,
+              9394.278,
+              9412.446,
+              9392.043,
+              9392.047,
+              9383.779,
+              9386.751,
+              9390.081,
+              9418.927
+            ]
+          },
+          "per_round_collective_ms": [
+            9.4606,
+            9.4422,
+            9.4426,
+            9.4436,
+            9.4633,
+            9.4407,
+            9.4424,
+            9.4346,
+            9.445,
+            9.4939
+          ],
+          "slowest_rank": 0,
+          "slowest_rank_median_ms": 9.4431,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 32768,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 14.29,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 13.211,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 45705910596,
+            "kv_cache_pools": 2017940736,
+            "resident_tensors_total": 43558426948,
+            "ring_heap_reserved": 2147483648,
+            "rope_state_scratch": 107802396,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 11.96,
+            "bytes_per_card": 2017940736,
+            "crc32_verified": true,
+            "elapsed_sec": 1.257,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 1059717120,
+                "bytes_per_card": 132464640,
+                "crc32_verified": true,
+                "elapsed_sec": 0.582,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 12127518720,
+                "bytes_per_card": 1515939840,
+                "crc32_verified": true,
+                "elapsed_sec": 0.367,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 2695004160,
+                "bytes_per_card": 336875520,
+                "crc32_verified": true,
+                "elapsed_sec": 0.087,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 168437760,
+                "bytes_per_card": 21054720,
+                "crc32_verified": true,
+                "elapsed_sec": 0.046,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 13369344,
+                "bytes_per_card": 1671168,
+                "crc32_verified": true,
+                "elapsed_sec": 0.012,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 79478784,
+                "bytes_per_card": 9934848,
+                "crc32_verified": true,
+                "elapsed_sec": 0.046,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 128,
+            "target_requests_per_rank": 16,
+            "total_bytes_8cards": 16143525888,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 17.03,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 7.039,
+            "per_card_gib_per_s": 2.13,
+            "phases": [
+              {
+                "agg_gib_per_s": 18.04,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.77,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 6.39,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.544,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 18.38,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 2.806,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 9.48,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.41,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.08,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.007,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 25.69,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.006,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 38.07,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.343,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 38.76,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.337,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 38.46,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.34,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 35.23,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.036,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 5.951
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 2.6677,
+        "tpot_slowest_ms": 2.698,
+        "verified_requests": 128,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      },
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb256_rb32_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 37.59,
+        "case_key": "ep64_eplb1_gb256_rb32_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 13.0438,
+        "compiled_per_rank_batch": 32,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 68500.48,
+        "device_tok_s_card": 8562.56,
+        "device_tok_s_user": 267.58,
+        "device_tpot_ms": 3.7372,
+        "device_wall_median_ms": 13.0802,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 32768,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T18:54:58+08:00",
+          "captured_at_utc": "2026-12-18T10:54:58+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 12.9338,
+        "global_batch": 256,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 49873363524,
+          "kv_cache_pools": 4032763136,
+          "resident_tensors_total": 45578396228,
+          "ring_heap_reserved": 4294967296,
+          "rope_state_scratch": 112949276,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.2318,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 195,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 8659.48,
+        "per_card_tok_per_s_slowest": 8586.59,
+        "per_rank_batch": 32,
+        "per_rank_verify_rows": 128,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "3e0ed624e0ef7e042908eac9bb363c42735f85b700872d0a0ddfb42034112eb7",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 256,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 13.0436,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 13.0965,
+          "collective_step_mean_ms": 13.0463,
+          "collective_step_median_ms": 13.0438,
+          "collective_step_min_ms": 13.0117,
+          "device_wall_per_rank_median_ms": {
+            "0": 13.0802,
+            "1": 13.0528,
+            "2": 13.0724,
+            "3": 13.047,
+            "4": 13.0512,
+            "5": 13.0249,
+            "6": 12.9695,
+            "7": 13.019
+          },
+          "fastest_rank": 6,
+          "fastest_rank_median_ms": 12.9338,
+          "host_launch_skew_max_ms": 0.2623,
+          "host_launch_skew_median_ms": 0.2318,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 13.0436,
+            "1": 13.0168,
+            "2": 13.0395,
+            "3": 13.0135,
+            "4": 13.0167,
+            "5": 12.9873,
+            "6": 12.9338,
+            "7": 12.9795
+          },
+          "per_rank_raw_us": {
+            "0": [
+              13046.43,
+              13040.678,
+              13015.63,
+              13051.208,
+              13063.759,
+              13025.574,
+              13064.5,
+              13048.658,
+              13005.419,
+              13022.978
+            ],
+            "1": [
+              12987.526,
+              13004.395,
+              13014.633,
+              13034.986,
+              13041.746,
+              13031.724,
+              13061.246,
+              13018.929,
+              12988.114,
+              13011.523
+            ],
+            "2": [
+              13035.898,
+              13040.614,
+              13041.138,
+              13059.561,
+              13058.211,
+              13029.528,
+              13096.45,
+              13038.288,
+              13011.702,
+              13015.725
+            ],
+            "3": [
+              13037.994,
+              13015.622,
+              12997.041,
+              13017.582,
+              13031.195,
+              13004.003,
+              13041.402,
+              13011.417,
+              12970.005,
+              12973.511
+            ],
+            "4": [
+              13024.976,
+              13022.323,
+              12992.63,
+              13032.359,
+              13028.006,
+              12993.563,
+              13054.277,
+              13011.022,
+              12973.991,
+              12982.109
+            ],
+            "5": [
+              12999.795,
+              12968.203,
+              12969.725,
+              12998.392,
+              13002.356,
+              12979.002,
+              13014.5,
+              12995.545,
+              12965.323,
+              12970.384
+            ],
+            "6": [
+              12941.939,
+              12927.221,
+              12933.82,
+              12940.552,
+              12948.48,
+              12926.893,
+              12940.371,
+              12933.785,
+              12908.319,
+              12910.513
+            ],
+            "7": [
+              12976.603,
+              12973.999,
+              12942.805,
+              12987.568,
+              13022.191,
+              12990.477,
+              13015.219,
+              12982.403,
+              12972.053,
+              12969.929
+            ]
+          },
+          "per_round_collective_ms": [
+            13.0464,
+            13.0407,
+            13.0411,
+            13.0596,
+            13.0638,
+            13.0317,
+            13.0965,
+            13.0487,
+            13.0117,
+            13.023
+          ],
+          "slowest_rank": 0,
+          "slowest_rank_median_ms": 13.0436,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 32768,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 16.77,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 11.259,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 49873363524,
+            "kv_cache_pools": 4032763136,
+            "resident_tensors_total": 45578396228,
+            "ring_heap_reserved": 4294967296,
+            "rope_state_scratch": 112949276,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 8.63,
+            "bytes_per_card": 4032763136,
+            "crc32_verified": true,
+            "elapsed_sec": 3.483,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 2097807360,
+                "bytes_per_card": 262225920,
+                "crc32_verified": true,
+                "elapsed_sec": 1.004,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 24254300160,
+                "bytes_per_card": 3031787520,
+                "crc32_verified": true,
+                "elapsed_sec": 1.582,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 5389844480,
+                "bytes_per_card": 673730560,
+                "crc32_verified": true,
+                "elapsed_sec": 0.578,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 336865280,
+                "bytes_per_card": 42108160,
+                "crc32_verified": true,
+                "elapsed_sec": 0.086,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 25952256,
+                "bytes_per_card": 3244032,
+                "crc32_verified": true,
+                "elapsed_sec": 0.022,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 157335552,
+                "bytes_per_card": 19666944,
+                "crc32_verified": true,
+                "elapsed_sec": 0.084,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 256,
+            "target_requests_per_rank": 32,
+            "total_bytes_8cards": 32262105088,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 19.11,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 6.271,
+            "per_card_gib_per_s": 2.39,
+            "phases": [
+              {
+                "agg_gib_per_s": 21.65,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.642,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 6.76,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.459,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 21.11,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 2.443,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 10.4,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.374,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.08,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.007,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 21.15,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.007,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 40.1,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.326,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 46.19,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.283,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 45.0,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.291,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 38.04,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.033,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 3.487
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 3.6954,
+        "tpot_slowest_ms": 3.7267,
+        "verified_requests": 256,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      },
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb512_rb64_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 42.49,
+        "case_key": "ep64_eplb1_gb512_rb64_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 21.7469,
+        "compiled_per_rank_batch": 64,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 82280.34,
+        "device_tok_s_card": 10285.04,
+        "device_tok_s_user": 160.7,
+        "device_tpot_ms": 6.2226,
+        "device_wall_median_ms": 21.7792,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 32768,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T18:54:58+08:00",
+          "captured_at_utc": "2026-12-18T10:54:58+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 21.7003,
+        "global_batch": 512,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 58208269380,
+          "kv_cache_pools": 8062407936,
+          "resident_tensors_total": 49618334788,
+          "ring_heap_reserved": 8589934592,
+          "rope_state_scratch": 123243036,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.1369,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 195,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 10322.44,
+        "per_card_tok_per_s_slowest": 10302.69,
+        "per_rank_batch": 64,
+        "per_rank_verify_rows": 256,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "5e9e6d2d5e7851c57e4fb5dd7ccc76cf4be63359b94871dd81bb5ea4f6733238",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 512,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 21.7419,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 21.7613,
+          "collective_step_mean_ms": 21.741,
+          "collective_step_median_ms": 21.7469,
+          "collective_step_min_ms": 21.6797,
+          "device_wall_per_rank_median_ms": {
+            "0": 21.7792,
+            "1": 21.7726,
+            "2": 21.7746,
+            "3": 21.771,
+            "4": 21.7458,
+            "5": 21.7599,
+            "6": 21.7583,
+            "7": 21.7343
+          },
+          "fastest_rank": 7,
+          "fastest_rank_median_ms": 21.7003,
+          "host_launch_skew_max_ms": 0.1489,
+          "host_launch_skew_median_ms": 0.1369,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 21.7419,
+            "1": 21.7375,
+            "2": 21.7394,
+            "3": 21.7345,
+            "4": 21.7134,
+            "5": 21.7243,
+            "6": 21.7238,
+            "7": 21.7003
+          },
+          "per_rank_raw_us": {
+            "0": [
+              21734.251,
+              21761.254,
+              21760.004,
+              21739.844,
+              21741.601,
+              21750.968,
+              21745.585,
+              21742.295,
+              21686.276,
+              21655.311
+            ],
+            "1": [
+              21737.247,
+              21744.642,
+              21752.629,
+              21731.018,
+              21750.61,
+              21737.762,
+              21742.458,
+              21734.748,
+              21728.167,
+              21679.699
+            ],
+            "2": [
+              21734.834,
+              21759.441,
+              21758.908,
+              21732.999,
+              21746.167,
+              21740.161,
+              21738.62,
+              21748.28,
+              21736.844,
+              21676.716
+            ],
+            "3": [
+              21733.052,
+              21735.979,
+              21748.161,
+              21726.013,
+              21719.054,
+              21741.747,
+              21740.076,
+              21737.229,
+              21727.974,
+              21679.517
+            ],
+            "4": [
+              21723.158,
+              21714.577,
+              21724.327,
+              21703.68,
+              21713.282,
+              21698.137,
+              21714.109,
+              21706.278,
+              21713.574,
+              21650.811
+            ],
+            "5": [
+              21723.8,
+              21734.288,
+              21725.081,
+              21714.518,
+              21724.748,
+              21699.497,
+              21737.446,
+              21735.467,
+              21698.448,
+              21648.099
+            ],
+            "6": [
+              21717.804,
+              21727.463,
+              21741.232,
+              21711.129,
+              21723.587,
+              21723.93,
+              21725.873,
+              21728.047,
+              21699.353,
+              21667.621
+            ],
+            "7": [
+              21704.279,
+              21703.933,
+              21709.307,
+              21696.239,
+              21699.458,
+              21687.773,
+              21701.574,
+              21701.206,
+              21689.828,
+              21643.995
+            ]
+          },
+          "per_round_collective_ms": [
+            21.7372,
+            21.7613,
+            21.76,
+            21.7398,
+            21.7506,
+            21.751,
+            21.7456,
+            21.7483,
+            21.7368,
+            21.6797
+          ],
+          "slowest_rank": 0,
+          "slowest_rank_median_ms": 21.7419,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 32768,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 16.06,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 11.757,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 58208269380,
+            "kv_cache_pools": 8062407936,
+            "resident_tensors_total": 49618334788,
+            "ring_heap_reserved": 8589934592,
+            "rope_state_scratch": 123243036,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 15.13,
+            "bytes_per_card": 8062407936,
+            "crc32_verified": true,
+            "elapsed_sec": 3.971,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 4173987840,
+                "bytes_per_card": 521748480,
+                "crc32_verified": true,
+                "elapsed_sec": 1.996,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 48507863040,
+                "bytes_per_card": 6063482880,
+                "crc32_verified": true,
+                "elapsed_sec": 1.155,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 10779525120,
+                "bytes_per_card": 1347440640,
+                "crc32_verified": true,
+                "elapsed_sec": 0.283,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 673720320,
+                "bytes_per_card": 84215040,
+                "crc32_verified": true,
+                "elapsed_sec": 0.171,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 51118080,
+                "bytes_per_card": 6389760,
+                "crc32_verified": true,
+                "elapsed_sec": 0.043,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 313049088,
+                "bytes_per_card": 39131136,
+                "crc32_verified": true,
+                "elapsed_sec": 0.181,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 512,
+            "target_requests_per_rank": 64,
+            "total_bytes_8cards": 64499263488,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 14.75,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 8.125,
+            "per_card_gib_per_s": 1.84,
+            "phases": [
+              {
+                "agg_gib_per_s": 15.84,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.877,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 5.7,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.73,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 16.12,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 3.2,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 6.31,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.616,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.07,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.008,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 19.99,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.007,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 32.78,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.399,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 35.8,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.365,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 33.99,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.385,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 32.1,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.039,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 5.106
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 6.2001,
+        "tpot_slowest_ms": 6.212,
+        "verified_requests": 512,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      },
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb1024_rb128_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 42.11,
+        "case_key": "ep64_eplb1_gb1024_rb128_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 39.6209,
+        "compiled_per_rank_batch": 128,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 90379.98,
+        "device_tok_s_card": 11297.5,
+        "device_tok_s_user": 88.26,
+        "device_tpot_ms": 11.3299,
+        "device_wall_median_ms": 39.6548,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 128,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T19:14:37+08:00",
+          "captured_at_utc": "2026-12-18T11:14:37+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 39.5717,
+        "global_batch": 1024,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 74879655492,
+          "kv_cache_pools": 16121697536,
+          "resident_tensors_total": 57699786308,
+          "ring_heap_reserved": 17179869184,
+          "rope_state_scratch": 145404956,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.2158,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 387,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 11321.22,
+        "per_card_tok_per_s_slowest": 11308.99,
+        "per_rank_batch": 128,
+        "per_rank_verify_rows": 512,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "9ab67a2a894feda03e7082420ea9b06fb3c6ba3e128cc545e0ccae3ab9d16f6d",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 1024,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 39.6145,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 39.6537,
+          "collective_step_mean_ms": 39.6164,
+          "collective_step_median_ms": 39.6209,
+          "collective_step_min_ms": 39.5811,
+          "device_wall_per_rank_median_ms": {
+            "0": 39.6548,
+            "1": 39.6484,
+            "2": 39.6283,
+            "3": 39.6232,
+            "4": 39.6322,
+            "5": 39.6244,
+            "6": 39.6182,
+            "7": 39.6092
+          },
+          "fastest_rank": 7,
+          "fastest_rank_median_ms": 39.5717,
+          "host_launch_skew_max_ms": 0.232,
+          "host_launch_skew_median_ms": 0.2158,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 39.6145,
+            "1": 39.6126,
+            "2": 39.5902,
+            "3": 39.5854,
+            "4": 39.5939,
+            "5": 39.5884,
+            "6": 39.578,
+            "7": 39.5717
+          },
+          "per_rank_raw_us": {
+            "0": [
+              39619.806,
+              39651.724,
+              39616.487,
+              39631.357,
+              39603.994,
+              39612.591,
+              39628.903,
+              39588.165,
+              39588.424,
+              39581.149
+            ],
+            "1": [
+              39603.545,
+              39653.749,
+              39622.015,
+              39617.937,
+              39627.14,
+              39607.255,
+              39630.32,
+              39597.288,
+              39573.545,
+              39552.234
+            ],
+            "2": [
+              39571.092,
+              39607.761,
+              39616.94,
+              39610.689,
+              39585.787,
+              39594.649,
+              39597.019,
+              39562.77,
+              39554.674,
+              39542.713
+            ],
+            "3": [
+              39571.438,
+              39621.466,
+              39607.787,
+              39599.889,
+              39582.415,
+              39588.435,
+              39611.144,
+              39578.994,
+              39549.051,
+              39544.098
+            ],
+            "4": [
+              39560.636,
+              39644.866,
+              39600.297,
+              39593.07,
+              39601.21,
+              39594.816,
+              39604.151,
+              39558.284,
+              39545.638,
+              39537.718
+            ],
+            "5": [
+              39580.437,
+              39626.186,
+              39599.731,
+              39603.579,
+              39589.81,
+              39586.996,
+              39595.613,
+              39573.298,
+              39492.519,
+              39494.494
+            ],
+            "6": [
+              39583.317,
+              39585.948,
+              39598.903,
+              39602.559,
+              39576.272,
+              39576.476,
+              39579.515,
+              39543.43,
+              39536.435,
+              39514.767
+            ],
+            "7": [
+              39568.765,
+              39617.525,
+              39608.094,
+              39574.546,
+              39587.86,
+              39560.975,
+              39585.012,
+              39549.088,
+              39513.592,
+              39488.402
+            ]
+          },
+          "per_round_collective_ms": [
+            39.6198,
+            39.6537,
+            39.622,
+            39.6314,
+            39.6271,
+            39.6126,
+            39.6303,
+            39.5973,
+            39.5884,
+            39.5811
+          ],
+          "slowest_rank": 0,
+          "slowest_rank_median_ms": 39.6145,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 128,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 16.22,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 11.641,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 74879655492,
+            "kv_cache_pools": 16121697536,
+            "resident_tensors_total": 57699786308,
+            "ring_heap_reserved": 17179869184,
+            "rope_state_scratch": 145404956,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 17.37,
+            "bytes_per_card": 16121697536,
+            "crc32_verified": true,
+            "elapsed_sec": 6.915,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 8326348800,
+                "bytes_per_card": 1040793600,
+                "crc32_verified": true,
+                "elapsed_sec": 3.252,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 97014988800,
+                "bytes_per_card": 12126873600,
+                "crc32_verified": true,
+                "elapsed_sec": 1.899,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 21558886400,
+                "bytes_per_card": 2694860800,
+                "crc32_verified": true,
+                "elapsed_sec": 0.511,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 1347430400,
+                "bytes_per_card": 168428800,
+                "crc32_verified": true,
+                "elapsed_sec": 0.383,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 101449728,
+                "bytes_per_card": 12681216,
+                "crc32_verified": true,
+                "elapsed_sec": 0.101,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 624476160,
+                "bytes_per_card": 78059520,
+                "crc32_verified": true,
+                "elapsed_sec": 0.517,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 1024,
+            "target_requests_per_rank": 128,
+            "total_bytes_8cards": 128973580288,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 16.49,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 7.27,
+            "per_card_gib_per_s": 2.06,
+            "phases": [
+              {
+                "agg_gib_per_s": 17.2,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.808,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 6.98,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.413,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 17.58,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 2.935,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 6.97,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.558,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.06,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.009,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 20.74,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.007,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 35.78,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.365,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 35.02,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.373,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 37.83,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.346,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 34.39,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.037,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 2.938
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 11.3062,
+        "tpot_slowest_ms": 11.3184,
+        "verified_requests": 1024,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      },
+      {
+        "accept_control": true,
+        "artifact_case_key": "ep64_eplb1_gb2048_rb256_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "batch_unit": "per_card",
+        "case_elapsed_sec": 53.51,
+        "case_key": "ep64_eplb1_gb2048_rb256_balanced_acc1_tp1_wb40_db3_pk1_eng-device-full_p8_rows384016682",
+        "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
+        "collective_step_median_ms": 75.9136,
+        "compiled_per_rank_batch": 256,
+        "context_tokens": 131072,
+        "decode_calls_per_step": 1,
+        "device_tok_s_8cards": 94377.26,
+        "device_tok_s_card": 11797.16,
+        "device_tok_s_user": 46.08,
+        "device_tpot_ms": 21.7001,
+        "device_wall_median_ms": 75.9505,
+        "devices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "draft_local_physical_slots": 3,
+        "draft_logical_experts": 16,
+        "draft_routed_panel_bytes": 128,
+        "draft_weight_bank_size": 3,
+        "dump_seq_lens": [
+          131080,
+          131081,
+          131078,
+          131081,
+          131079,
+          131077,
+          131081,
+          131079
+        ],
+        "enable_chip_swimlane": 0,
+        "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+        "engram_layer_rows": [
+          384006168,
+          384016682
+        ],
+        "engram_mode": "device-full",
+        "environment": {
+          "cann_home": "$LOCAL",
+          "captured_at_local": "2026-12-18T19:14:37+08:00",
+          "captured_at_utc": "2026-12-18T11:14:37+00:00",
+          "hostname": "[host]",
+          "model_dir": "$LOCAL",
+          "model_dir_exists": true,
+          "os": "Linux 6.6.0-72.0.0.76.r1561_118.hce3.aarch64 (aarch64)",
+          "pins": {
+            "pto_isa": {
+              "actual": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "path": "$LOCAL",
+              "requested": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "status": "ok"
+            },
+            "ptoas": {
+              "actual": "0.80",
+              "path": "$LOCAL",
+              "requested": "0.80",
+              "status": "ok"
+            },
+            "pypto": {
+              "actual": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "extension_path": "$LOCAL",
+              "path": "$LOCAL",
+              "requested": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "runtime_gitlink": "0a640a44cbee8d3e5197a1de73122703521cccc7",
+              "status": "ok"
+            },
+            "pypto_lib": {
+              "actual": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "path": "$LOCAL",
+              "requested": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "status": "ok",
+              "tree": "25d9bb355906ba44fb64c7b8f1b4e37711c675a0"
+            },
+            "pypto_serving": {
+              "actual": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "path": "$LOCAL",
+              "requested": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "status": "ok"
+            },
+            "simpler": {
+              "actual": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "extension_path": "$LOCAL",
+              "native_commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "path": "$LOCAL",
+              "requested": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "status": "ok"
+            }
+          },
+          "ptoas_root": "$LOCAL",
+          "python_version": "3.11.6",
+          "repos": {
+            "pto_isa": {
+              "branch": "HEAD",
+              "commit": "b226bae3f4908b808f460882563df14c4d11b01f",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto": {
+              "branch": "HEAD",
+              "commit": "6cf29c34128ea5af279380c4303e745a6012d746",
+              "dirty": true,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_lib": {
+              "branch": "HEAD",
+              "commit": "4c1cebccacf7f08a7afcdc7ae221a0492370439a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "pypto_serving": {
+              "branch": "main",
+              "commit": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "simpler": {
+              "branch": "HEAD",
+              "commit": "376e79aea27eeddfdc229483d07ec1e67e56cc7a",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            },
+            "suite": {
+              "branch": "HEAD",
+              "commit": "75d13ddb61a404534e658f7819e1f7c550bf2553",
+              "dirty": false,
+              "path": "$LOCAL",
+              "present": true
+            }
+          },
+          "terminal_log": "$LOCAL",
+          "torch_version": "2.7.1+cpu",
+          "workdir": "$LOCAL"
+        },
+        "environment_identity": "e526699f999b3c8f5fb9fdc420bc437cd1871cd0ee0adfaefb33cf51589b08e6",
+        "ep_mode": 64,
+        "eplb": true,
+        "eplb_max_replicas": 8,
+        "equivalent_ep": true,
+        "fastest_rank_median_ms": 75.6438,
+        "global_batch": 2048,
+        "hbm_budget_bytes": 103079215104,
+        "hbm_plan": {
+          "engram": 25345101408,
+          "estimated_total_with_ring": 91042558532,
+          "kv_cache_pools": 32240276736,
+          "resident_tensors_total": 73862689348,
+          "ring_heap_reserved": 17179869184,
+          "rope_state_scratch": 189728796,
+          "weights": 16087582408
+        },
+        "host_launch_skew_median_ms": 0.239,
+        "input_identity": "4fcff578b7a89300a6603b7050c8603ff64340e99cc0c5c7bd8eaaf070fd39f6",
+        "kv_source": "$LOCAL",
+        "lm_head_tp": 1,
+        "measured_accept_rate": 3.5,
+        "measured_active_width": 4.0,
+        "model_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
+        "mtp_pool_rows_per_rank": 771,
+        "packed_routed_weights": true,
+        "per_card_tok_per_s_fastest": 11844.99,
+        "per_card_tok_per_s_slowest": 11802.89,
+        "per_rank_batch": 256,
+        "per_rank_verify_rows": 1024,
+        "physical_ep": 8,
+        "planned_accept_rate": 3.5,
+        "prompt_sha256": "c3f96b7af67cca2ab59310d947a4905a0674415c6ebbf9be69b7b85c9ded026c",
+        "rounds": 10,
+        "routing_mode": "balanced",
+        "run_identity": "83ae9904db440b4f1addc65de1f9e62fe8d9f68bd1d20b092f11154b3e069b3a",
+        "run_options": {
+          "accept_control": true,
+          "artifacts_root": "$LOCAL",
+          "device": "0,1,2,3,4,5,6,7",
+          "draft_weight_bank_size": 3,
+          "enable_chip_swimlane": 0,
+          "engram_mode": "device-full",
+          "ep_mode": 64,
+          "eplb": true,
+          "eplb_max_replicas": 8,
+          "global_batch": 2048,
+          "hbm_gib_per_card": 96,
+          "lm_head_tp": 1,
+          "model_dir": "$LOCAL",
+          "packed_routed_weights": true,
+          "prepacked_dir": "$LOCAL",
+          "rounds": 10,
+          "routing_mode": "balanced",
+          "snapshot_dir": "$LOCAL",
+          "start_pos": 131072,
+          "synthetic_kv": false,
+          "synthetic_weights": false,
+          "target_accept_rate": 3.5,
+          "warmup": 3,
+          "weight_bank_size": 40,
+          "workdir": "$LOCAL",
+          "zero_engram": false
+        },
+        "slowest_rank_median_ms": 75.9136,
+        "snapshot_engram_mode": "device-full",
+        "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+        "snapshot_requests_per_rank": 1,
+        "status": "measured",
+        "strace": {
+          "collective_step_max_ms": 76.9969,
+          "collective_step_mean_ms": 75.8665,
+          "collective_step_median_ms": 75.9136,
+          "collective_step_min_ms": 74.5222,
+          "device_wall_per_rank_median_ms": {
+            "0": 75.8098,
+            "1": 75.7682,
+            "2": 75.9505,
+            "3": 75.7538,
+            "4": 75.6792,
+            "5": 75.7531,
+            "6": 75.7492,
+            "7": 75.8846
+          },
+          "fastest_rank": 4,
+          "fastest_rank_median_ms": 75.6438,
+          "host_launch_skew_max_ms": 0.5539,
+          "host_launch_skew_median_ms": 0.239,
+          "per_rank_dispatches_per_round": {
+            "0": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "3": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "4": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "5": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "6": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "7": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          "per_rank_median_ms": {
+            "0": 75.7734,
+            "1": 75.7283,
+            "2": 75.9136,
+            "3": 75.7188,
+            "4": 75.6438,
+            "5": 75.7165,
+            "6": 75.7111,
+            "7": 75.8476
+          },
+          "per_rank_raw_us": {
+            "0": [
+              74522.182,
+              74704.978,
+              75971.272,
+              75575.453,
+              75454.399,
+              76095.006,
+              76312.418,
+              76390.477,
+              75009.38,
+              76852.421
+            ],
+            "1": [
+              74442.112,
+              74666.897,
+              75927.583,
+              75529.041,
+              75406.003,
+              76053.408,
+              76242.091,
+              76589.244,
+              74931.76,
+              76796.833
+            ],
+            "2": [
+              74424.117,
+              74926.148,
+              76123.726,
+              75653.663,
+              75703.533,
+              76269.765,
+              76515.611,
+              76753.213,
+              75199.902,
+              76996.855
+            ],
+            "3": [
+              74455.546,
+              74663.408,
+              75911.766,
+              75525.845,
+              75372.359,
+              76013.821,
+              76272.367,
+              76671.009,
+              74912.037,
+              76839.736
+            ],
+            "4": [
+              74383.159,
+              74578.253,
+              75821.497,
+              75466.064,
+              75368.868,
+              76017.25,
+              76209.371,
+              76568.115,
+              74824.276,
+              76683.18
+            ],
+            "5": [
+              74379.128,
+              74463.37,
+              75853.86,
+              75579.18,
+              75288.944,
+              75898.534,
+              76207.008,
+              76694.233,
+              74894.538,
+              76782.568
+            ],
+            "6": [
+              74434.815,
+              74637.729,
+              75909.697,
+              75512.597,
+              75368.943,
+              76027.859,
+              76229.93,
+              76619.324,
+              74903.595,
+              76798.678
+            ],
+            "7": [
+              74438.139,
+              74630.803,
+              76036.831,
+              75511.827,
+              75658.42,
+              76225.879,
+              76499.43,
+              76708.821,
+              75181.4,
+              76934.967
+            ]
+          },
+          "per_round_collective_ms": [
+            74.5222,
+            74.9261,
+            76.1237,
+            75.6537,
+            75.7035,
+            76.2698,
+            76.5156,
+            76.7532,
+            75.1999,
+            76.9969
+          ],
+          "slowest_rank": 2,
+          "slowest_rank_median_ms": 75.9136,
+          "source": "aicore_wall_us"
+        },
+        "synthetic_weights": false,
+        "target_accept_rate": 3.5,
+        "target_local_physical_slots": 7,
+        "target_logical_experts": 48,
+        "target_routed_panel_bytes": 128,
+        "telemetry": {
+          "artifact_dir": "$LOCAL",
+          "artifact_format": "v41_dspark_compiled_case_v3",
+          "build_identity": "d6c7e7c508d353a5354ee4c70089ee609762f13be7566b07eeb70eacc8f12610",
+          "engram": {
+            "agg_gib_per_s": 16.97,
+            "bytes_per_card": 25345101408,
+            "checkpoint_layer_rows": [
+              384006168,
+              384016682
+            ],
+            "elapsed_sec": 11.124,
+            "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
+            "mode": "device-full",
+            "parallel_size": 8,
+            "shard_rows": 48002086,
+            "storage": "device",
+            "table_rows": 384016688,
+            "total_bytes_8cards": 202760811264,
+            "zero_fill": false
+          },
+          "entry_name": "l3_decode_fwd_dspark_eval",
+          "hbm_per_card_bytes": {
+            "engram": 25345101408,
+            "estimated_total_with_ring": 91042558532,
+            "kv_cache_pools": 32240276736,
+            "resident_tensors_total": 73862689348,
+            "ring_heap_reserved": 17179869184,
+            "rope_state_scratch": 189728796,
+            "weights": 16087582408
+          },
+          "host_orch_opt": {
+            "already_optimized": false,
+            "entry_digest_synced": true,
+            "entry_name": "l3_decode_fwd_dspark_eval",
+            "hoisted_invariant_tensors": 6,
+            "hoisted_rank_columns": 141,
+            "inlined_rank_columns": 141,
+            "loops_rewritten": 1,
+            "optimized": true,
+            "orig_path": "$LOCAL",
+            "path": "$LOCAL"
+          },
+          "kv_cache": {
+            "agg_gib_per_s": 16.29,
+            "bytes_per_card": 32240276736,
+            "crc32_verified": true,
+            "elapsed_sec": 14.741,
+            "max_seq_len": 131584,
+            "mode": "real_snapshot_expanded",
+            "pools": [
+              {
+                "bytes_8cards": 16631070720,
+                "bytes_per_card": 2078883840,
+                "crc32_verified": true,
+                "elapsed_sec": 7.99,
+                "pool": "window_cache_pool"
+              },
+              {
+                "bytes_8cards": 194029240320,
+                "bytes_per_card": 24253655040,
+                "crc32_verified": true,
+                "elapsed_sec": 3.758,
+                "pool": "compressed_cache_pool"
+              },
+              {
+                "bytes_8cards": 43117608960,
+                "bytes_per_card": 5389701120,
+                "crc32_verified": true,
+                "elapsed_sec": 1.011,
+                "pool": "index_cache_pool"
+              },
+              {
+                "bytes_8cards": 2694850560,
+                "bytes_per_card": 336856320,
+                "crc32_verified": true,
+                "elapsed_sec": 0.742,
+                "pool": "index_cache_scale_pool"
+              },
+              {
+                "bytes_8cards": 202113024,
+                "bytes_per_card": 25264128,
+                "crc32_verified": true,
+                "elapsed_sec": 0.194,
+                "pool": "state_cache_pool"
+              },
+              {
+                "bytes_8cards": 1247330304,
+                "bytes_per_card": 155916288,
+                "crc32_verified": true,
+                "elapsed_sec": 0.813,
+                "pool": "draft_window_cache"
+              }
+            ],
+            "snapshot_dir": "$LOCAL",
+            "source_anchor_tokens": 131080,
+            "source_requests_per_rank": 1,
+            "target_global_batch": 2048,
+            "target_requests_per_rank": 256,
+            "total_bytes_8cards": 257922213888,
+            "zero_aliasing_verified": true
+          },
+          "weights": {
+            "agg_gib_per_s": 16.67,
+            "backing_weight_profile": "ep64_eplb1_t48x7_d16x3",
+            "bytes_per_card": 16087582408,
+            "elapsed_sec": 7.189,
+            "per_card_gib_per_s": 2.08,
+            "phases": [
+              {
+                "agg_gib_per_s": 15.58,
+                "bytes_8cards": 14914818048,
+                "bytes_per_card": 1864352256,
+                "elapsed_sec": 0.891,
+                "phase": "[1/6] Embeddings, norms, Engram & Markov heads"
+              },
+              {
+                "agg_gib_per_s": 6.88,
+                "bytes_8cards": 10590617600,
+                "bytes_per_card": 1323827200,
+                "elapsed_sec": 1.433,
+                "phase": "[2/6] LM-Head BF16-NZ (TP=1)"
+              },
+              {
+                "agg_gib_per_s": 18.37,
+                "bytes_8cards": 55396830720,
+                "bytes_per_card": 6924603840,
+                "elapsed_sec": 2.809,
+                "phase": "[3/6] Target backbone shared weights (40 layers)"
+              },
+              {
+                "agg_gib_per_s": 7.38,
+                "bytes_8cards": 4169464896,
+                "bytes_per_card": 521183112,
+                "elapsed_sec": 0.526,
+                "phase": "[4/6] Drafter shared weights (3 layers)"
+              },
+              {
+                "agg_gib_per_s": 0.08,
+                "bytes_8cards": 566784,
+                "bytes_per_card": 70848,
+                "elapsed_sec": 0.007,
+                "phase": "[5/6] EPLB replica lookup tables (active)"
+              },
+              {
+                "agg_gib_per_s": 21.4,
+                "bytes_8cards": 157347840,
+                "bytes_per_card": 19668480,
+                "elapsed_sec": 0.007,
+                "phase": "[6/6] Target Gate & Bias (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 36.08,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.362,
+                "phase": "[6/6] Target Routed FP4 W1 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 37.15,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.352,
+                "phase": "[6/6] Target Routed FP4 W2 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 37.0,
+                "bytes_8cards": 14037811200,
+                "bytes_per_card": 1754726400,
+                "elapsed_sec": 0.353,
+                "phase": "[6/6] Target Routed FP4 W3 (8 ranks parallel)"
+              },
+              {
+                "agg_gib_per_s": 34.05,
+                "bytes_8cards": 1357579776,
+                "bytes_per_card": 169697472,
+                "elapsed_sec": 0.037,
+                "phase": "[6/6] Drafter Gate & Routed FP4 (8 ranks parallel)"
+              }
+            ],
+            "tensor_count": 87,
+            "total_bytes_8cards": 128700659264,
+            "transfer_mode": "MAP_SHARED-DMA",
+            "weight_profile": "ep64_eplb1_t48x7_d16x3"
+          },
+          "worker_prepare_sec": 6.215
+        },
+        "timing_source": "aicore_wall_us",
+        "tpot_fastest_ms": 21.6125,
+        "tpot_slowest_ms": 21.6896,
+        "verified_requests": 2048,
+        "warmup": 3,
+        "weight_bank_size": 40,
+        "zero_engram": false
+      }
+    ],
+    "skipped": []
+  },
+  "report_id": "v41_dspark_eval_20261218_191630",
+  "schema_version": "v41_dspark_eval_report/v2",
+  "scope": "Performance Sweep Only",
+  "verbosity": "verbose"
+}
