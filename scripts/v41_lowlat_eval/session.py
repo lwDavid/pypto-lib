@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import hashlib
 import shutil
 from pathlib import Path
@@ -114,6 +114,33 @@ def _capture_diagnostic(diag, worker, buffers, offset, accepted, expected):
                 break
 
 
+@contextmanager
+def _case_calendar(worker, specs):
+    """Supply the A5 HBG outer calendar key missing from PyPTO 6cf29c34."""
+    # Simpler scopes calendars by registered callable. Its task graph depends
+    # on tensor extents. The anchor and live draft count are device data.
+    layout = tuple((s.name, tuple(s.shape), str(s.dtype)) for s in specs)
+    key = int.from_bytes(hashlib.blake2b(repr(layout).encode(), digest_size=8).digest(), "little")
+    prepare = worker._prepare_dispatch_config
+    saved = vars(worker).get("_prepare_dispatch_config")
+
+    def configure(*args, **kwargs):
+        config, directory, two_pass = prepare(*args, **kwargs)
+        if two_pass or config is None:
+            raise ValueError("Expected a single A5 performance dispatch per step")
+        config.outer_calendar_hash = key
+        return config, directory, two_pass
+
+    worker._prepare_dispatch_config = configure
+    try:
+        yield
+    finally:
+        if saved is None:
+            del worker._prepare_dispatch_config
+        else:
+            worker._prepare_dispatch_config = saved
+
+
 def _decode(model, worker, compiled, config, buffers, host, data, diag):
     from golden.runner import _strip_ssa_suffix
 
@@ -214,7 +241,8 @@ def run_cases(model, compiled, config, cases, pack, checkpoint, trace: Path, *, 
                         continue
                     value = data["tensors"][spec.name].expand(*spec.shape)
                     _upload(worker, buffers[spec.name], value)
-                checked = _decode(model, worker, compiled, config, buffers, host, data, diag)
+                with _case_calendar(worker, specs):
+                    checked = _decode(model, worker, compiled, config, buffers, host, data, diag)
                 records.append({**data["metadata"], **checked})
 
     # The trace covers one worker lifetime. Drop each case's own warmup after validating every dispatch.
