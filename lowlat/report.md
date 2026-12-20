@@ -15,14 +15,14 @@ Percentiles and means use the maximum rank time per step. The fastest rank has t
 
 | Case | Metric | Fastest rank median ms | P50 ms | P90 ms | P99 ms | Mean ms | TPOT ms | token/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | AICore wall | R7 8.136 | 8.383 | 8.733 | 9.398 | 8.377 | 1.675 | 596.89 |
-| 1 | Device wall | R7 8.155 | 8.406 | 8.753 | 9.418 | 8.396 | 1.679 | 595.51 |
-| 2 | AICore wall | R2 8.346 | 8.663 | 8.886 | 9.054 | 8.635 | 1.727 | 579.04 |
-| 2 | Device wall | R2 8.365 | 8.683 | 8.905 | 9.072 | 8.654 | 1.731 | 577.80 |
+| 1 | AICore wall | R3 7.792 | 7.914 | 8.157 | 8.496 | 7.941 | 1.588 | 629.67 |
+| 1 | Device wall | R3 7.812 | 7.934 | 8.177 | 8.515 | 7.962 | 1.592 | 628.00 |
+| 2 | AICore wall | R1 8.008 | 8.125 | 8.346 | 8.503 | 8.117 | 1.623 | 616.02 |
+| 2 | Device wall | R1 8.027 | 8.146 | 8.366 | 8.523 | 8.136 | 1.627 | 614.53 |
 
 ## Run details
 
 - **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `8e7ee95bfa7641a1b70baf4e5e1e1709` · rank 0 · request 0
-  - model `c067ab5267402c79cb704121ecf436ad42ec22a6` · Simpler `959e440f3b2aed675884daa4ba30cbde06c0ad6e` · build `a7c4ed49f1eddae49aee26dfefba499d187d0f24bc772858b10c3be1fefab478` · trace `strace.log`
+  - model `38ebe0a80b29f4156302362fa9ea93066269b7ce` · PyPTO `2832ce59addb99f754aedecf0d07b17edb0d4aad` · Simpler `4eba9e4e52fce9879e80dd495c9035e53558d1c8` · `latest` · build `221a659a81a2552ebe4bd2c6e4a8694fdeb03a344e2d5891693d53da4092e243` · trace `strace.log`
 - **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `91e8721935ee45a9a62ffcbb2f11ef13` · rank 0 · request 0
-  - model `c067ab5267402c79cb704121ecf436ad42ec22a6` · Simpler `959e440f3b2aed675884daa4ba30cbde06c0ad6e` · build `a7c4ed49f1eddae49aee26dfefba499d187d0f24bc772858b10c3be1fefab478` · trace `strace.log`
+  - model `38ebe0a80b29f4156302362fa9ea93066269b7ce` · PyPTO `2832ce59addb99f754aedecf0d07b17edb0d4aad` · Simpler `4eba9e4e52fce9879e80dd495c9035e53558d1c8` · `latest` · build `221a659a81a2552ebe4bd2c6e4a8694fdeb03a344e2d5891693d53da4092e243` · trace `strace.log`
