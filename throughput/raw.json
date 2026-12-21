@@ -87,6 +87,7 @@
         "compiled_per_rank_batch": 8,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 13.855797,
         "device_tok_s_8cards": 26277.51,
         "device_tok_s_card": 3284.69,
         "device_tok_s_user": 410.59,
@@ -116,6 +117,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -243,6 +245,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.164,
+        "host_swimlane": "host-b8.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -294,6 +297,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 8.5813,
           "collective_step_mean_ms": 8.4949,
@@ -746,6 +750,7 @@
         "compiled_per_rank_batch": 16,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 13.914237,
         "device_tok_s_8cards": 47126.64,
         "device_tok_s_card": 5890.83,
         "device_tok_s_user": 368.18,
@@ -775,6 +780,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -902,6 +908,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.1947,
+        "host_swimlane": "host-b16.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -953,6 +960,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 9.5019,
           "collective_step_mean_ms": 9.481,
@@ -1405,6 +1413,7 @@
         "compiled_per_rank_batch": 32,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 14.247745,
         "device_tok_s_8cards": 68076.83,
         "device_tok_s_card": 8509.6,
         "device_tok_s_user": 265.93,
@@ -1434,6 +1443,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -1561,6 +1571,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.1868,
+        "host_swimlane": "host-b32.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -1612,6 +1623,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 13.168,
           "collective_step_mean_ms": 13.1325,
@@ -2064,6 +2076,7 @@
         "compiled_per_rank_batch": 64,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 14.068421,
         "device_tok_s_8cards": 81953.72,
         "device_tok_s_card": 10244.21,
         "device_tok_s_user": 160.07,
@@ -2093,6 +2106,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -2220,6 +2234,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.1419,
+        "host_swimlane": "host-b64.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -2271,6 +2286,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 21.8818,
           "collective_step_mean_ms": 21.8324,
@@ -2723,6 +2739,7 @@
         "compiled_per_rank_batch": 128,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 14.362096,
         "device_tok_s_8cards": 89740.89,
         "device_tok_s_card": 11217.61,
         "device_tok_s_user": 87.64,
@@ -2752,6 +2769,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -2879,6 +2897,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.1563,
+        "host_swimlane": "host-b128.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -2930,6 +2949,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 39.932,
           "collective_step_mean_ms": 39.897,
@@ -3382,6 +3402,7 @@
         "compiled_per_rank_batch": 256,
         "context_tokens": 131072,
         "decode_calls_per_step": 1,
+        "device_gap_ms": 15.912233,
         "device_tok_s_8cards": 93710.98,
         "device_tok_s_card": 11713.87,
         "device_tok_s_user": 45.76,
@@ -3411,6 +3432,7 @@
           131081,
           131079
         ],
+        "early_submits": 0,
         "enable_chip_swimlane": 0,
         "engram_hash_identity": "78bc1e066534b78fde0b6562857a36fbc9e5066002bb7d6e30d910b8598fa094",
         "engram_layer_rows": [
@@ -3538,6 +3560,7 @@
           "weights": 16087582408
         },
         "host_launch_skew_median_ms": 0.1775,
+        "host_swimlane": "host-b256.svg",
         "input_identity": "fd756a656c509051461bf3dce95b38f5fc05bca3867500b7bd4195c95822f3e3",
         "kv_source": "$LOCAL",
         "lm_head_tp": 1,
@@ -3589,6 +3612,7 @@
         "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
         "snapshot_requests_per_rank": 1,
         "status": "measured",
+        "step_boundaries": 9,
         "strace": {
           "collective_step_max_ms": 76.9205,
           "collective_step_mean_ms": 76.4783,

@@ -1,5 +1,21 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
+## Host swimlanes
+
+Gap is the median of the largest same-device gap across eight ranks at each step boundary. The signed Host delta compares the next first Submit start to the previous last Complete end. Negative values indicate earlier submission. Warmup and transitions between cases are excluded.
+
+[Per-rank gaps and Host deltas](host-gaps.csv)
+
+| Case | Device gap (ms) | Earlier submits | Max placement uncertainty (µs) | Trace |
+|---|---:|---:|---:|---|
+| B8 | 13.8558 | 0/9 | 347.816 | [SVG](host-b8.svg) · [Perfetto JSON](host-b8.json) |
+| B16 | 13.9142 | 0/9 | 336.031 | [SVG](host-b16.svg) · [Perfetto JSON](host-b16.json) |
+| B32 | 14.2477 | 0/9 | 364.660 | [SVG](host-b32.svg) · [Perfetto JSON](host-b32.json) |
+| B64 | 14.0684 | 0/9 | 360.301 | [SVG](host-b64.svg) · [Perfetto JSON](host-b64.json) |
+| B128 | 14.3621 | 0/9 | 367.080 | [SVG](host-b128.svg) · [Perfetto JSON](host-b128.json) |
+| B256 | 15.9122 | 0/9 | 361.796 | [SVG](host-b256.svg) · [Perfetto JSON](host-b256.json) |
+
+
 2026-12-20T12:05:36+08:00 · 2026-12-20T04:05:36+00:00 UTC
 
 ## 结果概览
@@ -191,3 +207,27 @@ PyPTO 的 runtime 子模块记录为 `57b8638de8d7604a3f103889574044cd881bb15f`�
 ~~~bash
 python3 $LOCAL report --config $LOCAL --perf-dir $LOCAL --output-dir $LOCAL --log-file $LOCAL --lang zh --no-show-sample
 ~~~
+
+### B8
+
+![B8 Host swimlane](host-b8.svg)
+
+### B16
+
+![B16 Host swimlane](host-b16.svg)
+
+### B32
+
+![B32 Host swimlane](host-b32.svg)
+
+### B64
+
+![B64 Host swimlane](host-b64.svg)
+
+### B128
+
+![B128 Host swimlane](host-b128.svg)
+
+### B256
+
+![B256 Host swimlane](host-b256.svg)
