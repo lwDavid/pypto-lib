@@ -1,20 +1,18 @@
 {
-  "build_id": "221a659a81a2552ebe4bd2c6e4a8694fdeb03a344e2d5891693d53da4092e243",
-  "calendar_compatibility": "Temporary site adapter for PyPTO 2832ce59 and Simpler 4eba9e4e. The new default outer calendar key is zero for both contexts. Only this default is replaced with the existing driver's BLAKE2b-64 of ordered (input name, shape, dtype) for the 16K and 128K requests. Nonzero keys, Calendar PGO, input data, native binaries, step counts and trace validation remain unchanged.",
+  "build_id": "46d13c0009ce56642b85625b6c33dedbf5d671bd3c249f569512a2588e6fc870",
   "calendar_pgo": "default",
   "cann": "9.3.0",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "driver": "de3a8b3d7d5e6a3424cc1195e15b86ba3193a027",
-  "engram_replay_storage": "Engram shards 47 and 48 were warmed and loaded from the same immutable host cache. Every byte was compared to the real checkpoint and hashed in 4 MiB blocks. The original checkpoint metadata, tensor offsets, input and trace checks are unchanged.",
-  "measured_at": "2026-12-20T12:10:12+08:00",
-  "model_tree": "bd0f6f8ae7aae69afc77f381aa4593d38cedd90f",
+  "driver": "d0b312f9f333d15483c02e7938878b25c903ddf7",
+  "engram_replay_storage": "Engram uploads and warming use immutable, previously byte-verified checkpoint replicas. The original metadata, offsets and snapshot checks are retained.",
+  "measured_at": "2026-12-21T14:28:10+08:00",
+  "model_tree": "08aa123b5ba4b9012188f5bd01cda28cbcac2463",
   "outer_calendar_hash": "PyPTO key or BLAKE2b-64 of ordered input specs for each case",
-  "overlay_sha256": "035eb48e206b5b38d1db8c9a800c5f4260e7246041cb8676d0dd227c2570ed46",
-  "packed_weights_storage": "All 88 TP8 files use immutable host replicas after full byte-for-byte comparisons and block SHA-256 checks against the original pack. The original manifest, complete warmup and input checks are preserved.",
+  "overlay_sha256": "bc5fd9b4299b35dfbcd74516b2ecec4924ff3c8042cc1c34c09f5a2f0b3b1572",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
-  "pypto": "2832ce59addb99f754aedecf0d07b17edb0d4aad",
-  "pypto_lib": "38ebe0a80b29f4156302362fa9ea93066269b7ce",
+  "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
+  "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "serving": {
     "build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
@@ -24,7 +22,7 @@
     "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
-  "simpler": "4eba9e4e52fce9879e80dd495c9035e53558d1c8",
+  "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
   "snapshot_ids": {
     "131072": "91e8721935ee45a9a62ffcbb2f11ef13",
     "16384": "8e7ee95bfa7641a1b70baf4e5e1e1709"
