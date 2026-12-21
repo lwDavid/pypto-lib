@@ -11,17 +11,15 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
-  "catalog_compatibility": "One audited full-Engram performance replay consumer added for 38ebe0a8. Compared with accepted model b69427ab, changes are graph calendar keys and equivalent DSpark draft reshape shape factoring. Unchanged input contract, capture manifest, replay and output checks.",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "decode_source_identity": "5388845d44fd9deaea115088f610d0ebd30e960a93a3dd62267e3fd564428217",
-  "driver": "de3a8b3d7d5e6a3424cc1195e15b86ba3193a027",
-  "engram_replay_storage": "Engram shards 47 and 48 were warmed and loaded from the same immutable host cache. Every byte was compared to the real checkpoint and hashed in 4 MiB blocks. The original checkpoint metadata, tensor offsets, input and trace checks are unchanged.",
-  "measured_at": "2026-12-20T12:05:21+08:00",
+  "driver": "d0b312f9f333d15483c02e7938878b25c903ddf7",
+  "engram_replay_storage": "Engram uploads and warming use immutable, previously byte-verified checkpoint replicas. The original metadata, offsets and snapshot checks are retained.",
+  "measured_at": "2026-12-21T15:07:17+08:00",
   "prompts_file_sha256": "466e653cdd6af2bcf6c77387458c94b9a766371626f77f4c261e8c78dec9bfaa",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
-  "pypto": "2832ce59addb99f754aedecf0d07b17edb0d4aad",
-  "pypto_lib": "38ebe0a80b29f4156302362fa9ea93066269b7ce",
+  "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
+  "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "scope": "Performance-only replay of the authentic public full-Engram 128K capture. The capture and decode programs use different model revisions.",
   "serving": {
@@ -33,7 +31,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
-  "simpler": "4eba9e4e52fce9879e80dd495c9035e53558d1c8",
+  "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
   "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
   "version_mode": "latest"
 }
