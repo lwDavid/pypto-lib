@@ -1,5 +1,17 @@
 # DeepSeek V4.1 Flash · Single-request low-latency decode
 
+## Host swimlanes
+
+Gap is the median of the largest same-device gap across eight ranks at each step boundary. The signed Host delta compares the next first Submit start to the previous last Complete end. Negative values indicate earlier submission. Warmup and transitions between cases are excluded.
+
+[Per-rank gaps and Host deltas](host-gaps.csv)
+
+| Case | Device gap (ms) | Earlier submits | Max placement uncertainty (µs) | Trace |
+|---|---:|---:|---:|---|
+| 16K | 20.9245 | 0/99 | 551.138 | [SVG](host-16k.svg) · [Perfetto JSON](host-16k.json) |
+| 128K | 20.9481 | 0/99 | 551.138 | [SVG](host-128k.svg) · [Perfetto JSON](host-128k.json) |
+
+
 Each TP group serves one request. Warmup advances state and is excluded from timings and token totals.
 
 ## Cases
@@ -26,3 +38,11 @@ Percentiles and means use the maximum rank time per step. The fastest rank has t
   - model `38ebe0a80b29f4156302362fa9ea93066269b7ce` · PyPTO `2832ce59addb99f754aedecf0d07b17edb0d4aad` · Simpler `4eba9e4e52fce9879e80dd495c9035e53558d1c8` · `latest` · build `221a659a81a2552ebe4bd2c6e4a8694fdeb03a344e2d5891693d53da4092e243` · trace `strace.log`
 - **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `91e8721935ee45a9a62ffcbb2f11ef13` · rank 0 · request 0
   - model `38ebe0a80b29f4156302362fa9ea93066269b7ce` · PyPTO `2832ce59addb99f754aedecf0d07b17edb0d4aad` · Simpler `4eba9e4e52fce9879e80dd495c9035e53558d1c8` · `latest` · build `221a659a81a2552ebe4bd2c6e4a8694fdeb03a344e2d5891693d53da4092e243` · trace `strace.log`
+
+### 16K
+
+![16K Host swimlane](host-16k.svg)
+
+### 128K
+
+![128K Host swimlane](host-128k.svg)
