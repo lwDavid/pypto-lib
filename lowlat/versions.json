@@ -1,11 +1,11 @@
 {
-  "build_id": "46d13c0009ce56642b85625b6c33dedbf5d671bd3c249f569512a2588e6fc870",
+  "build_id": "fb525e7dbb875153da2fb92519bdbf7b856ad0d76916e74bf829ba1bd7620fd0",
   "calendar_pgo": "default",
   "cann": "9.3.0",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "driver": "d0b312f9f333d15483c02e7938878b25c903ddf7",
+  "driver": "8516623089ef688f09b61290b39627d3b3ec1405",
   "engram_replay_storage": "Engram uploads and warming use immutable, previously byte-verified checkpoint replicas. The original metadata, offsets and snapshot checks are retained.",
-  "measured_at": "2026-12-21T14:28:10+08:00",
+  "measured_at": "2026-12-21T17:17:31+08:00",
   "model_tree": "08aa123b5ba4b9012188f5bd01cda28cbcac2463",
   "outer_calendar_hash": "PyPTO key or BLAKE2b-64 of ordered input specs for each case",
   "overlay_sha256": "bc5fd9b4299b35dfbcd74516b2ecec4924ff3c8042cc1c34c09f5a2f0b3b1572",
@@ -14,6 +14,7 @@
   "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
   "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
+  "routed_layout": "nz",
   "serving": {
     "build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",

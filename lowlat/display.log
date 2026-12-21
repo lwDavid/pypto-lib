@@ -1,29 +1,81 @@
 Lowlat Simpler 804099e82379dac9bcb1c9f9bbcbc58bc933a08e
-TP8 · real · A5 (0, 1, 2, 3, 4, 5, 6, 7) · trace $LOCAL
-14:27:28  +00:05.1  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
-14:27:36  +00:13.1  [Engram]    9.6%  完整权重  ·  engram_payload  ·  L1  |  18.19 GiB / 188.84 GiB  |  用时 1.00s  |  18.10 GiB/s  |  剩余 9.43s
-14:27:37  +00:14.1  [Engram]   19.5%  完整权重  ·  engram_payload  ·  L1  |  36.88 GiB / 188.84 GiB  |  用时 2.01s  |  18.38 GiB/s  |  剩余 8.27s
-14:27:38  +00:15.1  [Engram]   30.4%  完整权重  ·  engram_payload  ·  L1  |  57.44 GiB / 188.84 GiB  |  用时 3.01s  |  19.09 GiB/s  |  剩余 6.88s
-14:27:39  +00:16.1  [Engram]   40.8%  完整权重  ·  engram_payload  ·  L1  |  77.06 GiB / 188.84 GiB  |  用时 4.01s  |  19.21 GiB/s  |  剩余 5.82s
-14:27:40  +00:17.1  [Engram]   50.3%  完整权重  ·  engram_payload  ·  L14  |  94.91 GiB / 188.84 GiB  |  用时 5.01s  |  18.94 GiB/s  |  剩余 4.96s
-14:27:41  +00:18.1  [Engram]   59.2%  完整权重  ·  engram_payload  ·  L14  |  111.81 GiB / 188.84 GiB  |  用时 6.01s  |  18.59 GiB/s  |  剩余 4.14s
-14:27:42  +00:19.1  [Engram]   67.6%  完整权重  ·  engram_payload  ·  L14  |  127.74 GiB / 188.84 GiB  |  用时 7.01s  |  18.21 GiB/s  |  剩余 3.35s
-14:27:43  +00:20.1  [Engram]   75.9%  完整权重  ·  engram_payload  ·  L14  |  143.37 GiB / 188.84 GiB  |  用时 8.01s  |  17.89 GiB/s  |  剩余 2.54s
-14:27:44  +00:21.1  [Engram]   84.0%  完整权重  ·  engram_payload  ·  L14  |  158.62 GiB / 188.84 GiB  |  用时 9.02s  |  17.58 GiB/s  |  剩余 1.72s
-14:27:45  +00:22.1  [Engram]   90.5%  完整权重  ·  engram_payload  ·  L14  |  170.89 GiB / 188.84 GiB  |  用时 10.03s  |  17.04 GiB/s  |  剩余 1.05s
-14:27:46  +00:23.1  [Engram]   94.4%  完整权重  ·  engram_payload  ·  L14  |  178.29 GiB / 188.84 GiB  |  用时 11.05s  |  16.13 GiB/s  |  剩余 0.65s
-14:27:47  +00:24.1  [Engram]   96.2%  完整权重  ·  engram_payload  ·  L14  |  181.66 GiB / 188.84 GiB  |  用时 12.06s  |  15.06 GiB/s  |  剩余 0.48s
-14:27:48  +00:24.8  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 12.76s  |  14.36 GiB/s  |  剩余 0.40s
-14:27:49  +00:25.6  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 13.49s  |  14.00 GiB/s
-14:27:49  +00:25.6  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 13.50s，总带宽 13.99 GiB/s。
+TP8 · real · A5 (0, 1, 2, 3, 4, 5, 6, 7) · routed nz · trace $LOCAL
+17:15:50  +00:05.6  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+17:16:00  +00:15.6  [Engram]   11.2%  完整权重  ·  engram_payload  ·  L1  |  21.12 GiB / 188.84 GiB  |  用时 1.00s  |  21.02 GiB/s  |  剩余 7.98s
+17:16:01  +00:16.6  [Engram]   24.1%  完整权重  ·  engram_payload  ·  L1  |  45.50 GiB / 188.84 GiB  |  用时 2.01s  |  22.69 GiB/s  |  剩余 6.32s
+17:16:02  +00:17.6  [Engram]   37.6%  完整权重  ·  engram_payload  ·  L1  |  71.00 GiB / 188.84 GiB  |  用时 3.01s  |  23.60 GiB/s  |  剩余 4.99s
+17:16:03  +00:18.6  [Engram]   50.1%  完整权重  ·  engram_payload  ·  L14  |  94.61 GiB / 188.84 GiB  |  用时 4.01s  |  23.59 GiB/s  |  剩余 4.00s
+17:16:04  +00:19.6  [Engram]   62.7%  完整权重  ·  engram_payload  ·  L14  |  118.43 GiB / 188.84 GiB  |  用时 5.01s  |  23.62 GiB/s  |  剩余 2.98s
+17:16:05  +00:20.6  [Engram]   75.0%  完整权重  ·  engram_payload  ·  L14  |  141.62 GiB / 188.84 GiB  |  用时 6.02s  |  23.53 GiB/s  |  剩余 2.01s
+17:16:06  +00:21.6  [Engram]   87.3%  完整权重  ·  engram_payload  ·  L14  |  164.93 GiB / 188.84 GiB  |  用时 7.02s  |  23.48 GiB/s  |  剩余 1.02s
+17:16:07  +00:22.6  [Engram]   93.6%  完整权重  ·  engram_payload  ·  L14  |  176.66 GiB / 188.84 GiB  |  用时 8.04s  |  21.96 GiB/s  |  剩余 0.55s
+17:16:09  +00:23.7  [Engram]   94.9%  完整权重  ·  engram_payload  ·  L14  |  179.29 GiB / 188.84 GiB  |  用时 9.07s  |  19.77 GiB/s  |  剩余 0.48s
+17:16:10  +00:24.7  [Engram]   96.6%  完整权重  ·  engram_payload  ·  L14  |  182.36 GiB / 188.84 GiB  |  用时 10.07s  |  18.10 GiB/s  |  剩余 0.36s
+17:16:10  +00:24.9  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 10.32s  |  17.74 GiB/s  |  剩余 0.32s
+17:16:10  +00:25.4  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 10.81s  |  17.47 GiB/s
+17:16:10  +00:25.4  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 10.82s，总带宽 17.46 GiB/s。
 Uploading 88 resident weight tensors for TP8
-14:27:52  +00:28.9  [权重]   16.7%  TP8 R1 routed_w13  |  54.08 GiB / 323.15 GiB  |  用时 1.00s  |  53.95 GiB/s  |  剩余 4.99s
-14:27:53  +00:29.9  [权重]   34.3%  TP8 R3 routed_w13  |  110.83 GiB / 323.15 GiB  |  用时 2.00s  |  55.35 GiB/s  |  剩余 3.84s
-14:27:54  +00:30.9  [权重]   53.2%  TP8 R7 routed_w13  |  171.83 GiB / 323.15 GiB  |  用时 3.00s  |  57.23 GiB/s  |  剩余 2.64s
-14:27:55  +00:31.9  [权重]   71.4%  TP8 R4 routed_w2  |  230.64 GiB / 323.15 GiB  |  用时 4.01s  |  57.57 GiB/s  |  剩余 1.61s
-14:27:56  +00:32.9  [权重]   88.4%  TP8 R4 draft_routed_w2_scale  |  285.75 GiB / 323.15 GiB  |  用时 5.01s  |  57.07 GiB/s  |  剩余 0.66s
-14:27:57  +00:33.9  [权重]   98.5%  TP8 R6 routed_w2  |  318.17 GiB / 323.15 GiB  |  用时 6.01s  |  52.90 GiB/s  |  剩余 0.09s
-14:27:58  +00:34.8  [权重]  100.0%  TP8  |  323.15 GiB / 323.15 GiB  |  用时 6.88s  |  46.94 GiB/s
+17:16:13  +00:28.6  [权重]    8.4%  TP8 R1 routed_w13  |  27.08 GiB / 323.15 GiB  |  用时 1.01s  |  26.75 GiB/s  |  剩余 11.07s
+17:16:14  +00:29.6  [权重]   14.2%  TP8 R1 routed_w13  |  45.83 GiB / 323.15 GiB  |  用时 2.03s  |  22.63 GiB/s  |  剩余 12.26s
+17:16:15  +00:30.6  [权重]   17.8%  TP8 R2 routed_w13  |  57.58 GiB / 323.15 GiB  |  用时 3.04s  |  18.92 GiB/s  |  剩余 14.03s
+17:16:16  +00:31.6  [权重]   20.6%  TP8 R6 routed_w13  |  66.58 GiB / 323.15 GiB  |  用时 4.06s  |  16.39 GiB/s  |  剩余 15.65s
+17:16:18  +00:32.7  [权重]   25.1%  TP8 R3 routed_w13  |  81.08 GiB / 323.15 GiB  |  用时 5.08s  |  15.97 GiB/s  |  剩余 15.16s
+17:16:19  +00:33.7  [权重]   30.9%  TP8 R6 routed_w13  |  99.73 GiB / 323.15 GiB  |  用时 6.10s  |  16.35 GiB/s  |  剩余 13.66s
+17:16:20  +00:34.7  [权重]   35.3%  TP8 R0 routed_w13  |  113.98 GiB / 323.15 GiB  |  用时 7.14s  |  15.95 GiB/s  |  剩余 13.11s
+17:16:21  +00:35.7  [权重]   37.4%  TP8 R2 routed_w13  |  120.88 GiB / 323.15 GiB  |  用时 8.15s  |  14.83 GiB/s  |  剩余 13.64s
+17:16:22  +00:36.7  [权重]   39.4%  TP8 R6 routed_w13  |  127.38 GiB / 323.15 GiB  |  用时 9.16s  |  13.90 GiB/s  |  剩余 14.08s
+17:16:23  +00:38.6  [权重]   41.1%  TP8 R7 routed_w2  |  132.78 GiB / 323.15 GiB  |  用时 11.03s  |  12.04 GiB/s  |  剩余 15.82s
+17:16:24  +00:39.6  [权重]   42.6%  TP8 R2 routed_w13  |  137.78 GiB / 323.15 GiB  |  用时 12.06s  |  11.43 GiB/s  |  剩余 16.22s
+17:16:26  +00:40.6  [权重]   44.4%  TP8 R0 routed_w13  |  143.53 GiB / 323.15 GiB  |  用时 13.07s  |  10.98 GiB/s  |  剩余 16.35s
+17:16:27  +00:41.7  [权重]   49.4%  TP8 R0 routed_w2  |  159.69 GiB / 323.15 GiB  |  用时 14.08s  |  11.34 GiB/s  |  剩余 14.41s
+17:16:28  +00:42.7  [权重]   54.2%  TP8 R3 routed_w13  |  175.19 GiB / 323.15 GiB  |  用时 15.10s  |  11.60 GiB/s  |  剩余 12.75s
+17:16:29  +00:43.7  [权重]   57.0%  TP8 R3 routed_w2  |  184.34 GiB / 323.15 GiB  |  用时 16.11s  |  11.44 GiB/s  |  剩余 12.13s
+17:16:30  +00:44.7  [权重]   59.8%  TP8 R5 routed_w13  |  193.34 GiB / 323.15 GiB  |  用时 17.12s  |  11.29 GiB/s  |  剩余 11.49s
+17:16:31  +00:45.7  [权重]   62.5%  TP8 R0 routed_w2  |  201.89 GiB / 323.15 GiB  |  用时 18.16s  |  11.12 GiB/s  |  剩余 10.91s
+17:16:32  +00:47.6  [权重]   64.1%  TP8 R0 draft_routed_w13  |  207.27 GiB / 323.15 GiB  |  用时 20.01s  |  10.36 GiB/s  |  剩余 11.19s
+17:16:33  +00:48.6  [权重]   64.6%  TP8 R6 routed_w2  |  208.87 GiB / 323.15 GiB  |  用时 21.02s  |  9.94 GiB/s  |  剩余 11.50s
+17:16:34  +00:49.6  [权重]   65.0%  TP8 R4 routed_w13  |  210.05 GiB / 323.15 GiB  |  用时 22.03s  |  9.54 GiB/s  |  剩余 11.86s
+17:16:35  +00:50.6  [权重]   65.6%  TP8 R6 routed_w2  |  212.05 GiB / 323.15 GiB  |  用时 23.03s  |  9.21 GiB/s  |  剩余 12.07s
+17:16:37  +00:51.6  [权重]   66.1%  TP8 R6 routed_w2  |  213.55 GiB / 323.15 GiB  |  用时 24.07s  |  8.87 GiB/s  |  剩余 12.36s
+17:16:38  +00:52.7  [权重]   66.4%  TP8 R4 routed_w13  |  214.55 GiB / 323.15 GiB  |  用时 25.10s  |  8.55 GiB/s  |  剩余 12.70s
+17:16:39  +00:53.7  [权重]   68.3%  TP8 R2 routed_w13  |  220.55 GiB / 323.15 GiB  |  用时 26.11s  |  8.45 GiB/s  |  剩余 12.14s
+17:16:40  +00:54.7  [权重]   69.1%  TP8 R2 routed_w13  |  223.30 GiB / 323.15 GiB  |  用时 27.13s  |  8.23 GiB/s  |  剩余 12.13s
+17:16:41  +00:55.7  [权重]   69.7%  TP8 R7 routed_w2  |  225.30 GiB / 323.15 GiB  |  用时 28.14s  |  8.01 GiB/s  |  剩余 12.22s
+17:16:42  +00:56.7  [权重]   72.1%  TP8 R4 routed_w13  |  233.10 GiB / 323.15 GiB  |  用时 29.16s  |  7.99 GiB/s  |  剩余 11.26s
+17:16:43  +00:58.6  [权重]   73.2%  TP8 R1 routed_w2  |  236.69 GiB / 323.15 GiB  |  用时 31.02s  |  7.63 GiB/s  |  剩余 11.33s
+17:16:44  +00:59.6  [权重]   75.9%  TP8 R1 routed_w2  |  245.19 GiB / 323.15 GiB  |  用时 32.04s  |  7.65 GiB/s  |  剩余 10.19s
+17:16:45  +01:00.6  [权重]   78.6%  TP8 R5 routed_w2  |  253.84 GiB / 323.15 GiB  |  用时 33.04s  |  7.68 GiB/s  |  剩余 9.02s
+17:16:46  +01:01.6  [权重]   80.4%  TP8 R6 routed_w2  |  259.84 GiB / 323.15 GiB  |  用时 34.04s  |  7.63 GiB/s  |  剩余 8.29s
+17:16:47  +01:02.6  [权重]   80.7%  TP8 R6 routed_w2  |  260.84 GiB / 323.15 GiB  |  用时 35.06s  |  7.44 GiB/s  |  剩余 8.37s
+17:16:49  +01:03.7  [权重]   81.3%  TP8 R2 routed_w13  |  262.84 GiB / 323.15 GiB  |  用时 36.09s  |  7.28 GiB/s  |  剩余 8.28s
+17:16:50  +01:04.7  [权重]   82.1%  TP8 R2 routed_w13  |  265.34 GiB / 323.15 GiB  |  用时 37.13s  |  7.15 GiB/s  |  剩余 8.09s
+17:16:51  +01:05.7  [权重]   83.2%  TP8 R2 routed_w13  |  268.84 GiB / 323.15 GiB  |  用时 38.16s  |  7.05 GiB/s  |  剩余 7.71s
+17:16:52  +01:06.7  [权重]   84.0%  TP8 R2 routed_w13  |  271.59 GiB / 323.15 GiB  |  用时 39.16s  |  6.93 GiB/s  |  剩余 7.43s
+17:16:53  +01:07.7  [权重]   85.1%  TP8 R4 routed_w2  |  275.09 GiB / 323.15 GiB  |  用时 40.17s  |  6.85 GiB/s  |  剩余 7.02s
+17:16:54  +01:09.6  [权重]   85.6%  TP8 R1 routed_w2  |  276.59 GiB / 323.15 GiB  |  用时 42.02s  |  6.58 GiB/s  |  剩余 7.07s
+17:16:55  +01:10.6  [权重]   86.3%  TP8 R2 routed_w13  |  278.84 GiB / 323.15 GiB  |  用时 43.02s  |  6.48 GiB/s  |  剩余 6.84s
+17:16:56  +01:11.6  [权重]   86.9%  TP8 R6 routed_w2  |  280.84 GiB / 323.15 GiB  |  用时 44.04s  |  6.38 GiB/s  |  剩余 6.63s
+17:16:57  +01:12.6  [权重]   87.8%  TP8 R2 routed_w13  |  283.59 GiB / 323.15 GiB  |  用时 45.05s  |  6.29 GiB/s  |  剩余 6.28s
+17:16:58  +01:13.6  [权重]   88.2%  TP8 R6 routed_w2_scale  |  285.06 GiB / 323.15 GiB  |  用时 46.07s  |  6.19 GiB/s  |  剩余 6.16s
+17:17:00  +01:14.6  [权重]   91.0%  TP8 R2 routed_w2  |  294.04 GiB / 323.15 GiB  |  用时 47.07s  |  6.25 GiB/s  |  剩余 4.66s
+17:17:01  +01:15.7  [权重]   93.8%  TP8 R2 routed_w2  |  303.22 GiB / 323.15 GiB  |  用时 48.10s  |  6.30 GiB/s  |  剩余 3.16s
+17:17:02  +01:16.7  [权重]   95.0%  TP8 R2 draft_routed_w2  |  307.14 GiB / 323.15 GiB  |  用时 49.11s  |  6.25 GiB/s  |  剩余 2.56s
+17:17:04  +01:18.6  [权重]   95.1%  TP8 R1 routed_w2  |  307.45 GiB / 323.15 GiB  |  用时 51.07s  |  6.02 GiB/s  |  剩余 2.61s
+17:17:05  +01:19.7  [权重]   95.5%  TP8 R5 routed_w2  |  308.70 GiB / 323.15 GiB  |  用时 52.13s  |  5.92 GiB/s  |  剩余 2.44s
+17:17:06  +01:21.6  [权重]   95.8%  TP8 R1 routed_w2  |  309.45 GiB / 323.15 GiB  |  用时 54.06s  |  5.72 GiB/s  |  剩余 2.39s
+17:17:08  +01:22.7  [权重]   95.8%  TP8 R5 routed_w2  |  309.70 GiB / 323.15 GiB  |  用时 55.09s  |  5.62 GiB/s  |  剩余 2.39s
+17:17:09  +01:23.7  [权重]   96.1%  TP8 R4 routed_w2  |  310.45 GiB / 323.15 GiB  |  用时 56.12s  |  5.53 GiB/s  |  剩余 2.29s
+17:17:10  +01:24.7  [权重]   96.6%  TP8 R5 routed_w2_scale  |  312.17 GiB / 323.15 GiB  |  用时 57.14s  |  5.46 GiB/s  |  剩余 2.01s
+17:17:11  +01:25.7  [权重]   96.9%  TP8 R5 draft_routed_w13  |  313.25 GiB / 323.15 GiB  |  用时 58.16s  |  5.39 GiB/s  |  剩余 1.84s
+17:17:13  +01:27.8  [权重]   98.1%  TP8 R4 routed_w2  |  316.92 GiB / 323.15 GiB  |  用时 1m00.2s  |  5.27 GiB/s  |  剩余 1.18s
+17:17:14  +01:29.6  [权重]   98.3%  TP8 R4 routed_w2  |  317.67 GiB / 323.15 GiB  |  用时 1m02.1s  |  5.12 GiB/s  |  剩余 1.07s
+17:17:16  +01:30.9  [权重]   98.5%  TP8 R4 routed_w2  |  318.42 GiB / 323.15 GiB  |  用时 1m03.3s  |  5.03 GiB/s  |  剩余 0.94s
+17:17:17  +01:32.6  [权重]   98.8%  TP8 R4 routed_w2  |  319.17 GiB / 323.15 GiB  |  用时 1m05.0s  |  4.91 GiB/s  |  剩余 0.81s
+17:17:19  +01:33.7  [权重]   99.0%  TP8 R4 routed_w2  |  319.92 GiB / 323.15 GiB  |  用时 1m06.1s  |  4.84 GiB/s  |  剩余 0.67s
+17:17:20  +01:34.7  [权重]   99.2%  TP8 R4 routed_w2  |  320.67 GiB / 323.15 GiB  |  用时 1m07.2s  |  4.77 GiB/s  |  剩余 0.52s
+17:17:21  +01:35.8  [权重]   99.5%  TP8 R4 routed_w2  |  321.39 GiB / 323.15 GiB  |  用时 1m08.2s  |  4.71 GiB/s  |  剩余 0.37s
+17:17:22  +01:36.8  [权重]   99.9%  TP8 R4 draft_routed_w13  |  322.80 GiB / 323.15 GiB  |  用时 1m09.2s  |  4.66 GiB/s  |  剩余 0.07s
+17:17:22  +01:36.9  [权重]  100.0%  TP8  |  323.15 GiB / 323.15 GiB  |  用时 1m09.3s  |  4.66 GiB/s
 Restoring single request at position 16388
 Step 1/110 · anchor 16389 · accepted 1 tokens
 Step 20/110 · anchor 16484 · accepted 96 tokens
@@ -48,8 +100,8 @@ Each TP group serves one request. Warmup advances state and is excluded from tim
 
 | Case | Mode / stage | TP | Prompt tokens | Measured positions [start, end) | Warmup / rounds | Accepted tokens | Tokens/step | Serving check | Repeat check |
 |---|---|---:|---:|---|---|---:|---:|---|---|
-| 1 | Real · B1 K7 fixed 5 / perf | 8 | 16384 | [16434, 16934) | 10 / 100 | 500 | 5.000 | Performance only | — |
-| 2 | Real · B1 K7 fixed 5 / perf | 8 | 131072 | [131125, 131625) | 10 / 100 | 500 | 5.000 | Performance only | — |
+| 1 | Real · NZ · B1 K7 fixed 5 / perf | 8 | 16384 | [16434, 16934) | 10 / 100 | 500 | 5.000 | Performance only | — |
+| 2 | Real · NZ · B1 K7 fixed 5 / perf | 8 | 131072 | [131125, 131625) | 10 / 100 | 500 | 5.000 | Performance only | — |
 
 ## Latency
 
@@ -57,16 +109,16 @@ Percentiles and means use the maximum rank time per step. The fastest rank has t
 
 | Case | Metric | Fastest rank median ms | P50 ms | P90 ms | P99 ms | Mean ms | TPOT ms | token/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | AICore wall | R5 6.751 | 6.856 | 7.114 | 9.228 | 8.646 | 1.729 | 578.32 |
-| 1 | Device wall | R5 6.777 | 6.882 | 7.140 | 9.252 | 8.672 | 1.734 | 576.57 |
-| 2 | AICore wall | R7 6.891 | 7.003 | 7.259 | 7.545 | 6.976 | 1.395 | 716.75 |
-| 2 | Device wall | R3 6.919 | 7.028 | 7.284 | 7.572 | 7.002 | 1.400 | 714.09 |
+| 1 | AICore wall | R7 4.169 | 4.290 | 4.357 | 4.475 | 4.335 | 0.867 | 1153.28 |
+| 1 | Device wall | R7 4.190 | 4.309 | 4.377 | 4.495 | 4.355 | 0.871 | 1148.09 |
+| 2 | AICore wall | R5 4.238 | 4.362 | 4.469 | 4.516 | 4.362 | 0.872 | 1146.34 |
+| 2 | Device wall | R5 4.257 | 4.380 | 4.488 | 4.535 | 4.381 | 0.876 | 1141.33 |
 
 ## Run details
 
 - **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `8e7ee95bfa7641a1b70baf4e5e1e1709` · rank 0 · request 0
-  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `46d13c0009ce56642b85625b6c33dedbf5d671bd3c249f569512a2588e6fc870` · trace `strace.log`
+  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `fb525e7dbb875153da2fb92519bdbf7b856ad0d76916e74bf829ba1bd7620fd0` · trace `strace.log`
 - **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `91e8721935ee45a9a62ffcbb2f11ef13` · rank 0 · request 0
-  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `46d13c0009ce56642b85625b6c33dedbf5d671bd3c249f569512a2588e6fc870` · trace `strace.log`
+  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `fb525e7dbb875153da2fb92519bdbf7b856ad0d76916e74bf829ba1bd7620fd0` · trace `strace.log`
 
 Report · $LOCAL
