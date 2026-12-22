@@ -1,32 +1,41 @@
 {
-  "build_id": "fb525e7dbb875153da2fb92519bdbf7b856ad0d76916e74bf829ba1bd7620fd0",
-  "calendar_pgo": "default",
+  "arm": "B",
+  "build_id": "a4a8366253b1573ab3d530b454d18802cc2f4cec1aa99e3a7d2c25bd4fb93631",
   "cann": "9.3.0",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "driver": "8516623089ef688f09b61290b39627d3b3ec1405",
-  "engram_replay_storage": "Engram uploads and warming use immutable, previously byte-verified checkpoint replicas. The original metadata, offsets and snapshot checks are retained.",
-  "measured_at": "2026-12-21T17:17:31+08:00",
-  "model_tree": "08aa123b5ba4b9012188f5bd01cda28cbcac2463",
-  "outer_calendar_hash": "PyPTO key or BLAKE2b-64 of ordered input specs for each case",
-  "overlay_sha256": "bc5fd9b4299b35dfbcd74516b2ecec4924ff3c8042cc1c34c09f5a2f0b3b1572",
+  "daily_refresh": false,
+  "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
+  "driver": "fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3",
+  "measured_at": "2026-12-22T09:24:57+08:00",
+  "measured_files_at": {
+    "16K + 128K": "2026-12-22T09:24:57+08:00"
+  },
+  "measurement": "Natural-language cutover baseline from the initial B run of the paired input trial",
+  "prompt_sha256_by_context": {
+    "131072": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
+    "16384": "e2b5d8c3c1f85485bb790d9002d54134410dce073924846a9acabc1cb4dd6bf1"
+  },
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
   "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
   "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "routed_layout": "nz",
+  "selected_on": "2026-12-21",
+  "selection_time_zone": "Asia/Shanghai",
   "serving": {
-    "build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
+    "ptoas": "0.80",
     "pypto": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
     "pypto_lib": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
     "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
+  "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
   "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
   "snapshot_ids": {
-    "131072": "91e8721935ee45a9a62ffcbb2f11ef13",
-    "16384": "8e7ee95bfa7641a1b70baf4e5e1e1709"
+    "131072": "4493c1a4bed24a6cade404c864f075af",
+    "16384": "82854ab747b14bc6b9d4b1eeaf8d7f84"
   },
   "version_mode": "latest"
 }
