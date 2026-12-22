@@ -5,9 +5,9 @@
 <text x="30" y="43" font-size="28" font-weight="700" fill="#142B46" text-anchor="start">Throughput · B32 per card</text>
 <text x="30" y="72" font-size="16" font-weight="400" fill="#435B75" text-anchor="start">Host swimlane · 8 ranks · 10 measured steps</text>
 <text x="622" y="35" font-size="16" font-weight="400" fill="#435B75" text-anchor="start">Median device gap</text>
-<text x="622" y="71" font-size="26" font-weight="700" fill="#142B46" text-anchor="start">14.520 ms</text>
+<text x="622" y="71" font-size="26" font-weight="700" fill="#142B46" text-anchor="start">14.659 ms</text>
 <text x="855" y="35" font-size="16" font-weight="400" fill="#435B75" text-anchor="start">Max placement uncertainty</text>
-<text x="855" y="71" font-size="26" font-weight="700" fill="#142B46" text-anchor="start">236.2 µs</text>
+<text x="855" y="71" font-size="26" font-weight="700" fill="#142B46" text-anchor="start">216.2 µs</text>
 <rect x="0.000" y="93" width="1120.000" height="46" fill="#F0F5FB"></rect>
 <rect x="40.400" y="109" width="3.200" height="14" fill="#7243C8"></rect>
 <text x="61" y="122" font-size="17" font-weight="600" fill="#142B46" text-anchor="start">Submit</text>
@@ -22,43 +22,43 @@
 <text x="30" y="172" font-size="20" font-weight="700" fill="#142B46" text-anchor="start">All steps</text>
 <text x="1080" y="172" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">Native Prepare and device execution per rank · elapsed ms</text>
 <rect x="156.000" y="185" width="924.000" height="114" fill="#F5F8FC"></rect>
-<rect x="441.029" y="185" width="357.568" height="114" fill="#DBE6FC"></rect>
+<rect x="439.718" y="185" width="358.145" height="114" fill="#DBE6FC"></rect>
 <rect x="156.000" y="185" width="1.000" height="114" fill="#DCE5F0"></rect>
 <text x="156" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">0.00</text>
 <rect x="387.000" y="185" width="1.000" height="114" fill="#DCE5F0"></rect>
-<text x="387" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">67.67</text>
+<text x="387" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">67.76</text>
 <rect x="618.000" y="185" width="1.000" height="114" fill="#DCE5F0"></rect>
-<text x="618" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">135.33</text>
+<text x="618" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">135.51</text>
 <rect x="849.000" y="185" width="1.000" height="114" fill="#DCE5F0"></rect>
-<text x="849" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">203.00</text>
+<text x="849" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">203.27</text>
 <rect x="1080.000" y="185" width="1.000" height="114" fill="#DCE5F0"></rect>
-<text x="1080" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">270.66</text>
+<text x="1080" y="322" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">271.03</text>
 <text x="138" y="200" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R0</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.03 190 H182.99 M252.58 190 H277.35 M348.52 190 H373.10 M443.02 190 H468.03 M537.61 190 H562.54 M631.34 190 H656.03 M725.07 190 H749.75 M818.83 190 H843.51 M912.59 190 H937.22 M1006.43 190 H1031.33"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.24 195 H229.70 M279.46 195 H323.92 M375.69 195 H420.17 M470.17 195 H514.60 M564.52 195 H609.00 M658.39 195 H702.92 M752.11 195 H796.65 M845.97 195 H890.47 M939.88 195 H984.34 M1033.68 195 H1078.10"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.07 190 H183.22 M252.61 190 H277.81 M347.53 190 H372.31 M441.70 190 H466.65 M536.24 190 H561.39 M630.31 190 H655.64 M724.06 190 H749.17 M818.27 190 H843.57 M912.79 190 H937.94 M1006.62 190 H1031.81"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.24 195 H229.51 M279.79 195 H324.11 M374.54 195 H418.86 M468.59 195 H513.02 M563.36 195 H607.76 M657.33 195 H701.69 M751.43 195 H795.81 M845.96 195 H890.31 M939.99 195 H984.31 M1033.73 195 H1077.96"/>
 <text x="138" y="214" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R1</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.07 204 H184.14 M252.61 204 H278.47 M348.58 204 H374.67 M443.08 204 H469.15 M537.67 204 H563.56 M631.39 204 H657.39 M725.13 204 H751.04 M818.87 204 H844.98 M912.65 204 H938.89 M1006.50 204 H1032.71"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.26 209 H229.63 M279.51 209 H323.86 M375.76 209 H420.09 M470.21 209 H514.52 M564.58 209 H608.91 M658.46 209 H702.86 M752.14 209 H796.56 M846.00 209 H890.40 M939.93 209 H984.25 M1033.71 209 H1077.99"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.10 204 H183.24 M252.63 204 H277.57 M347.58 204 H372.43 M441.79 204 H466.54 M536.26 204 H561.20 M630.36 204 H655.16 M724.09 204 H749.01 M818.30 204 H843.12 M912.78 204 H937.86 M1006.63 204 H1031.52"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.24 209 H229.49 M279.80 209 H324.11 M374.61 209 H418.83 M468.67 209 H512.96 M563.39 209 H607.71 M657.35 209 H701.67 M751.46 209 H795.79 M845.95 209 H890.30 M939.98 209 H984.27 M1033.79 209 H1077.95"/>
 <text x="138" y="228" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R2</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.12 218 H182.85 M252.60 218 H277.56 M348.61 218 H373.65 M443.11 218 H467.89 M537.67 218 H562.56 M631.40 218 H655.91 M725.17 218 H749.68 M818.92 218 H843.70 M912.72 218 H937.42 M1006.56 218 H1031.13"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.21 223 H229.77 M279.52 223 H323.98 M375.72 223 H420.22 M470.20 223 H514.64 M564.56 223 H609.05 M658.40 223 H702.97 M752.13 223 H796.70 M846.00 223 H890.53 M939.88 223 H984.39 M1033.73 223 H1078.13"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.15 218 H183.37 M252.71 218 H278.03 M347.67 218 H372.90 M441.84 218 H466.85 M536.37 218 H561.46 M630.42 218 H655.42 M724.17 218 H749.21 M818.39 218 H843.64 M912.86 218 H938.05 M1006.69 218 H1031.64"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.26 223 H229.48 M279.76 223 H324.08 M374.58 223 H418.83 M468.64 223 H512.96 M563.39 223 H607.70 M657.36 223 H701.63 M751.42 223 H795.78 M846.00 223 H890.28 M940.00 223 H984.26 M1033.81 223 H1077.93"/>
 <text x="138" y="242" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R3</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.17 232 H183.02 M252.77 232 H277.46 M348.73 232 H373.33 M443.20 232 H468.16 M537.78 232 H562.52 M631.51 232 H656.12 M725.24 232 H749.69 M819.01 232 H843.70 M912.78 232 H937.41 M1006.63 232 H1031.55"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.26 237 H229.77 M279.51 237 H323.99 M375.75 237 H420.24 M470.20 237 H514.67 M564.54 237 H609.07 M658.43 237 H702.99 M752.16 237 H796.71 M846.00 237 H890.55 M939.92 237 H984.39 M1033.72 237 H1078.16"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.23 232 H183.26 M252.76 232 H277.69 M347.70 232 H372.93 M441.94 232 H467.07 M536.45 232 H561.59 M630.51 232 H655.49 M724.26 232 H749.09 M818.43 232 H843.64 M912.93 232 H938.02 M1006.79 232 H1032.03"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.26 237 H229.47 M279.77 237 H324.08 M374.62 237 H418.82 M468.66 237 H512.96 M563.43 237 H607.71 M657.38 237 H701.66 M751.46 237 H795.79 M845.96 237 H890.29 M940.01 237 H984.27 M1033.77 237 H1077.94"/>
 <text x="138" y="256" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R4</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.26 246 H183.05 M252.83 246 H277.78 M348.70 246 H373.55 M443.19 246 H467.85 M537.81 246 H562.65 M631.59 246 H656.44 M725.26 246 H750.06 M819.06 246 H843.68 M912.86 246 H937.86 M1006.71 246 H1031.56"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.26 251 H229.79 M279.49 251 H323.99 M375.75 251 H420.23 M470.24 251 H514.66 M564.58 251 H609.06 M658.44 251 H702.99 M752.14 251 H796.71 M846.04 251 H890.55 M939.93 251 H984.39 M1033.77 251 H1078.14"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.32 246 H183.94 M252.98 246 H278.00 M347.78 246 H372.77 M442.01 246 H467.42 M536.60 246 H561.70 M630.56 246 H655.73 M724.42 246 H749.73 M818.48 246 H843.77 M913.00 246 H938.35 M1006.83 246 H1032.51"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.30 251 H229.48 M279.80 251 H324.06 M374.60 251 H418.81 M468.68 251 H512.94 M563.43 251 H607.69 M657.38 251 H701.66 M751.47 251 H795.77 M845.97 251 H890.28 M940.01 251 H984.26 M1033.80 251 H1077.93"/>
 <text x="138" y="270" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R5</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.36 260 H183.35 M252.96 260 H277.89 M348.88 260 H373.71 M443.30 260 H468.11 M537.97 260 H563.01 M631.72 260 H656.36 M725.41 260 H750.26 M819.17 260 H843.77 M912.98 260 H937.92 M1006.80 260 H1031.91"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.33 265 H229.75 M279.63 265 H323.98 M375.80 265 H420.21 M470.21 265 H514.65 M564.60 265 H609.04 M658.45 265 H702.98 M752.24 265 H796.71 M846.07 265 H890.53 M939.94 265 H984.37 M1033.78 265 H1078.12"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.49 260 H184.17 M253.00 260 H278.41 M347.97 260 H373.48 M442.10 260 H467.73 M536.66 260 H562.32 M630.73 260 H656.30 M724.49 260 H750.50 M818.68 260 H845.06 M913.11 260 H938.98 M1007.00 260 H1032.61"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.32 265 H229.47 M279.85 265 H324.06 M374.65 265 H418.81 M468.70 265 H512.94 M563.46 265 H607.69 M657.41 265 H701.64 M751.51 265 H795.76 M846.03 265 H890.27 M940.06 265 H984.25 M1033.87 265 H1077.94"/>
 <text x="138" y="284" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R6</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.42 274 H184.29 M253.01 274 H278.40 M348.94 274 H374.34 M443.40 274 H468.79 M538.03 274 H563.11 M631.78 274 H656.91 M725.47 274 H751.08 M819.24 274 H844.61 M913.05 274 H938.41 M1006.90 274 H1032.02"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.30 279 H229.70 M279.51 279 H323.92 M375.84 279 H420.16 M470.28 279 H514.59 M564.66 279 H608.98 M658.47 279 H702.91 M752.14 279 H796.63 M846.09 279 H890.45 M940.02 279 H984.32 M1033.83 279 H1078.05"/>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.54 274 H183.96 M253.07 274 H278.61 M348.00 274 H373.74 M442.11 274 H467.68 M536.71 274 H562.41 M630.84 274 H656.52 M724.61 274 H750.22 M818.83 274 H844.56 M913.26 274 H938.87 M1007.05 274 H1032.95"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.32 279 H229.42 M279.87 279 H324.04 M374.67 279 H418.78 M468.72 279 H512.90 M563.48 279 H607.66 M657.44 279 H701.60 M751.58 279 H795.74 M846.07 279 H890.25 M940.11 279 H984.22 M1033.86 279 H1077.88"/>
 <text x="138" y="298" font-size="13" font-weight="400" fill="#435B75" text-anchor="end">R7</text>
-<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.49 288 H183.63 M252.98 288 H277.83 M348.96 288 H374.14 M443.44 288 H468.56 M538.08 288 H563.26 M631.81 288 H656.81 M725.48 288 H750.04 M819.29 288 H844.04 M913.11 288 H937.89 M1006.93 288 H1031.80"/>
-<path stroke="#008375" stroke-width="4" fill="none" d="M185.33 293 H229.67 M279.61 293 H323.90 M375.82 293 H420.16 M470.28 293 H514.58 M564.65 293 H608.94 M658.48 293 H702.87 M752.22 293 H796.60 M846.09 293 H890.45 M939.99 293 H984.31 M1033.79 293 H1078.05"/>
-<rect x="440.029" y="185" width="2.000" height="114" fill="#142B46"></rect>
-<rect x="797.596" y="185" width="2.000" height="114" fill="#142B46"></rect>
+<path stroke="#2873C7" stroke-width="4" fill="none" d="M158.59 288 H184.37 M253.17 288 H278.85 M348.05 288 H373.54 M442.25 288 H467.76 M536.75 288 H562.30 M630.87 288 H656.27 M724.60 288 H749.91 M818.76 288 H844.21 M913.28 288 H938.78 M1007.13 288 H1032.80"/>
+<path stroke="#008375" stroke-width="4" fill="none" d="M185.35 293 H229.45 M279.87 293 H324.05 M374.69 293 H418.81 M468.75 293 H512.94 M563.49 293 H607.67 M657.49 293 H701.63 M751.53 293 H795.77 M846.05 293 H890.28 M940.07 293 H984.25 M1033.87 293 H1077.92"/>
+<rect x="438.718" y="185" width="2.000" height="114" fill="#142B46"></rect>
+<rect x="796.863" y="185" width="2.000" height="114" fill="#142B46"></rect>
 <text x="30" y="362" font-size="20" font-weight="700" fill="#142B46" text-anchor="start">Steps 4–7</text>
 <text x="1080" y="362" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">Enlarged window · elapsed ms</text>
 <text x="30" y="401" font-size="16" font-weight="600" fill="#142B46" text-anchor="start">Submit</text>
@@ -108,147 +108,147 @@
 <text x="138" y="809" font-size="15" font-weight="400" fill="#435B75" text-anchor="end">Device</text>
 <rect x="156.000" y="804" width="924.000" height="1" fill="#DCE5F0"></rect>
 <rect x="156.000" y="382" width="1.000" height="436" fill="#DCE5F0"></rect>
-<text x="156" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">83.49</text>
+<text x="156" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">83.22</text>
 <rect x="387.000" y="382" width="1.000" height="436" fill="#DCE5F0"></rect>
-<text x="387" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">109.68</text>
+<text x="387" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">109.48</text>
 <rect x="618.000" y="382" width="1.000" height="436" fill="#DCE5F0"></rect>
-<text x="618" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">135.86</text>
+<text x="618" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">135.75</text>
 <rect x="849.000" y="382" width="1.000" height="436" fill="#DCE5F0"></rect>
-<text x="849" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">162.05</text>
+<text x="849" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="middle">162.01</text>
 <rect x="1080.000" y="382" width="1.000" height="436" fill="#DCE5F0"></rect>
-<text x="1080" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">188.23</text>
-<rect x="154.400" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 4 · Submit · 83.4925–83.6754 ms</title></rect>
-<path d="M157.851 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7023–83.7162 ms</title></path>
-<path d="M158.016 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7211–83.7355 ms</title></path>
-<path d="M158.186 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7403–83.7529 ms</title></path>
-<path d="M158.337 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7575–83.7696 ms</title></path>
-<path d="M158.485 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7743–83.7884 ms</title></path>
-<path d="M158.651 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.7931–83.8076 ms</title></path>
-<path d="M158.822 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.8124–83.8270 ms</title></path>
-<path d="M158.990 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.8315–83.8455 ms</title></path>
-<rect x="161.143" y="426" width="64.623" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.0755–91.4009 ms</title></rect>
-<rect x="161.298" y="476" width="67.365" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.0931–91.7293 ms</title></rect>
-<rect x="161.366" y="526" width="64.040" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1009–91.3601 ms</title></rect>
-<rect x="161.602" y="576" width="64.509" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1275–91.4401 ms</title></rect>
-<rect x="161.584" y="626" width="63.729" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1256–91.3496 ms</title></rect>
-<rect x="161.867" y="676" width="64.123" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1576–91.4263 ms</title></rect>
-<rect x="162.137" y="726" width="65.609" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1882–91.6254 ms</title></rect>
-<rect x="162.234" y="776" width="64.906" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 84.1992–91.5567 ms</title></rect>
-<path d="M350.425 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5307–105.5318 ms</title></path>
-<path d="M351.124 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.6094–105.6111 ms</title></path>
-<path d="M350.538 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5437–105.5447 ms</title></path>
-<path d="M350.636 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5547–105.5557 ms</title></path>
-<path d="M350.733 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5656–105.5667 ms</title></path>
-<path d="M350.827 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5764–105.5774 ms</title></path>
-<path d="M350.920 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5870–105.5880 ms</title></path>
-<path d="M351.012 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.5974–105.5984 ms</title></path>
-<rect x="231.292" y="448" width="114.819" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0274–105.0429 ms</title></rect>
-<rect x="231.412" y="498" width="114.503" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0410–105.0206 ms</title></rect>
-<rect x="231.391" y="548" width="114.821" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0386–105.0543 ms</title></rect>
-<rect x="231.371" y="598" width="114.917" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0363–105.0628 ms</title></rect>
-<rect x="231.491" y="648" width="114.789" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0499–105.0620 ms</title></rect>
-<rect x="231.403" y="698" width="114.836" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0400–105.0573 ms</title></rect>
-<rect x="231.593" y="748" width="114.499" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0614–105.0407 ms</title></rect>
-<rect x="231.592" y="798" width="114.476" height="12" fill="#008375"><title>Step 4 · Device execution · 92.0614–105.0380 ms</title></rect>
-<rect x="398.522" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 5 · Submit · 111.1653–111.3541 ms</title></rect>
-<path d="M402.019 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.3803–111.3940 ms</title></path>
-<path d="M402.183 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.3989–111.4143 ms</title></path>
-<path d="M402.362 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.4193–111.4317 ms</title></path>
-<path d="M402.513 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.4363–111.4590 ms</title></path>
-<path d="M402.757 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.4639–111.4782 ms</title></path>
-<path d="M402.922 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.4827–111.4981 ms</title></path>
-<path d="M403.100 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.5029–111.5171 ms</title></path>
-<path d="M403.266 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.5217–111.5358 ms</title></path>
-<rect x="405.589" y="426" width="64.411" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.7850–119.0864 ms</title></rect>
-<rect x="405.743" y="476" width="66.882" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.8025–119.3840 ms</title></rect>
-<rect x="405.740" y="526" width="64.312" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.8021–119.0923 ms</title></rect>
-<rect x="406.014" y="576" width="63.936" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.8332–119.0807 ms</title></rect>
-<rect x="406.092" y="626" width="64.203" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.8420–119.1199 ms</title></rect>
-<rect x="406.497" y="676" width="64.716" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.8879–119.2238 ms</title></rect>
-<rect x="406.663" y="726" width="64.820" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.9067–119.2545 ms</title></rect>
-<rect x="406.804" y="776" width="65.051" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.9227–119.2967 ms</title></rect>
-<path d="M594.550 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2040–133.2049 ms</title></path>
-<path d="M595.080 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2639–133.2649 ms</title></path>
-<path d="M594.662 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2166–133.2176 ms</title></path>
-<path d="M594.228 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.1671–133.1684 ms</title></path>
-<path d="M594.767 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2285–133.2295 ms</title></path>
-<path d="M594.863 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2394–133.2404 ms</title></path>
-<path d="M594.961 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.2505–133.2515 ms</title></path>
-<path d="M594.449 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.1925–133.1935 ms</title></path>
-<rect x="475.130" y="448" width="114.920" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6679–132.6948 ms</title></rect>
-<rect x="475.280" y="498" width="114.543" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6849–132.6690 ms</title></rect>
-<rect x="475.217" y="548" width="114.982" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6778–132.7116 ms</title></rect>
-<rect x="475.171" y="598" width="115.077" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6726–132.7173 ms</title></rect>
-<rect x="475.281" y="648" width="114.937" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6850–132.7139 ms</title></rect>
-<rect x="475.332" y="698" width="114.835" height="12" fill="#008375"><title>Step 5 · Device execution · 119.6909–132.7082 ms</title></rect>
-<rect x="475.488" y="748" width="114.511" height="12" fill="#008375"><title>Step 5 · Device execution · 119.7084–132.6890 ms</title></rect>
-<rect x="475.452" y="798" width="114.462" height="12" fill="#008375"><title>Step 5 · Device execution · 119.7044–132.6795 ms</title></rect>
-<rect x="641.146" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 6 · Submit · 138.6682–138.8533 ms</title></rect>
-<path d="M644.620 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8807–138.8948 ms</title></path>
-<path d="M644.789 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8998–138.9139 ms</title></path>
-<path d="M644.947 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.9177–138.9315 ms</title></path>
-<path d="M645.114 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.9366–138.9645 ms</title></path>
-<path d="M645.406 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.9697–138.9842 ms</title></path>
-<path d="M645.573 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.9887–139.0027 ms</title></path>
-<path d="M645.737 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 139.0073–139.0224 ms</title></path>
-<path d="M645.911 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 139.0270–139.0408 ms</title></path>
-<rect x="647.796" y="426" width="63.799" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2406–146.4726 ms</title></rect>
-<rect x="647.907" y="476" width="67.196" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2532–146.8703 ms</title></rect>
-<rect x="647.950" y="526" width="63.341" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2581–146.4382 ms</title></rect>
-<rect x="648.220" y="576" width="63.593" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2888–146.4974 ms</title></rect>
-<rect x="648.435" y="626" width="64.228" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.3131–146.5936 ms</title></rect>
-<rect x="648.772" y="676" width="63.678" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.3513–146.5696 ms</title></rect>
-<rect x="648.920" y="726" width="64.949" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.3681–146.7305 ms</title></rect>
-<rect x="648.994" y="776" width="64.619" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.3765–146.7015 ms</title></rect>
-<path d="M837.659 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7619–160.7628 ms</title></path>
-<path d="M837.757 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7729–160.7740 ms</title></path>
-<path d="M837.173 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7066–160.7077 ms</title></path>
-<path d="M837.271 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7178–160.7188 ms</title></path>
-<path d="M837.017 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.6889–160.6900 ms</title></path>
-<path d="M837.376 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7297–160.7307 ms</title></path>
-<path d="M837.472 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7406–160.7416 ms</title></path>
-<path d="M837.563 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.7510–160.7520 ms</title></path>
-<rect x="717.677" y="448" width="115.090" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1621–160.2082 ms</title></rect>
-<rect x="717.881" y="498" width="114.716" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1853–160.1890 ms</title></rect>
-<rect x="717.717" y="548" width="115.162" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1666–160.2210 ms</title></rect>
-<rect x="717.793" y="598" width="115.136" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1753–160.2267 ms</title></rect>
-<rect x="717.815" y="648" width="115.124" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1777–160.2278 ms</title></rect>
-<rect x="717.836" y="698" width="115.074" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1801–160.2245 ms</title></rect>
-<rect x="717.897" y="748" width="114.846" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1871–160.2055 ms</title></rect>
-<rect x="717.910" y="798" width="114.729" height="12" fill="#008375"><title>Step 6 · Device execution · 147.1885–160.1938 ms</title></rect>
-<rect x="883.409" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 7 · Submit · 166.1302–166.3155 ms</title></rect>
-<path d="M886.871 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3413–166.3551 ms</title></path>
-<path d="M887.036 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3600–166.3739 ms</title></path>
-<path d="M887.203 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3789–166.3914 ms</title></path>
-<path d="M887.354 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3961–166.4118 ms</title></path>
-<path d="M887.535 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.4166–166.4307 ms</title></path>
-<path d="M887.691 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.4342–166.4485 ms</title></path>
-<path d="M887.859 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.4532–166.4672 ms</title></path>
-<path d="M888.022 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.4718–166.4858 ms</title></path>
-<rect x="889.994" y="426" width="63.789" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.6954–173.9263 ms</title></rect>
-<rect x="890.146" y="476" width="66.974" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7126–174.3044 ms</title></rect>
-<rect x="890.248" y="526" width="63.339" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7240–173.9040 ms</title></rect>
-<rect x="890.426" y="576" width="63.197" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7442–173.9080 ms</title></rect>
-<rect x="890.489" y="626" width="64.075" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7514–174.0147 ms</title></rect>
-<rect x="890.880" y="676" width="64.212" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7957–174.0745 ms</title></rect>
-<rect x="891.039" y="726" width="66.186" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.8137–174.3163 ms</title></rect>
-<rect x="891.062" y="776" width="63.465" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.8163–174.0105 ms</title></rect>
-<path d="M1079.686 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1970–188.1980 ms</title></path>
-<path d="M1079.794 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2093–188.2103 ms</title></path>
-<path d="M1079.888 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2200–188.2210 ms</title></path>
-<path d="M1079.283 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1513–188.1524 ms</title></path>
-<path d="M1079.387 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1630–188.1641 ms</title></path>
-<path d="M1080.000 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2325–188.2337 ms</title></path>
-<path d="M1079.494 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1753–188.1763 ms</title></path>
-<path d="M1079.589 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1861–188.1871 ms</title></path>
-<rect x="959.877" y="448" width="115.092" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6169–187.6633 ms</title></rect>
-<rect x="959.952" y="498" width="114.777" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6254–187.6361 ms</title></rect>
-<rect x="959.928" y="548" width="115.160" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6227–187.6769 ms</title></rect>
-<rect x="960.008" y="598" width="115.112" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6318–187.6804 ms</title></rect>
-<rect x="959.951" y="648" width="115.172" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6253–187.6808 ms</title></rect>
-<rect x="960.219" y="698" width="114.899" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6558–187.6802 ms</title></rect>
-<rect x="959.964" y="748" width="114.947" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6268–187.6568 ms</title></rect>
-<rect x="960.153" y="798" width="114.698" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6483–187.6500 ms</title></rect>
+<text x="1080" y="841" font-size="16" font-weight="400" fill="#435B75" text-anchor="end">188.27</text>
+<rect x="154.400" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 4 · Submit · 83.2202–83.4006 ms</title></rect>
+<path d="M157.813 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.4264–83.4421 ms</title></path>
+<path d="M158.009 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.4486–83.4623 ms</title></path>
+<path d="M158.187 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.4688–83.4832 ms</title></path>
+<path d="M158.367 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.4894–83.5031 ms</title></path>
+<path d="M158.542 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.5093–83.5262 ms</title></path>
+<path d="M158.723 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.5298–83.5454 ms</title></path>
+<path d="M158.912 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.5514–83.5672 ms</title></path>
+<path d="M159.105 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 4 · Dispatch · 83.5732–83.5902 ms</title></path>
+<rect x="161.113" y="426" width="64.383" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.8015–91.1213 ms</title></rect>
+<rect x="161.356" y="476" width="63.852" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.8291–91.0886 ms</title></rect>
+<rect x="161.463" y="526" width="64.527" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.8413–91.1775 ms</title></rect>
+<rect x="161.735" y="576" width="64.841" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.8723–91.2442 ms</title></rect>
+<rect x="161.903" y="626" width="65.571" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.8913–91.3463 ms</title></rect>
+<rect x="162.152" y="676" width="66.124" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.9197–91.4374 ms</title></rect>
+<rect x="162.170" y="726" width="65.970" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.9217–91.4219 ms</title></rect>
+<rect x="162.528" y="776" width="65.829" height="12" fill="#2873C7"><title>Step 4 · Native Prepare · 83.9625–91.4466 ms</title></rect>
+<path d="M349.902 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2643–105.2653 ms</title></path>
+<path d="M350.010 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2766–105.2776 ms</title></path>
+<path d="M349.750 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2470–105.2480 ms</title></path>
+<path d="M349.271 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.1922–105.1936 ms</title></path>
+<path d="M349.384 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2055–105.2065 ms</title></path>
+<path d="M349.494 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2180–105.2189 ms</title></path>
+<path d="M350.198 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2924–105.2991 ms</title></path>
+<path d="M349.617 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 4 · Complete · 105.2319–105.2329 ms</title></path>
+<rect x="230.495" y="448" width="114.610" height="12" fill="#008375"><title>Step 4 · Device execution · 91.6898–104.7200 ms</title></rect>
+<rect x="230.692" y="498" width="114.272" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7122–104.7040 ms</title></rect>
+<rect x="230.606" y="548" width="114.354" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7023–104.7035 ms</title></rect>
+<rect x="230.661" y="598" width="114.310" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7086–104.7048 ms</title></rect>
+<rect x="230.729" y="648" width="114.182" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7163–104.6979 ms</title></rect>
+<rect x="230.781" y="698" width="114.141" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7222–104.6992 ms</title></rect>
+<rect x="230.831" y="748" width="113.984" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7279–104.6870 ms</title></rect>
+<rect x="230.904" y="798" width="114.012" height="12" fill="#008375"><title>Step 4 · Device execution · 91.7362–104.6984 ms</title></rect>
+<rect x="397.952" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 5 · Submit · 110.9102–111.0939 ms</title></rect>
+<path d="M401.405 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.1209–111.1367 ms</title></path>
+<path d="M401.602 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.1432–111.1575 ms</title></path>
+<path d="M401.786 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.1641–111.1783 ms</title></path>
+<path d="M401.965 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.1845–111.2008 ms</title></path>
+<path d="M402.164 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.2072–111.2236 ms</title></path>
+<path d="M402.378 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.2315–111.2473 ms</title></path>
+<path d="M402.570 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.2533–111.2691 ms</title></path>
+<path d="M402.742 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 5 · Dispatch · 111.2729–111.2875 ms</title></path>
+<rect x="405.033" y="426" width="64.873" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.5333–118.9089 ms</title></rect>
+<rect x="405.064" y="476" width="64.365" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.5369–118.8547 ms</title></rect>
+<rect x="405.370" y="526" width="64.732" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.5716–118.9311 ms</title></rect>
+<rect x="405.561" y="576" width="64.870" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.5934–118.9685 ms</title></rect>
+<rect x="405.954" y="626" width="64.743" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.6381–118.9989 ms</title></rect>
+<rect x="406.099" y="676" width="66.220" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.6545–119.1832 ms</title></rect>
+<rect x="406.235" y="726" width="66.311" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.6699–119.2090 ms</title></rect>
+<rect x="406.337" y="776" width="65.910" height="12" fill="#2873C7"><title>Step 5 · Native Prepare · 111.6815–119.1749 ms</title></rect>
+<path d="M594.587 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0830–133.0840 ms</title></path>
+<path d="M594.696 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0953–133.0965 ms</title></path>
+<path d="M593.753 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 132.9877–132.9892 ms</title></path>
+<path d="M594.064 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0236–133.0246 ms</title></path>
+<path d="M593.889 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0037–133.0047 ms</title></path>
+<path d="M594.181 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0370–133.0379 ms</title></path>
+<path d="M594.364 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0578–133.0588 ms</title></path>
+<path d="M594.475 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 5 · Complete · 133.0704–133.0714 ms</title></path>
+<rect x="474.995" y="448" width="114.534" height="12" fill="#008375"><title>Step 5 · Device execution · 119.4875–132.5091 ms</title></rect>
+<rect x="475.072" y="498" width="114.352" height="12" fill="#008375"><title>Step 5 · Device execution · 119.4962–132.4971 ms</title></rect>
+<rect x="475.066" y="548" width="114.324" height="12" fill="#008375"><title>Step 5 · Device execution · 119.4955–132.4932 ms</title></rect>
+<rect x="475.161" y="598" width="114.242" height="12" fill="#008375"><title>Step 5 · Device execution · 119.5064–132.4948 ms</title></rect>
+<rect x="475.177" y="648" width="114.182" height="12" fill="#008375"><title>Step 5 · Device execution · 119.5082–132.4898 ms</title></rect>
+<rect x="475.237" y="698" width="114.113" height="12" fill="#008375"><title>Step 5 · Device execution · 119.5150–132.4887 ms</title></rect>
+<rect x="475.311" y="748" width="113.966" height="12" fill="#008375"><title>Step 5 · Device execution · 119.5234–132.4804 ms</title></rect>
+<rect x="475.326" y="798" width="113.982" height="12" fill="#008375"><title>Step 5 · Device execution · 119.5251–132.4839 ms</title></rect>
+<rect x="640.970" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 6 · Submit · 138.5394–138.7192 ms</title></rect>
+<path d="M644.386 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.7458–138.7612 ms</title></path>
+<path d="M644.579 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.7678–138.7820 ms</title></path>
+<path d="M644.774 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.7899–138.8144 ms</title></path>
+<path d="M645.046 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8209–138.8372 ms</title></path>
+<path d="M645.245 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8435–138.8597 ms</title></path>
+<path d="M645.442 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8658–138.8817 ms</title></path>
+<path d="M645.646 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.8891–138.9049 ms</title></path>
+<path d="M645.838 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 6 · Dispatch · 138.9109–138.9279 ms</title></path>
+<rect x="647.708" y="426" width="65.369" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.1236–146.5555 ms</title></rect>
+<rect x="647.851" y="476" width="63.992" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.1398–146.4152 ms</title></rect>
+<rect x="647.996" y="526" width="64.517" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.1563–146.4913 ms</title></rect>
+<rect x="648.235" y="576" width="64.446" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.1835–146.5105 ms</title></rect>
+<rect x="648.361" y="626" width="64.949" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.1978–146.5820 ms</title></rect>
+<rect x="648.814" y="676" width="65.968" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2493–146.7494 ms</title></rect>
+<rect x="649.080" y="726" width="66.250" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2795–146.8116 ms</title></rect>
+<rect x="649.174" y="776" width="65.513" height="12" fill="#2873C7"><title>Step 6 · Native Prepare · 139.2902–146.7385 ms</title></rect>
+<path d="M836.634 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.6019–160.6029 ms</title></path>
+<path d="M837.012 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.6447–160.6459 ms</title></path>
+<path d="M836.753 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.6154–160.6164 ms</title></path>
+<path d="M836.280 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.5616–160.5626 ms</title></path>
+<path d="M835.963 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.5255–160.5266 ms</title></path>
+<path d="M836.399 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.5752–160.5762 ms</title></path>
+<path d="M836.886 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.6305–160.6315 ms</title></path>
+<path d="M836.524 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 6 · Complete · 160.5894–160.5904 ms</title></path>
+<rect x="717.434" y="448" width="114.435" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0508–160.0612 ms</title></rect>
+<rect x="717.486" y="498" width="114.338" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0568–160.0561 ms</title></rect>
+<rect x="717.507" y="548" width="114.218" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0591–160.0449 ms</title></rect>
+<rect x="717.561" y="598" width="114.229" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0652–160.0521 ms</title></rect>
+<rect x="717.561" y="648" width="114.243" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0653–160.0538 ms</title></rect>
+<rect x="717.630" y="698" width="114.114" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0731–160.0469 ms</title></rect>
+<rect x="717.723" y="748" width="113.930" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0836–160.0366 ms</title></rect>
+<rect x="717.850" y="798" width="113.864" height="12" fill="#008375"><title>Step 6 · Device execution · 147.0981–160.0436 ms</title></rect>
+<rect x="882.902" y="388" width="3.200" height="14" fill="#7243C8"><title>Step 7 · Submit · 166.0451–166.2283 ms</title></rect>
+<path d="M886.343 426 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.2545–166.2698 ms</title></path>
+<path d="M886.537 476 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.2764–166.2906 ms</title></path>
+<path d="M886.720 526 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.2973–166.3208 ms</title></path>
+<path d="M886.998 576 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3290–166.3454 ms</title></path>
+<path d="M887.201 626 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3519–166.3683 ms</title></path>
+<path d="M887.399 676 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3744–166.3901 ms</title></path>
+<path d="M887.588 726 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.3960–166.4116 ms</title></path>
+<path d="M887.786 776 l-5 -8 h10 Z" fill="#BE5804"><title>Step 7 · Dispatch · 166.4185–166.4354 ms</title></path>
+<rect x="889.603" y="426" width="64.775" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.6251–173.9895 ms</title></rect>
+<rect x="889.665" y="476" width="64.307" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.6321–173.9434 ms</title></rect>
+<rect x="889.874" y="526" width="64.606" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.6559–174.0011 ms</title></rect>
+<rect x="890.113" y="576" width="64.043" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.6830–173.9642 ms</title></rect>
+<rect x="890.522" y="626" width="65.300" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7296–174.1537 ms</title></rect>
+<rect x="890.710" y="676" width="67.087" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7509–174.3781 ms</title></rect>
+<rect x="891.017" y="726" width="66.077" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7859–174.2983 ms</title></rect>
+<rect x="890.973" y="776" width="65.320" height="12" fill="#2873C7"><title>Step 7 · Native Prepare · 166.7808–174.2072 ms</title></rect>
+<path d="M1079.525 438 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2167–188.2177 ms</title></path>
+<path d="M1079.643 488 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2301–188.2311 ms</title></path>
+<path d="M1079.754 538 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2427–188.2437 ms</title></path>
+<path d="M1079.274 588 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1882–188.1892 ms</title></path>
+<path d="M1079.092 638 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.1671–188.1685 ms</title></path>
+<path d="M1079.393 688 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2017–188.2027 ms</title></path>
+<path d="M1079.886 738 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2578–188.2587 ms</title></path>
+<path d="M1080.000 788 l-5 8 h10 Z" fill="#B7215B"><title>Step 7 · Complete · 188.2705–188.2717 ms</title></path>
+<rect x="960.195" y="448" width="114.520" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6508–187.6708 ms</title></rect>
+<rect x="960.282" y="498" width="114.381" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6607–187.6649 ms</title></rect>
+<rect x="960.183" y="548" width="114.447" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6495–187.6612 ms</title></rect>
+<rect x="960.276" y="598" width="114.367" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6600–187.6625 ms</title></rect>
+<rect x="960.309" y="648" width="114.288" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6638–187.6574 ms</title></rect>
+<rect x="960.409" y="698" width="114.177" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6751–187.6561 ms</title></rect>
+<rect x="960.592" y="748" width="113.933" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6960–187.6492 ms</title></rect>
+<rect x="960.464" y="798" width="114.143" height="12" fill="#008375"><title>Step 7 · Device execution · 174.6814–187.6586 ms</title></rect>
 <rect x="0.000" y="861" width="1120.000" height="83" fill="#F0F5FB"></rect>
 <text x="30" y="885" font-size="16" font-weight="400" fill="#435B75" text-anchor="start">Markers show submit and dispatch starts and completion ends. Bars show measured durations.</text>
 <text x="30" y="908" font-size="16" font-weight="400" fill="#435B75" text-anchor="start">At each step boundary, take the largest gap across ranks. The headline gap is the median of these values.</text>

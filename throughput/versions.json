@@ -1,27 +1,30 @@
 {
+  "arm": "B",
   "cann": "9.3.0",
-  "capture_driver": "b82c5785115129383db7917ab9ff4958b5be0442",
-  "capture_manifest_sha256": "3983f46080bce0f55424f3d01e0aff1bac1678ee3c1b734ad360438b8fdfd587",
-  "capture_pins": {
-    "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
-    "ptoas": "0.80",
-    "pypto": "0fe61b9c6c0487761a68ef2076e8a5ed836c5b64",
-    "pypto_lib": "c9e13c9a489d78d937b6b530480ee29f86d51b51",
-    "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
-    "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
-  },
+  "capture_manifest_sha256": "9a794f3500eaaf1aa9213019d892171f7469283a81940884a1aa343270acfe1a",
   "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "driver": "d0b312f9f333d15483c02e7938878b25c903ddf7",
-  "engram_replay_storage": "Engram uploads and warming use immutable, previously byte-verified checkpoint replicas. The original metadata, offsets and snapshot checks are retained.",
-  "measured_at": "2026-12-21T15:07:17+08:00",
-  "prompts_file_sha256": "466e653cdd6af2bcf6c77387458c94b9a766371626f77f4c261e8c78dec9bfaa",
+  "daily_refresh": false,
+  "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
+  "driver": "fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3",
+  "measured_at": "2026-12-22T09:38:02+08:00",
+  "measured_files_at": {
+    "B128": "2026-12-22T09:37:05+08:00",
+    "B16": "2026-12-22T09:21:45+08:00",
+    "B256": "2026-12-22T09:38:02+08:00",
+    "B32": "2026-12-22T09:30:24+08:00",
+    "B64": "2026-12-22T09:31:09+08:00",
+    "B8": "2026-12-22T09:21:04+08:00"
+  },
+  "measurement": "Natural-language cutover baseline from the initial B run of the paired input trial",
+  "prompt_sha256": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
   "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
   "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
-  "scope": "Performance-only replay of the authentic public full-Engram 128K capture. The capture and decode programs use different model revisions.",
+  "selected_on": "2026-12-21",
+  "selection_time_zone": "Asia/Shanghai",
   "serving": {
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
     "ptoas": "0.80",
@@ -30,8 +33,8 @@
     "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
-  "serving_build": "6dabe4305104789194f71b93e0ce403ba25f1bb214b61c0fed57b9a0f2df111c",
+  "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
   "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
-  "snapshot_id": "91e8721935ee45a9a62ffcbb2f11ef13",
+  "snapshot_id": "4493c1a4bed24a6cade404c864f075af",
   "version_mode": "latest"
 }

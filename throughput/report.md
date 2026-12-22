@@ -1,5 +1,7 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
+Natural-language cutover baseline from the initial B arm of the paired trial. The components were selected on 2026-12-21. The final measured results were recorded at 2026-12-22T09:38:02+08:00. The daily refresh did not produce these data.
+
 ## Host swimlanes
 
 Gap is the median of the largest same-device gap across eight ranks at each step boundary. The signed Host delta compares the next first Submit start to the previous last Complete end. Negative values indicate earlier submission. Warmup and transitions between cases are excluded.
@@ -8,15 +10,15 @@ Gap is the median of the largest same-device gap across eight ranks at each step
 
 | Case | Device gap (ms) | Earlier submits | Max placement uncertainty (µs) | Trace |
 |---|---:|---:|---:|---|
-| B8 | 14.4168 | 0/9 | 231.527 | [SVG](host-b8.svg) · [Perfetto JSON](host-b8.json) |
-| B16 | 15.2371 | 0/9 | 239.043 | [SVG](host-b16.svg) · [Perfetto JSON](host-b16.json) |
-| B32 | 14.5201 | 0/9 | 236.162 | [SVG](host-b32.svg) · [Perfetto JSON](host-b32.json) |
-| B64 | 15.0005 | 0/9 | 225.704 | [SVG](host-b64.svg) · [Perfetto JSON](host-b64.json) |
-| B128 | 15.8735 | 0/9 | 242.495 | [SVG](host-b128.svg) · [Perfetto JSON](host-b128.json) |
-| B256 | 16.4309 | 0/9 | 255.959 | [SVG](host-b256.svg) · [Perfetto JSON](host-b256.json) |
+| B8 | 14.7248 | 0/9 | 240.964 | [SVG](host-b8.svg) · [Perfetto JSON](host-b8.json) |
+| B16 | 14.8824 | 0/9 | 227.895 | [SVG](host-b16.svg) · [Perfetto JSON](host-b16.json) |
+| B32 | 14.6594 | 0/9 | 216.211 | [SVG](host-b32.svg) · [Perfetto JSON](host-b32.json) |
+| B64 | 15.2518 | 0/9 | 230.850 | [SVG](host-b64.svg) · [Perfetto JSON](host-b64.json) |
+| B128 | 15.2724 | 0/9 | 235.427 | [SVG](host-b128.svg) · [Perfetto JSON](host-b128.json) |
+| B256 | 16.8067 | 0/9 | 231.601 | [SVG](host-b256.svg) · [Perfetto JSON](host-b256.json) |
 
 
-2026-12-21T15:07:20+08:00 · 2026-12-21T07:07:20+00:00 UTC
+2026-12-22T09:48:57+08:00 · 2026-12-22T01:48:57+00:00 UTC
 
 ## 结果概览
 
@@ -29,7 +31,7 @@ Gap is the median of the largest same-device gap across eight ranks at each step
 
 | EP | 路由 | EPLB | 最大副本数 | 每卡原始请求数 | 快照标识 | KV 来源 |
 |---|---|---|---|---|---|---|
-| 等效 EP64 | 强制均衡 | 开启 | 8 | 1 | 91e8721935ee45a9a62ffcbb2f11ef13 | $LOCAL |
+| 等效 EP64 | 强制均衡 | 开启 | 8 | 1 | 4493c1a4bed24a6cade404c864f075af | $LOCAL |
 
 | 项目 | 配置 |
 |---|---|
@@ -62,23 +64,23 @@ B 是每张物理卡的请求数，GB = 8 × B。等效 EP 通过调整每卡专
 
 | EP | 每卡 B | 平均接受长度 | Device wall (ms) | TPOT (ms/token) | 单用户 (tok/s) | 单卡 (tok/s) | 八卡 (tok/s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 3.5 | 8.4510 | 2.4146 | 414.15 | 3,313.22 | 26,505.74 |
-| 等效 EP64 | 16 | 3.5 | 9.4876 | 2.7107 | 368.90 | 5,902.44 | 47,219.53 |
-| 等效 EP64 | 32 | 3.5 | 13.0363 | 3.7247 | 268.48 | 8,591.39 | 68,731.16 |
-| 等效 EP64 | 64 | 3.5 | 21.6108 | 6.1745 | 161.96 | 10,365.19 | 82,921.50 |
-| 等效 EP64 | 128 | 3.5 | 39.5389 | 11.2968 | 88.52 | 11,330.61 | 90,644.91 |
-| 等效 EP64 | 256 | 3.5 | 75.8775 | 21.6793 | 46.13 | 11,808.51 | 94,468.06 |
+| 等效 EP64 | 8 | 3.5 | 8.3807 | 2.3945 | 417.63 | 3,341.01 | 26,728.08 |
+| 等效 EP64 | 16 | 3.5 | 9.4753 | 2.7072 | 369.38 | 5,910.10 | 47,280.82 |
+| 等效 EP64 | 32 | 3.5 | 13.0060 | 3.7160 | 269.11 | 8,611.41 | 68,891.28 |
+| 等效 EP64 | 64 | 3.5 | 21.6026 | 6.1722 | 162.02 | 10,369.12 | 82,952.98 |
+| 等效 EP64 | 128 | 3.5 | 39.4279 | 11.2651 | 88.77 | 11,362.51 | 90,900.10 |
+| 等效 EP64 | 256 | 3.5 | 75.3031 | 21.5152 | 46.48 | 11,898.58 | 95,188.64 |
 
 ### 单步时延、TPOT 与吞吐
 
 | EP | 每卡 B | 全局 GB | 路由 | EPLB | 实测接受数 | AICore wall (ms) | Device wall (ms) | 主 TPOT (ms) | 最快卡 TPOT (ms) | 每卡 DPS (tok/s) |
 |---|---|---|---|---|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 64 | 强制均衡 | 开启 | 3.50000 | 8.3961 | 8.4510 | 2.3989 | 2.3793 | 3,334.88 |
-| 等效 EP64 | 16 | 128 | 强制均衡 | 开启 | 3.50000 | 9.4376 | 9.4876 | 2.6965 | 2.6752 | 5,933.71 |
-| 等效 EP64 | 32 | 256 | 强制均衡 | 开启 | 3.50000 | 12.9853 | 13.0363 | 3.7101 | 3.6945 | 8,625.14 |
-| 等效 EP64 | 64 | 512 | 强制均衡 | 开启 | 3.50000 | 21.5584 | 21.6108 | 6.1595 | 6.1442 | 10,390.38 |
-| 等效 EP64 | 128 | 1024 | 强制均衡 | 开启 | 3.50000 | 39.4873 | 39.5389 | 11.2821 | 11.2579 | 11,345.42 |
-| 等效 EP64 | 256 | 2048 | 强制均衡 | 开启 | 3.50000 | 75.8222 | 75.8775 | 21.6635 | 21.5137 | 11,817.12 |
+| 等效 EP64 | 8 | 64 | 强制均衡 | 开启 | 3.50000 | 8.3278 | 8.3807 | 2.3794 | 2.3636 | 3,362.23 |
+| 等效 EP64 | 16 | 128 | 强制均衡 | 开启 | 3.50000 | 9.4242 | 9.4753 | 2.6926 | 2.6727 | 5,942.15 |
+| 等效 EP64 | 32 | 256 | 强制均衡 | 开启 | 3.50000 | 12.9555 | 13.0060 | 3.7016 | 3.6852 | 8,644.98 |
+| 等效 EP64 | 64 | 512 | 强制均衡 | 开启 | 3.50000 | 21.5501 | 21.6026 | 6.1572 | 6.1334 | 10,394.38 |
+| 等效 EP64 | 128 | 1024 | 强制均衡 | 开启 | 3.50000 | 39.3769 | 39.4279 | 11.2505 | 11.2329 | 11,377.23 |
+| 等效 EP64 | 256 | 2048 | 强制均衡 | 开启 | 3.50000 | 75.2474 | 75.3031 | 21.4993 | 21.4109 | 11,907.39 |
 
 ### 解码与验证
 
@@ -95,34 +97,34 @@ B 是每张物理卡的请求数，GB = 8 × B。等效 EP 通过调整每卡专
 
 | EP | 每卡 B | 全局 GB | 计时来源 | 最快卡 | 最慢卡 | 集体完成 | 启动偏差 |
 |---|---|---|---|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 64 | aicore_wall_us | 8.328 | 8.396 | 8.396 | 0.164 |
-| 等效 EP64 | 16 | 128 | aicore_wall_us | 9.363 | 9.438 | 9.441 | 0.167 |
-| 等效 EP64 | 32 | 256 | aicore_wall_us | 12.931 | 12.985 | 12.988 | 0.136 |
-| 等效 EP64 | 64 | 512 | aicore_wall_us | 21.505 | 21.558 | 21.558 | 0.208 |
-| 等效 EP64 | 128 | 1024 | aicore_wall_us | 39.403 | 39.487 | 39.487 | 0.192 |
-| 等效 EP64 | 256 | 2048 | aicore_wall_us | 75.298 | 75.822 | 75.835 | 0.130 |
+| 等效 EP64 | 8 | 64 | aicore_wall_us | 8.273 | 8.328 | 8.333 | 0.180 |
+| 等效 EP64 | 16 | 128 | aicore_wall_us | 9.354 | 9.424 | 9.424 | 0.129 |
+| 等效 EP64 | 32 | 256 | aicore_wall_us | 12.898 | 12.956 | 12.956 | 0.158 |
+| 等效 EP64 | 64 | 512 | aicore_wall_us | 21.467 | 21.550 | 21.551 | 0.147 |
+| 等效 EP64 | 128 | 1024 | aicore_wall_us | 39.315 | 39.377 | 39.391 | 0.143 |
+| 等效 EP64 | 256 | 2048 | aicore_wall_us | 74.938 | 75.247 | 75.280 | 0.174 |
 
 ### 各卡单步时延中位数（ms）
 
 | EP | 每卡 B | 全局 GB | R0 | R1 | R2 | R3 | R4 | R5 | R6 | R7 | 极差 | 集体完成最小 / 均值 / 最大 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 等效 EP64 | 8 | 64 | 8.396 | 8.379 | 8.374 | 8.361 | 8.357 | 8.348 | 8.332 | 8.328 | 0.069 | 8.380 / 8.397 / 8.423 |
-| 等效 EP64 | 16 | 128 | 9.438 | 9.389 | 9.436 | 9.425 | 9.416 | 9.407 | 9.367 | 9.363 | 0.075 | 9.431 / 9.440 / 9.456 |
-| 等效 EP64 | 32 | 256 | 12.975 | 12.935 | 12.982 | 12.985 | 12.982 | 12.966 | 12.938 | 12.931 | 0.055 | 12.963 / 12.989 / 13.007 |
-| 等效 EP64 | 64 | 512 | 21.550 | 21.558 | 21.525 | 21.548 | 21.533 | 21.518 | 21.512 | 21.505 | 0.054 | 21.523 / 21.557 / 21.574 |
-| 等效 EP64 | 128 | 1024 | 39.487 | 39.451 | 39.452 | 39.455 | 39.436 | 39.454 | 39.403 | 39.424 | 0.085 | 39.412 / 39.483 / 39.554 |
-| 等效 EP64 | 256 | 2048 | 75.563 | 75.298 | 75.778 | 75.683 | 75.607 | 75.604 | 75.570 | 75.822 | 0.524 | 74.949 / 75.797 / 76.521 |
+| 等效 EP64 | 8 | 64 | 8.328 | 8.320 | 8.315 | 8.324 | 8.323 | 8.273 | 8.286 | 8.273 | 0.055 | 8.316 / 8.332 / 8.350 |
+| 等效 EP64 | 16 | 128 | 9.393 | 9.424 | 9.409 | 9.408 | 9.396 | 9.389 | 9.363 | 9.354 | 0.070 | 9.400 / 9.423 / 9.436 |
+| 等效 EP64 | 32 | 256 | 12.956 | 12.946 | 12.935 | 12.935 | 12.929 | 12.916 | 12.898 | 12.903 | 0.057 | 12.925 / 12.955 / 12.982 |
+| 等效 EP64 | 64 | 512 | 21.517 | 21.548 | 21.550 | 21.525 | 21.535 | 21.476 | 21.504 | 21.467 | 0.083 | 21.504 / 21.546 / 21.576 |
+| 等效 EP64 | 128 | 1024 | 39.373 | 39.377 | 39.374 | 39.328 | 39.331 | 39.315 | 39.341 | 39.328 | 0.062 | 39.282 / 39.375 / 39.424 |
+| 等效 EP64 | 256 | 2048 | 75.010 | 75.013 | 75.247 | 74.938 | 74.969 | 74.992 | 74.964 | 75.035 | 0.309 | 74.157 / 75.256 / 75.903 |
 
 ## 数据加载与单卡 HBM
 
 | 测试 | 传输方式 | 权重/耗时 | 总带宽 GiB/s | Engram/耗时 | KV/耗时 | KV 模式 | CRC32 | 常驻张量 | 环形堆 |
 |---|---|---|---|---|---|---|---|---|---|
-| 等效 EP64 · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 5.49s | 21.84 | 23.60 GiB / 11.53s | 0.94 GiB / 4.36s | real_snapshot_expanded | 已校验 | 39.63 GiB | 2.00 GiB |
-| 等效 EP64 · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 5.23s | 22.94 | 23.60 GiB / 11.26s | 1.88 GiB / 1.12s | real_snapshot_expanded | 已校验 | 40.57 GiB | 2.00 GiB |
-| 等效 EP64 · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 5.75s | 20.85 | 23.60 GiB / 12.53s | 3.76 GiB / 1.82s | real_snapshot_expanded | 已校验 | 42.45 GiB | 4.00 GiB |
-| 等效 EP64 · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 5.95s | 20.16 | 23.60 GiB / 11.73s | 7.51 GiB / 3.57s | real_snapshot_expanded | 已校验 | 46.21 GiB | 8.00 GiB |
-| 等效 EP64 · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 6.27s | 19.12 | 23.60 GiB / 11.96s | 15.01 GiB / 7.41s | real_snapshot_expanded | 已校验 | 53.74 GiB | 16.00 GiB |
-| 等效 EP64 · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 5.38s | 22.26 | 23.60 GiB / 10.93s | 30.03 GiB / 14.36s | real_snapshot_expanded | 已校验 | 68.79 GiB | 16.00 GiB |
+| 等效 EP64 · GB 64 | MAP_SHARED-DMA | 14.98 GiB / 7.72s | 15.52 | 23.60 GiB / 12.88s | 0.94 GiB / 0.80s | real_snapshot_expanded | 已校验 | 39.63 GiB | 2.00 GiB |
+| 等效 EP64 · GB 128 | MAP_SHARED-DMA | 14.98 GiB / 7.32s | 16.38 | 23.60 GiB / 10.77s | 1.88 GiB / 1.34s | real_snapshot_expanded | 已校验 | 40.57 GiB | 2.00 GiB |
+| 等效 EP64 · GB 256 | MAP_SHARED-DMA | 14.98 GiB / 7.29s | 16.43 | 23.60 GiB / 12.17s | 3.76 GiB / 2.03s | real_snapshot_expanded | 已校验 | 42.45 GiB | 4.00 GiB |
+| 等效 EP64 · GB 512 | MAP_SHARED-DMA | 14.98 GiB / 6.74s | 17.78 | 23.60 GiB / 12.27s | 7.51 GiB / 3.92s | real_snapshot_expanded | 已校验 | 46.21 GiB | 8.00 GiB |
+| 等效 EP64 · GB 1024 | MAP_SHARED-DMA | 14.98 GiB / 5.89s | 20.35 | 23.60 GiB / 12.97s | 15.01 GiB / 7.02s | real_snapshot_expanded | 已校验 | 53.74 GiB | 16.00 GiB |
+| 等效 EP64 · GB 2048 | MAP_SHARED-DMA | 14.98 GiB / 6.53s | 18.35 | 23.60 GiB / 12.37s | 30.03 GiB / 15.25s | real_snapshot_expanded | 已校验 | 68.79 GiB | 16.00 GiB |
 
 ## 指标口径
 
@@ -147,7 +149,7 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | d0b312f9f333d15483c02e7938878b25c903ddf7 | — | HEAD | 否 | $LOCAL |
+| 评测脚本 | — | fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3 | — | HEAD | 否 | $LOCAL |
 | pypto-lib | 5623019e86f8e30ba98c342c24a0e45cc9ee9773 | 5623019e86f8e30ba98c342c24a0e45cc9ee9773 | 匹配 | HEAD | 否 | $LOCAL |
 | pypto | b480386c961bfcade77c71a7c79bb28e13beef57 | b480386c961bfcade77c71a7c79bb28e13beef57 | 匹配 | HEAD | 否 | $LOCAL |
 | simpler | 804099e82379dac9bcb1c9f9bbcbc58bc933a08e | 804099e82379dac9bcb1c9f9bbcbc58bc933a08e | 匹配 | HEAD | 否 | $LOCAL |
@@ -175,13 +177,17 @@ PyPTO 的 runtime 子模块记录为 `3ec777422b2d1c2b920b474c07c8804936ff1c9f`�
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | d0b312f9f333d15483c02e7938878b25c903ddf7 | — | HEAD | 否 | $LOCAL |
-| pypto-lib | — | 5623019e86f8e30ba98c342c24a0e45cc9ee9773 | — | HEAD | 否 | $LOCAL |
-| pypto | — | b480386c961bfcade77c71a7c79bb28e13beef57 | — | HEAD | 是 | $LOCAL |
-| simpler | — | 804099e82379dac9bcb1c9f9bbcbc58bc933a08e | — | HEAD | 否 | $LOCAL |
-| pypto-serving | — | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | — | main | 否 | $LOCAL |
-| PTO ISA | — | 0beeffddf404c17dc7ff26e88c3e90bee1e3413a | — | HEAD | 否 | $LOCAL |
-| PTOAS | — | — | — | — | — | — |
+| 评测脚本 | — | fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3 | — | HEAD | 否 | $LOCAL |
+| pypto-lib | 5623019e86f8e30ba98c342c24a0e45cc9ee9773 | 5623019e86f8e30ba98c342c24a0e45cc9ee9773 | 匹配 | HEAD | 否 | $LOCAL |
+| pypto | b480386c961bfcade77c71a7c79bb28e13beef57 | b480386c961bfcade77c71a7c79bb28e13beef57 | 匹配 | HEAD | 否 | $LOCAL |
+| simpler | 804099e82379dac9bcb1c9f9bbcbc58bc933a08e | 804099e82379dac9bcb1c9f9bbcbc58bc933a08e | 匹配 | HEAD | 否 | $LOCAL |
+| pypto-serving | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | e4173a7bc00de475894555ca1ca7e08a06e91ce3 | 匹配 | main | 否 | $LOCAL |
+| PTO ISA | 0beeffddf404c17dc7ff26e88c3e90bee1e3413a | 0beeffddf404c17dc7ff26e88c3e90bee1e3413a | 匹配 | HEAD | 否 | $LOCAL |
+| PTOAS | 0.80 | 0.80 | 匹配 | — | — | $LOCAL |
+
+PyPTO 的 runtime 子模块记录为 `3ec777422b2d1c2b920b474c07c8804936ff1c9f`，本次独立锁定的 simpler 为 `804099e82379dac9bcb1c9f9bbcbc58bc933a08e`。
+
+已核验加载的 simpler 原生扩展版本 `804099e82379dac9bcb1c9f9bbcbc58bc933a08e`。
 
 | 运行环境 | 记录值 |
 |---|---|
@@ -195,18 +201,13 @@ PyPTO 的 runtime 子模块记录为 `3ec777422b2d1c2b920b474c07c8804936ff1c9f`�
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261221_150720 |
+| 报告标识 | v41_dspark_eval_20261222_094857 |
 | 数据格式 | v41_dspark_eval_report/v2 |
 | Markdown | $LOCAL |
 | JSON | $LOCAL |
 | CSV | $LOCAL |
-| 终端日志 | $LOCAL |
 
-本次执行命令
-
-~~~bash
-python3 $LOCAL report --config $LOCAL --perf-dir $LOCAL --output-dir $LOCAL --log-file $LOCAL --lang zh --no-show-sample
-~~~
+自然语言输入基线 · 题库 `047d69583934` · 每卡对应一条书摘。切换前的旧输入数据单独比较。
 
 ### B8
 
