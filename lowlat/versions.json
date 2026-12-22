@@ -1,28 +1,24 @@
 {
-  "arm": "B",
-  "build_id": "a4a8366253b1573ab3d530b454d18802cc2f4cec1aa99e3a7d2c25bd4fb93631",
+  "build_id": "d4a10ed5e15153072ab5f6f029beebc09a1c20bd6ec1f17d929e5f91877ffaef",
+  "calendar_pgo": "default",
   "cann": "9.3.0",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "daily_refresh": false,
   "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
-  "driver": "fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3",
-  "measured_at": "2026-12-22T09:24:57+08:00",
-  "measured_files_at": {
-    "16K + 128K": "2026-12-22T09:24:57+08:00"
-  },
-  "measurement": "Natural-language cutover baseline from the initial B run of the paired input trial",
+  "driver": "8f002f7b65a15b6e800c75518fb86b3dc5f91bd3",
+  "measured_at": "2026-12-22T12:32:52+08:00",
+  "model_tree": "0b043f5a0b31cfc3480ec0a9c23bf73d95a84c1f",
+  "outer_calendar_hash": "PyPTO key or BLAKE2b-64 of ordered input specs for each case",
+  "overlay_sha256": "46f9aa1132503e9b561528bebeb3ed90bd0cb3dda6c9a2c121af4a8dac2996b1",
   "prompt_sha256_by_context": {
     "131072": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
     "16384": "e2b5d8c3c1f85485bb790d9002d54134410dce073924846a9acabc1cb4dd6bf1"
   },
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
-  "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
-  "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
+  "pypto": "bd242fb22b689291d2333834b7f9922945f8b426",
+  "pypto_lib": "d514928ce101ca6f1c819a50eb58916707094aff",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "routed_layout": "nz",
-  "selected_on": "2026-12-21",
-  "selection_time_zone": "Asia/Shanghai",
   "serving": {
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
     "ptoas": "0.80",
@@ -32,7 +28,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
-  "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
+  "simpler": "e45fb411cfda992de3ecf3a63bc9a04f65c083c1",
   "snapshot_ids": {
     "131072": "4493c1a4bed24a6cade404c864f075af",
     "16384": "82854ab747b14bc6b9d4b1eeaf8d7f84"

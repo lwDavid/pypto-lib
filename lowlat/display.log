@@ -1,31 +1,31 @@
-Lowlat Simpler 804099e82379dac9bcb1c9f9bbcbc58bc933a08e
+Lowlat Simpler e45fb411cfda992de3ecf3a63bc9a04f65c083c1
 TP8 · real · A5 (0, 1, 2, 3, 4, 5, 6, 7) · routed nz · trace $LOCAL
-09:23:37  +00:06.5  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
-09:23:45  +00:14.9  [Engram]    9.4%  完整权重  ·  engram_payload  ·  L1  |  17.69 GiB / 188.84 GiB  |  用时 1.00s  |  17.66 GiB/s  |  剩余 9.69s
-09:23:46  +00:15.9  [Engram]   19.7%  完整权重  ·  engram_payload  ·  L1  |  37.19 GiB / 188.84 GiB  |  用时 2.00s  |  18.58 GiB/s  |  剩余 8.16s
-09:23:47  +00:16.9  [Engram]   30.4%  完整权重  ·  engram_payload  ·  L1  |  57.38 GiB / 188.84 GiB  |  用时 3.01s  |  19.09 GiB/s  |  剩余 6.89s
-09:23:48  +00:17.9  [Engram]   40.3%  完整权重  ·  engram_payload  ·  L1  |  76.06 GiB / 188.84 GiB  |  用时 4.01s  |  18.99 GiB/s  |  剩余 5.94s
-09:23:49  +00:19.0  [Engram]   50.1%  完整权重  ·  engram_payload  ·  L1  |  94.67 GiB / 188.84 GiB  |  用时 5.01s  |  18.88 GiB/s  |  剩余 4.99s
-09:23:50  +00:20.0  [Engram]   59.9%  完整权重  ·  engram_payload  ·  L14  |  113.12 GiB / 188.84 GiB  |  用时 6.02s  |  18.80 GiB/s  |  剩余 4.03s
-09:23:51  +00:21.0  [Engram]   69.7%  完整权重  ·  engram_payload  ·  L14  |  131.56 GiB / 188.84 GiB  |  用时 7.02s  |  18.74 GiB/s  |  剩余 3.06s
-09:23:52  +00:22.0  [Engram]   79.2%  完整权重  ·  engram_payload  ·  L14  |  149.56 GiB / 188.84 GiB  |  用时 8.03s  |  18.63 GiB/s  |  剩余 2.11s
-09:23:53  +00:23.0  [Engram]   88.3%  完整权重  ·  engram_payload  ·  L14  |  166.82 GiB / 188.84 GiB  |  用时 9.03s  |  18.47 GiB/s  |  剩余 1.19s
-09:23:54  +00:24.0  [Engram]   94.6%  完整权重  ·  engram_payload  ·  L14  |  178.59 GiB / 188.84 GiB  |  用时 10.03s  |  17.80 GiB/s  |  剩余 0.58s
-09:23:55  +00:25.0  [Engram]   96.4%  完整权重  ·  engram_payload  ·  L14  |  181.98 GiB / 188.84 GiB  |  用时 11.03s  |  16.49 GiB/s  |  剩余 0.42s
-09:23:56  +00:25.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 11.58s  |  15.81 GiB/s  |  剩余 0.36s
-09:23:56  +00:26.1  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 12.16s  |  15.53 GiB/s
-09:23:56  +00:26.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 12.17s，总带宽 15.52 GiB/s。
+12:31:35  +00:17.1  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
+12:31:44  +00:25.6  [Engram]   11.2%  完整权重  ·  engram_payload  ·  L1  |  21.19 GiB / 188.84 GiB  |  用时 1.00s  |  21.13 GiB/s  |  剩余 7.93s
+12:31:45  +00:26.6  [Engram]   23.8%  完整权重  ·  engram_payload  ·  L1  |  45.00 GiB / 188.84 GiB  |  用时 2.01s  |  22.43 GiB/s  |  剩余 6.41s
+12:31:46  +00:27.6  [Engram]   36.3%  完整权重  ·  engram_payload  ·  L1  |  68.62 GiB / 188.84 GiB  |  用时 3.01s  |  22.77 GiB/s  |  剩余 5.28s
+12:31:47  +00:28.6  [Engram]   47.3%  完整权重  ·  engram_payload  ·  L14  |  89.34 GiB / 188.84 GiB  |  用时 4.02s  |  22.25 GiB/s  |  剩余 4.47s
+12:31:48  +00:29.6  [Engram]   57.6%  完整权重  ·  engram_payload  ·  L14  |  108.80 GiB / 188.84 GiB  |  用时 5.02s  |  21.69 GiB/s  |  剩余 3.69s
+12:31:49  +00:30.6  [Engram]   67.9%  完整权重  ·  engram_payload  ·  L14  |  128.31 GiB / 188.84 GiB  |  用时 6.02s  |  21.32 GiB/s  |  剩余 2.84s
+12:31:50  +00:31.6  [Engram]   78.2%  完整权重  ·  engram_payload  ·  L14  |  147.74 GiB / 188.84 GiB  |  用时 7.02s  |  21.04 GiB/s  |  剩余 1.95s
+12:31:51  +00:32.6  [Engram]   86.7%  完整权重  ·  engram_payload  ·  L14  |  163.70 GiB / 188.84 GiB  |  用时 8.02s  |  20.40 GiB/s  |  剩余 1.23s
+12:31:52  +00:33.6  [Engram]   92.5%  完整权重  ·  engram_payload  ·  L14  |  174.71 GiB / 188.84 GiB  |  用时 9.03s  |  19.35 GiB/s  |  剩余 0.73s
+12:31:53  +00:34.6  [Engram]   95.3%  完整权重  ·  engram_payload  ·  L14  |  180.04 GiB / 188.84 GiB  |  用时 10.04s  |  17.93 GiB/s  |  剩余 0.49s
+12:31:54  +00:35.5  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 10.94s  |  16.74 GiB/s  |  剩余 0.34s
+12:31:54  +00:36.0  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 11.49s  |  16.44 GiB/s
+12:31:54  +00:36.1  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 11.50s，总带宽 16.42 GiB/s。
 Uploading 88 resident weight tensors for TP8
-09:23:59  +00:28.8  [权重]  100.0%  TP8  |  41.90 GiB / 41.90 GiB  |  用时 0.89s  |  46.82 GiB/s
-[INPUT] Layer 4 verified and submitted after 6.347s
-[INPUT] Layer 9 verified and submitted after 12.401s
-[INPUT] Layer 14 verified and submitted after 18.559s
-[INPUT] Layer 19 verified and submitted after 24.360s
-[INPUT] Layer 24 verified and submitted after 30.430s
-[INPUT] Layer 29 verified and submitted after 36.499s
-[INPUT] Layer 34 verified and submitted after 42.642s
-[INPUT] Layer 39 verified and submitted after 48.617s
-[INPUT] Verified HF to NZ upload {"bytes": 301989888000, "ranks": 8, "layers": 40, "experts": 384, "raw_receipt": "94813f36125b440535bb66a640b9d449218efe0148f4bf7c9e4d3f7ae0021956", "nz_receipt": "da361cfa9cda28e0a1b161e73b71b9692dfd8e83fa038f2ff98644f46c3a8b87", "weight_id": "0642b245f0fcf6f7ee97821934ce89c089f582f19e7d7f5a259d966c0c4b7a80", "seconds": 48.841}
+12:31:58  +00:39.2  [权重]   94.3%  TP8 R3 draft_routed_w13  |  39.51 GiB / 41.90 GiB  |  用时 1.00s  |  39.48 GiB/s  |  剩余 0.06s
+12:31:58  +00:39.4  [权重]  100.0%  TP8  |  41.90 GiB / 41.90 GiB  |  用时 1.20s  |  35.03 GiB/s
+[INPUT] Layer 4 verified and submitted after 6.126s
+[INPUT] Layer 9 verified and submitted after 11.490s
+[INPUT] Layer 14 verified and submitted after 17.162s
+[INPUT] Layer 19 verified and submitted after 22.837s
+[INPUT] Layer 24 verified and submitted after 28.128s
+[INPUT] Layer 29 verified and submitted after 33.831s
+[INPUT] Layer 34 verified and submitted after 39.185s
+[INPUT] Layer 39 verified and submitted after 44.969s
+[INPUT] Verified HF to NZ upload {"bytes": 301989888000, "ranks": 8, "layers": 40, "experts": 384, "raw_receipt": "94813f36125b440535bb66a640b9d449218efe0148f4bf7c9e4d3f7ae0021956", "nz_receipt": "da361cfa9cda28e0a1b161e73b71b9692dfd8e83fa038f2ff98644f46c3a8b87", "weight_id": "0642b245f0fcf6f7ee97821934ce89c089f582f19e7d7f5a259d966c0c4b7a80", "seconds": 45.257}
 Restoring single request at position 16387
 Step 1/110 · anchor 16388 · accepted 1 tokens
 Step 20/110 · anchor 16483 · accepted 96 tokens
@@ -59,16 +59,16 @@ Percentiles and means use the maximum rank time per step. The fastest rank has t
 
 | Case | Metric | Fastest rank median ms | P50 ms | P90 ms | P99 ms | Mean ms | TPOT ms | token/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | AICore wall | R6 4.087 | 4.154 | 4.219 | 4.285 | 4.149 | 0.830 | 1205.10 |
-| 1 | Device wall | R6 4.105 | 4.172 | 4.238 | 4.304 | 4.168 | 0.834 | 1199.70 |
-| 2 | AICore wall | R6 4.156 | 4.225 | 4.292 | 4.357 | 4.236 | 0.847 | 1180.32 |
-| 2 | Device wall | R6 4.176 | 4.245 | 4.313 | 4.377 | 4.256 | 0.851 | 1174.77 |
+| 1 | AICore wall | R7 4.116 | 4.199 | 4.268 | 4.368 | 4.218 | 0.844 | 1185.33 |
+| 1 | Device wall | R7 4.134 | 4.219 | 4.287 | 4.388 | 4.237 | 0.847 | 1180.00 |
+| 2 | AICore wall | R7 4.193 | 4.238 | 4.303 | 4.363 | 4.246 | 0.849 | 1177.61 |
+| 2 | Device wall | R7 4.211 | 4.257 | 4.323 | 4.384 | 4.265 | 0.853 | 1172.40 |
 
 ## Run details
 
-- **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `82854ab747b14bc6b9d4b1eeaf8d7f84` · rank 0 · request 0
-  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `a4a8366253b1573ab3d530b454d18802cc2f4cec1aa99e3a7d2c25bd4fb93631` · trace `strace.log`
-- **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `4493c1a4bed24a6cade404c864f075af` · rank 0 · request 0
-  - model `5623019e86f8e30ba98c342c24a0e45cc9ee9773` · PyPTO `b480386c961bfcade77c71a7c79bb28e13beef57` · Simpler `804099e82379dac9bcb1c9f9bbcbc58bc933a08e` · `latest` · build `a4a8366253b1573ab3d530b454d18802cc2f4cec1aa99e3a7d2c25bd4fb93631` · trace `strace.log`
+- **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `82854ab747b14bc6b9d4b1eeaf8d7f84` · rank 0 · request 0 · dataset `047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e` · prompt bank `e2b5d8c3c1f85485bb790d9002d54134410dce073924846a9acabc1cb4dd6bf1`
+  - model `d514928ce101ca6f1c819a50eb58916707094aff` · PyPTO `bd242fb22b689291d2333834b7f9922945f8b426` · Simpler `e45fb411cfda992de3ecf3a63bc9a04f65c083c1` · `latest` · build `d4a10ed5e15153072ab5f6f029beebc09a1c20bd6ec1f17d929e5f91877ffaef` · trace `strace.log`
+- **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `4493c1a4bed24a6cade404c864f075af` · rank 0 · request 0 · dataset `047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e` · prompt bank `c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb`
+  - model `d514928ce101ca6f1c819a50eb58916707094aff` · PyPTO `bd242fb22b689291d2333834b7f9922945f8b426` · Simpler `e45fb411cfda992de3ecf3a63bc9a04f65c083c1` · `latest` · build `d4a10ed5e15153072ab5f6f029beebc09a1c20bd6ec1f17d929e5f91877ffaef` · trace `strace.log`
 
 Report · $LOCAL
