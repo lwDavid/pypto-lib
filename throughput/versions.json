@@ -1,30 +1,17 @@
 {
-  "arm": "B",
   "cann": "9.3.0",
   "capture_manifest_sha256": "9a794f3500eaaf1aa9213019d892171f7469283a81940884a1aa343270acfe1a",
   "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
-  "daily_refresh": false,
   "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
-  "driver": "fa638c46132e0d510ff86982eb0e8fc9d9ebc3d3",
-  "measured_at": "2026-12-22T09:38:02+08:00",
-  "measured_files_at": {
-    "B128": "2026-12-22T09:37:05+08:00",
-    "B16": "2026-12-22T09:21:45+08:00",
-    "B256": "2026-12-22T09:38:02+08:00",
-    "B32": "2026-12-22T09:30:24+08:00",
-    "B64": "2026-12-22T09:31:09+08:00",
-    "B8": "2026-12-22T09:21:04+08:00"
-  },
-  "measurement": "Natural-language cutover baseline from the initial B run of the paired input trial",
+  "driver": "b2c8557f5c0cba7d45bbd5d9755fdce161f5ec7f",
+  "measured_at": "2026-12-22T13:51:11+08:00",
   "prompt_sha256": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
-  "pypto": "b480386c961bfcade77c71a7c79bb28e13beef57",
-  "pypto_lib": "5623019e86f8e30ba98c342c24a0e45cc9ee9773",
+  "pypto": "bd242fb22b689291d2333834b7f9922945f8b426",
+  "pypto_lib": "d514928ce101ca6f1c819a50eb58916707094aff",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
-  "selected_on": "2026-12-21",
-  "selection_time_zone": "Asia/Shanghai",
   "serving": {
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
     "ptoas": "0.80",
@@ -34,7 +21,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
-  "simpler": "804099e82379dac9bcb1c9f9bbcbc58bc933a08e",
+  "simpler": "e45fb411cfda992de3ecf3a63bc9a04f65c083c1",
   "snapshot_id": "4493c1a4bed24a6cade404c864f075af",
   "version_mode": "latest"
 }
