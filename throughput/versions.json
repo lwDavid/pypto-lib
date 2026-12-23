@@ -4,13 +4,13 @@
   "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
   "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
-  "driver": "b2c8557f5c0cba7d45bbd5d9755fdce161f5ec7f",
-  "measured_at": "2026-12-22T13:51:11+08:00",
+  "driver": "29984a9f22c03de66fa2373faa6de565175c28ba",
+  "measured_at": "2026-12-23T18:58:34+08:00",
   "prompt_sha256": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
   "ptoas": "0.80",
-  "pypto": "bd242fb22b689291d2333834b7f9922945f8b426",
-  "pypto_lib": "d514928ce101ca6f1c819a50eb58916707094aff",
+  "pypto": "9cdff3ec8b36fe5895497650bb461b392c0f3331",
+  "pypto_lib": "a0044b21dc89d3053901088b482f0c4b64a0f05f",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "serving": {
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
@@ -21,7 +21,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
-  "simpler": "e45fb411cfda992de3ecf3a63bc9a04f65c083c1",
+  "simpler": "4ca32047683c77f5b8a28c77ef8bcd38e0c52a70",
   "snapshot_id": "4493c1a4bed24a6cade404c864f075af",
   "version_mode": "latest"
 }
