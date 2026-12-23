@@ -28,7 +28,12 @@ for testing agreement with serving. A failed check invalidates the run.
 
 In `latest` mode with Device Engram, preparation declares resident shards
 as `pl.Array` inputs and lowers one `pld.spmd` scope to a native TP8 Group.
-Host feedback keeps its dense tensor shape and Engram uses read-only
+If the model already declares rank arrays, preparation keeps its original
+entry. Golden binds each write-only Host feedback tensor as an ordered
+view of its eight rows for that ABI. Older entries retain dense Host
+feedback. If a CHIP reads its own draft IDs or commit flag, synchronous
+replay reads those arrays back from resident storage after each step.
+Pipelining requires all feedback to be write-only. Engram uses read-only
 windows. Each step executes its own HOST orchestration. Rerun `prepare`
 to rebuild the program with the new cache key.
 
