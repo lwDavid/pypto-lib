@@ -1,0 +1,147 @@
+=== 2K ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Filled and verified both fields on eight devices in 3.85s
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 2
+[REPEAT] end step 2
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 3
+[REPEAT] end step 3
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 4
+[REPEAT] end step 4
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 5
+[REPEAT] end step 5
+[INPUT] restored all active cache slots 87540224
+[REPEAT] begin step 6
+[REPEAT] end step 6
+[RUN] runtime done (34.40s)
+[FWD] Aligned output sanity checks passed.
+
+=== 4K ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Filled and verified both fields on eight devices in 3.76s
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 2
+[REPEAT] end step 2
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 3
+[REPEAT] end step 3
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 4
+[REPEAT] end step 4
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 5
+[REPEAT] end step 5
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 6
+[REPEAT] end step 6
+[RUN] runtime done (36.62s)
+[FWD] Aligned output sanity checks passed.
+
+=== 8K ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Filled and verified both fields on eight devices in 3.46s
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 2
+[REPEAT] end step 2
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 3
+[REPEAT] end step 3
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 4
+[REPEAT] end step 4
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 5
+[REPEAT] end step 5
+[INPUT] restored all active cache slots 203457536
+[REPEAT] begin step 6
+[REPEAT] end step 6
+[RUN] runtime done (40.41s)
+[FWD] Aligned output sanity checks passed.
+
+=== 16K ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Filled and verified both fields on eight devices in 3.81s
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 2
+[REPEAT] end step 2
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 3
+[REPEAT] end step 3
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 4
+[REPEAT] end step 4
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 5
+[REPEAT] end step 5
+[INPUT] restored all active cache slots 388894720
+[REPEAT] begin step 6
+[REPEAT] end step 6
+[RUN] runtime done (40.52s)
+[FWD] Aligned output sanity checks passed.
+
+=== 32K ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Filled and verified both fields on eight devices in 4.08s
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 2
+[REPEAT] end step 2
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 3
+[REPEAT] end step 3
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 4
+[REPEAT] end step 4
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 5
+[REPEAT] end step 5
+[INPUT] restored all active cache slots 777003008
+[REPEAT] begin step 6
+[REPEAT] end step 6
+[RUN] runtime done (49.27s)
+[FWD] Aligned output sanity checks passed.
+
+=== accuracy ===
+[INPUT] Exact replay sampling controls loaded
+[RUN] generate inputs ...
+[RUN] generate inputs done (0.00s)
+[RUN] runtime ...
+[ENGRAM] Verified 2271414272 checkpoint bytes for engram_payload
+[ENGRAM] Verified 70981696 checkpoint bytes for engram_scales
+[INPUT] restored all active cache slots 102121984
+[REPEAT] begin step 1
+[REPEAT] end step 1
+[RUN] runtime done (31.73s)
+[FWD] Aligned output sanity checks passed.
