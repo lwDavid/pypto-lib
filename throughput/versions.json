@@ -1,16 +1,18 @@
 {
+  "accuracy_driver": "8569e1f379c3ab7ebe0c4d0309d882cbce03ab4c",
   "cann": "9.3.0",
   "capture_manifest_sha256": "9a794f3500eaaf1aa9213019d892171f7469283a81940884a1aa343270acfe1a",
   "capture_source_identity": "77a9385222c21e1811026a3e13b77794674ff74b440a525c5e21052929b6bf68",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
   "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
-  "driver": "29984a9f22c03de66fa2373faa6de565175c28ba",
-  "measured_at": "2026-12-23T18:58:34+08:00",
+  "driver": "5514aa9318940f246d7e608ce2649cf9e8ee7e5c",
+  "measured_at": "2026-12-25T01:33:56+08:00",
+  "measured_from": "2026-12-24T19:54:33+08:00",
   "prompt_sha256": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
-  "ptoas": "0.80",
-  "pypto": "9cdff3ec8b36fe5895497650bb461b392c0f3331",
-  "pypto_lib": "a0044b21dc89d3053901088b482f0c4b64a0f05f",
+  "ptoas": "0.85",
+  "pypto": "ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3",
+  "pypto_lib": "687bdc51ab8d91fec77a09c2511757affe4337f3",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "serving": {
     "pto_isa": "b226bae3f4908b808f460882563df14c4d11b01f",
@@ -21,7 +23,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
-  "simpler": "4ca32047683c77f5b8a28c77ef8bcd38e0c52a70",
+  "simpler": "4d347410a417d8e0dacced460a9c8fee2e71e6e0",
   "snapshot_id": "4493c1a4bed24a6cade404c864f075af",
   "version_mode": "latest"
 }
