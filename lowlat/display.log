@@ -1,32 +1,52 @@
-Lowlat Simpler 4ca32047683c77f5b8a28c77ef8bcd38e0c52a70
+Recording this run  $LOCAL
+[INPUT] NZ warm selection {'source': 'hf1017-tp8-nz-v1', 'raw_receipt': '94813f36125b440535bb66a640b9d449218efe0148f4bf7c9e4d3f7ae0021956', 'nz_receipt': 'da361cfa9cda28e0a1b161e73b71b9692dfd8e83fa038f2ff98644f46c3a8b87', 'selected_inputs': '8b413905263ee6b3ad2df674876e2bd771734c5ae67adb0affe2fb03535920e8', 'checked': 543733317816}
+Verified both complete read-only Engram checkpoints
+19:49:46  +00:02.6  [ENV]  Checking sources and build tools
+19:49:46  +00:02.6  [VERSION]  version_mode=latest
+19:49:46  +00:02.9  [VERSION]  pypto-lib       687bdc51ab8d  verified
+19:49:46  +00:02.9  [VERSION]  pypto           ac9ce316ecb2  verified
+19:49:46  +00:02.9  [VERSION]  simpler         4d347410a417  verified
+19:49:46  +00:02.9  [VERSION]  pto-isa         0beeffddf404  verified
+19:49:46  +00:02.9  [VERSION]  PTOAS           0.85          verified
+19:49:46  +00:02.9  [CHECK]  Native simpler extension matches its source
+19:49:46  +00:02.9  [VERSION]  PyPTO records runtime 16dcd92481e0. Using the separately pinned simpler 4d347410a417.
+Lowlat Simpler 4d347410a417d8e0dacced460a9c8fee2e71e6e0
 TP8 · real · A5 (0, 1, 2, 3, 4, 5, 6, 7) · routed nz · trace $LOCAL
-17:12:38  +00:06.8  [Engram]  分配完整设备端 Engram，两层分别为 384,006,168 和 384,016,682 行，8 卡一组，每个分片 48,002,086 行。每卡 23.60 GiB，总计 188.84 GiB，数据来源为真实权重。
-17:12:46  +00:14.8  [Engram]    8.5%  完整权重  ·  engram_payload  ·  L1  |  16.12 GiB / 188.84 GiB  |  用时 1.01s  |  16.03 GiB/s  |  剩余 10.78s
-17:12:47  +00:15.8  [Engram]   18.0%  完整权重  ·  engram_payload  ·  L1  |  34.00 GiB / 188.84 GiB  |  用时 2.01s  |  16.93 GiB/s  |  剩余 9.15s
-17:12:48  +00:16.8  [Engram]   27.8%  完整权重  ·  engram_payload  ·  L1  |  52.50 GiB / 188.84 GiB  |  用时 3.01s  |  17.42 GiB/s  |  剩余 7.82s
-17:12:49  +00:17.8  [Engram]   37.5%  完整权重  ·  engram_payload  ·  L1  |  70.75 GiB / 188.84 GiB  |  用时 4.01s  |  17.63 GiB/s  |  剩余 6.70s
-17:12:50  +00:18.8  [Engram]   46.9%  完整权重  ·  engram_payload  ·  L1  |  88.59 GiB / 188.84 GiB  |  用时 5.02s  |  17.66 GiB/s  |  剩余 5.68s
-17:12:51  +00:19.8  [Engram]   56.0%  完整权重  ·  engram_payload  ·  L14  |  105.81 GiB / 188.84 GiB  |  用时 6.02s  |  17.57 GiB/s  |  剩余 4.73s
-17:12:52  +00:20.8  [Engram]   65.3%  完整权重  ·  engram_payload  ·  L14  |  123.24 GiB / 188.84 GiB  |  用时 7.02s  |  17.55 GiB/s  |  剩余 3.74s
-17:12:53  +00:21.8  [Engram]   74.6%  完整权重  ·  engram_payload  ·  L14  |  140.87 GiB / 188.84 GiB  |  用时 8.02s  |  17.56 GiB/s  |  剩余 2.73s
-17:12:54  +00:22.8  [Engram]   84.4%  完整权重  ·  engram_payload  ·  L14  |  159.37 GiB / 188.84 GiB  |  用时 9.03s  |  17.65 GiB/s  |  剩余 1.67s
-17:12:55  +00:23.8  [Engram]   93.3%  完整权重  ·  engram_payload  ·  L14  |  176.20 GiB / 188.84 GiB  |  用时 10.05s  |  17.54 GiB/s  |  剩余 0.72s
-17:12:56  +00:24.8  [Engram]   96.8%  完整权重  ·  engram_payload  ·  L14  |  182.79 GiB / 188.84 GiB  |  用时 11.06s  |  16.53 GiB/s  |  剩余 0.37s
-17:12:56  +00:24.9  [Engram]   97.0%  已上传 engram_payload，层 (1, 14)  |  183.11 GiB / 188.84 GiB  |  用时 11.13s  |  16.45 GiB/s  |  剩余 0.35s
-17:12:56  +00:25.5  [Engram]  100.0%  已上传 engram_scales，层 (1, 14)  |  188.84 GiB / 188.84 GiB  |  用时 11.72s  |  16.12 GiB/s
-17:12:56  +00:25.5  [Engram]  设备端 Engram 就绪，每卡 23.60 GiB，8 卡合计 188.84 GiB，用时 11.73s，总带宽 16.10 GiB/s。
+19:49:51  [VERSION]  Awaiting next update for 3s
+19:49:51  +00:07.6  [ENGRAM]  Allocating full device Engram with 384,006,168 and 384,016,682 rows (group=8, 48,002,086 rows/shard, 23.60 GiB/card, 188.84 GiB total, source=real checkpoint)
+19:49:54  [ENGRAM]  Awaiting next update for 3s
+19:49:57  [ENGRAM]  Awaiting next update for 6s  ·  Process CPU +24.11s
+19:49:59  +00:15.7  [ENGRAM]   11.2%  Checkpoint  ·  engram_payload  ·  L1  |  21.06 GiB / 188.84 GiB  |  elapsed 1.00s  |  21.02 GiB/s  |  ETA 7.98s
+19:50:00  +00:16.7  [ENGRAM]   22.7%  Checkpoint  ·  engram_payload  ·  L1  |  42.94 GiB / 188.84 GiB  |  elapsed 2.00s  |  21.43 GiB/s  |  ETA 6.81s
+19:50:01  +00:17.7  [ENGRAM]   32.7%  Checkpoint  ·  engram_payload  ·  L1  |  61.69 GiB / 188.84 GiB  |  elapsed 3.01s  |  20.50 GiB/s  |  ETA 6.20s
+19:50:02  +00:18.7  [ENGRAM]   44.2%  Checkpoint  ·  engram_payload  ·  L14  |  83.46 GiB / 188.84 GiB  |  elapsed 4.01s  |  20.79 GiB/s  |  ETA 5.07s
+19:50:03  +00:19.7  [ENGRAM]   57.0%  Checkpoint  ·  engram_payload  ·  L1  |  107.73 GiB / 188.84 GiB  |  elapsed 5.02s  |  21.45 GiB/s  |  ETA 3.78s
+19:50:04  +00:20.7  [ENGRAM]   69.9%  Checkpoint  ·  engram_payload  ·  L14  |  131.99 GiB / 188.84 GiB  |  elapsed 6.02s  |  21.91 GiB/s  |  ETA 2.59s
+19:50:05  +00:21.7  [ENGRAM]   83.5%  Checkpoint  ·  engram_payload  ·  L14  |  157.62 GiB / 188.84 GiB  |  elapsed 7.02s  |  22.44 GiB/s  |  ETA 1.39s
+19:50:06  +00:22.7  [ENGRAM]   92.9%  Checkpoint  ·  engram_payload  ·  L14  |  175.52 GiB / 188.84 GiB  |  elapsed 8.03s  |  21.85 GiB/s  |  ETA 0.61s
+19:50:07  +00:23.5  [ENGRAM]   97.0%  Uploaded engram_payload (layers (1, 14))  |  183.11 GiB / 188.84 GiB  |  elapsed 8.83s  |  20.75 GiB/s  |  ETA 0.28s
+19:50:07  +00:24.1  [ENGRAM]  100.0%  Uploaded engram_scales (layers (1, 14))  |  188.84 GiB / 188.84 GiB  |  elapsed 9.44s  |  20.01 GiB/s
+19:50:07  +00:24.1  [ENGRAM]  Device Engram ready: 23.60 GiB/card (188.84 GiB across 8 cards) in 9.45s (19.99 GiB/s agg)
 Uploading 88 resident weight tensors for TP8
-17:13:00  +00:28.7  [权重]   68.1%  TP8 R3 routed_w2_scale  |  28.54 GiB / 41.90 GiB  |  用时 1.03s  |  27.80 GiB/s  |  剩余 0.48s
-17:13:00  +00:29.2  [权重]  100.0%  TP8  |  41.90 GiB / 41.90 GiB  |  用时 1.48s  |  28.27 GiB/s
-[INPUT] Layer 4 verified and submitted after 6.560s
-[INPUT] Layer 9 verified and submitted after 12.305s
-[INPUT] Layer 14 verified and submitted after 18.006s
-[INPUT] Layer 19 verified and submitted after 23.980s
-[INPUT] Layer 24 verified and submitted after 29.627s
-[INPUT] Layer 29 verified and submitted after 35.550s
-[INPUT] Layer 34 verified and submitted after 41.323s
-[INPUT] Layer 39 verified and submitted after 47.611s
-[INPUT] Verified HF to NZ upload {"bytes": 301989888000, "ranks": 8, "layers": 40, "experts": 384, "raw_receipt": "94813f36125b440535bb66a640b9d449218efe0148f4bf7c9e4d3f7ae0021956", "nz_receipt": "da361cfa9cda28e0a1b161e73b71b9692dfd8e83fa038f2ff98644f46c3a8b87", "weight_id": "0642b245f0fcf6f7ee97821934ce89c089f582f19e7d7f5a259d966c0c4b7a80", "seconds": 47.868}
+19:50:11  +00:28.1  [WEIGHTS]  100.0%  TP8  |  41.90 GiB / 41.90 GiB  |  elapsed 0.98s  |  42.88 GiB/s
+19:50:14  [WEIGHTS]  Awaiting next update for 3s
+19:50:17  [WEIGHTS]  Awaiting next update for 6s  ·  Process CPU +51.79s
+[INPUT] Layer 4 verified and submitted after 6.261s
+19:50:21  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 9 verified and submitted after 11.602s
+19:50:26  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 14 verified and submitted after 17.355s
+19:50:32  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 19 verified and submitted after 23.326s
+19:50:38  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 24 verified and submitted after 28.756s
+19:50:43  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 29 verified and submitted after 34.411s
+19:50:49  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 34 verified and submitted after 39.754s
+19:50:54  [WEIGHTS]  Awaiting next update for 3s
+[INPUT] Layer 39 verified and submitted after 45.429s
+[INPUT] Verified HF to NZ upload {"bytes": 301989888000, "ranks": 8, "layers": 40, "experts": 384, "raw_receipt": "94813f36125b440535bb66a640b9d449218efe0148f4bf7c9e4d3f7ae0021956", "nz_receipt": "da361cfa9cda28e0a1b161e73b71b9692dfd8e83fa038f2ff98644f46c3a8b87", "weight_id": "0642b245f0fcf6f7ee97821934ce89c089f582f19e7d7f5a259d966c0c4b7a80", "seconds": 45.693}
 Restoring single request at position 16387
 Step 1/110 · anchor 16388 · accepted 1 tokens
 Step 20/110 · anchor 16483 · accepted 96 tokens
@@ -60,16 +80,17 @@ Percentiles and means use the maximum rank time per step. The fastest rank has t
 
 | Case | Metric | Fastest rank median ms | P50 ms | P90 ms | P99 ms | Mean ms | TPOT ms | token/s |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | AICore wall | R2 4.123 | 4.227 | 4.308 | 4.380 | 4.224 | 0.845 | 1183.64 |
-| 1 | Device wall | R2 4.143 | 4.245 | 4.328 | 4.399 | 4.243 | 0.849 | 1178.29 |
-| 2 | AICore wall | R6 4.223 | 4.315 | 4.372 | 4.456 | 4.319 | 0.864 | 1157.60 |
-| 2 | Device wall | R6 4.242 | 4.335 | 4.392 | 4.477 | 4.339 | 0.868 | 1152.47 |
+| 1 | AICore wall | R6 4.106 | 4.160 | 4.228 | 4.293 | 4.158 | 0.832 | 1202.61 |
+| 1 | Device wall | R6 4.125 | 4.178 | 4.247 | 4.312 | 4.176 | 0.835 | 1197.20 |
+| 2 | AICore wall | R7 4.176 | 4.221 | 4.275 | 4.329 | 4.225 | 0.845 | 1183.57 |
+| 2 | Device wall | R7 4.195 | 4.240 | 4.293 | 4.347 | 4.243 | 0.849 | 1178.32 |
 
 ## Run details
 
 - **1** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `82854ab747b14bc6b9d4b1eeaf8d7f84` · rank 0 · request 0 · dataset `047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e` · prompt bank `e2b5d8c3c1f85485bb790d9002d54134410dce073924846a9acabc1cb4dd6bf1`
-  - model `a0044b21dc89d3053901088b482f0c4b64a0f05f` · PyPTO `9cdff3ec8b36fe5895497650bb461b392c0f3331` · Simpler `4ca32047683c77f5b8a28c77ef8bcd38e0c52a70` · `latest` · build `ea0be5f1281817ee3418c9ec48b251c3f5003322b76eba017352180aa0ddb25f` · trace `strace.log`
+  - model `687bdc51ab8d91fec77a09c2511757affe4337f3` · PyPTO `ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3` · Simpler `4d347410a417d8e0dacced460a9c8fee2e71e6e0` · `latest` · build `479993b288eb1410b1dd48a372f7e961a5973c7569c939914019906988585e87` · trace `strace.log`
 - **2** · A5 `[0, 1, 2, 3, 4, 5, 6, 7]` · seed 0 · temperature 0.0 · top_p 1.0 · Engram `device` · snapshot `4493c1a4bed24a6cade404c864f075af` · rank 0 · request 0 · dataset `047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e` · prompt bank `c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb`
-  - model `a0044b21dc89d3053901088b482f0c4b64a0f05f` · PyPTO `9cdff3ec8b36fe5895497650bb461b392c0f3331` · Simpler `4ca32047683c77f5b8a28c77ef8bcd38e0c52a70` · `latest` · build `ea0be5f1281817ee3418c9ec48b251c3f5003322b76eba017352180aa0ddb25f` · trace `strace.log`
+  - model `687bdc51ab8d91fec77a09c2511757affe4337f3` · PyPTO `ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3` · Simpler `4d347410a417d8e0dacced460a9c8fee2e71e6e0` · `latest` · build `479993b288eb1410b1dd48a372f7e961a5973c7569c939914019906988585e87` · trace `strace.log`
 
 Report · $LOCAL
+Terminal log saved  $LOCAL

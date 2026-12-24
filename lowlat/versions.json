@@ -1,22 +1,22 @@
 {
-  "build_id": "ea0be5f1281817ee3418c9ec48b251c3f5003322b76eba017352180aa0ddb25f",
+  "build_id": "479993b288eb1410b1dd48a372f7e961a5973c7569c939914019906988585e87",
   "calendar_pgo": "default",
   "cann": "9.3.0",
   "checkpoint_identity": "d7695d5e35774fff0a50a9d1d99f12781654fd11e5011a19a7c859955d57b114",
   "dataset_id": "047d69583934ecb69753f208264ce6bf0980392826ae380e7fd30cfe91ad240e",
-  "driver": "b0745fd8916d6341ee6abcde211babe5bdf290a9",
-  "measured_at": "2026-12-23T17:13:56+08:00",
+  "driver": "5514aa9318940f246d7e608ce2649cf9e8ee7e5c",
+  "measured_at": "2026-12-24T19:51:05+08:00",
   "model_tree": "20aa0506af249cf591be188369f8d481a0f6a15a",
   "outer_calendar_hash": "PyPTO key or BLAKE2b-64 of ordered input specs for each case",
-  "overlay_sha256": "ca99cccdb6577ed9816cfd78f9bfd580e68a475e4fb62f679677d9b19146d021",
+  "overlay_sha256": "638ae0d90d92ea7d817fd3617d3613a6c9e8facf08741af2eedd8e4cf6763513",
   "prompt_sha256_by_context": {
     "131072": "c488e708d2e2984bd0d100bbd21b61dd8456644d9d4f3d2eae08d9fd688466cb",
     "16384": "e2b5d8c3c1f85485bb790d9002d54134410dce073924846a9acabc1cb4dd6bf1"
   },
   "pto_isa": "0beeffddf404c17dc7ff26e88c3e90bee1e3413a",
-  "ptoas": "0.80",
-  "pypto": "9cdff3ec8b36fe5895497650bb461b392c0f3331",
-  "pypto_lib": "a0044b21dc89d3053901088b482f0c4b64a0f05f",
+  "ptoas": "0.85",
+  "pypto": "ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3",
+  "pypto_lib": "687bdc51ab8d91fec77a09c2511757affe4337f3",
   "pypto_serving": "e4173a7bc00de475894555ca1ca7e08a06e91ce3",
   "routed_layout": "nz",
   "serving": {
@@ -28,7 +28,7 @@
     "simpler": "6fd84a3e4271acacba80d0241442b5c7e89fffd4"
   },
   "serving_build": "8bc4316ca8de16b005a2315924d93d99160fe0f5f2139317197ba2d04e4c08d6",
-  "simpler": "4ca32047683c77f5b8a28c77ef8bcd38e0c52a70",
+  "simpler": "4d347410a417d8e0dacced460a9c8fee2e71e6e0",
   "snapshot_ids": {
     "131072": "4493c1a4bed24a6cade404c864f075af",
     "16384": "82854ab747b14bc6b9d4b1eeaf8d7f84"
