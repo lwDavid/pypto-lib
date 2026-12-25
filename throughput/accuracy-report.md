@@ -1,6 +1,6 @@
 # DeepSeek V4.1 Flash · DSpark 评测报告
 
-2026-12-25T01:33:56+08:00 · 2026-12-24T17:33:56+00:00 UTC
+2026-12-25T15:17:04+08:00 · 2026-12-25T07:17:04+00:00 UTC
 
 ## 结果概览
 
@@ -20,10 +20,13 @@
 | 提示词长度（token） | 131072 |
 | 快照中的序列长度 | 131072, 131072, 131072, 131072, 131072, 131072, 131072, 131072 |
 | 解码步数 | 40 |
+| 提交方式 | ordered_two_inflight |
+| 逐步状态来源 | step_feedback |
+| 首步后 Host 结果间隔中位数 (ms) | 11.264066 |
 | 每卡请求数 / 全局请求数 | 1, 8 |
 | KV 快照 | $LOCAL |
 | 快照标识 | 66eb4b4991d14314984b3a53622a75f1 |
-| 验证耗时 | 54.22s |
+| 验证耗时 | 47.98s |
 
 ### 逐卡吐词
 
@@ -65,7 +68,7 @@ MTP 草稿 Top-10 集合重合率 98.12%，可比位置 16 个（仅诊断）
 
 | 测试 | 传输方式 | 权重/耗时 | 总带宽 GiB/s | Engram/耗时 | KV/耗时 | KV 模式 | CRC32 | 常驻张量 | 环形堆 |
 |---|---|---|---|---|---|---|---|---|---|
-| 精度 | MAP_SHARED-DMA | 43.43 GiB / 15.22s | 22.83 | 23.60 GiB / 16.11s | 0.13 GiB / 0.72s | real_snapshot_exact | 已校验 | 67.27 GiB | 2.00 GiB |
+| 精度 | MAP_SHARED-DMA | 43.43 GiB / 15.74s | 22.07 | 23.60 GiB / 13.96s | 0.13 GiB / 0.74s | real_snapshot_exact | 已校验 | 67.27 GiB | 2.00 GiB |
 
 ## 指标口径
 
@@ -80,7 +83,7 @@ DSpark 每步提议 3 个 token，每个请求的验证宽度为 4。
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | 8569e1f379c3ab7ebe0c4d0309d882cbce03ab4c | — | HEAD | 否 | $LOCAL |
+| 评测脚本 | — | aa1260b259ea22fe0c98b11e23a2557bb4cfd9af | — | lwDavid/test-scripts | 否 | $LOCAL |
 | pypto-lib | 687bdc51ab8d91fec77a09c2511757affe4337f3 | 687bdc51ab8d91fec77a09c2511757affe4337f3 | 匹配 | HEAD | 否 | $LOCAL |
 | pypto | ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3 | ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3 | 匹配 | HEAD | 否 | $LOCAL |
 | simpler | 4d347410a417d8e0dacced460a9c8fee2e71e6e0 | 4d347410a417d8e0dacced460a9c8fee2e71e6e0 | 匹配 | HEAD | 否 | $LOCAL |
@@ -108,7 +111,7 @@ PyPTO 的 runtime 子模块记录为 `16dcd92481e0a886f291910ee1ab3e837a9cb058`�
 
 | 组件 | 指定版本 | 实际版本或提交 | 核验 | 分支 | 本地修改 | 路径 |
 |---|---|---|---|---|---|---|
-| 评测脚本 | — | 8569e1f379c3ab7ebe0c4d0309d882cbce03ab4c | — | HEAD | 否 | $LOCAL |
+| 评测脚本 | — | aa1260b259ea22fe0c98b11e23a2557bb4cfd9af | — | lwDavid/test-scripts | 否 | $LOCAL |
 | pypto-lib | 687bdc51ab8d91fec77a09c2511757affe4337f3 | 687bdc51ab8d91fec77a09c2511757affe4337f3 | 匹配 | HEAD | 否 | $LOCAL |
 | pypto | ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3 | ac9ce316ecb2ffb2333189f665eb77e0f1fe3ca3 | 匹配 | HEAD | 否 | $LOCAL |
 | simpler | 4d347410a417d8e0dacced460a9c8fee2e71e6e0 | 4d347410a417d8e0dacced460a9c8fee2e71e6e0 | 匹配 | HEAD | 否 | $LOCAL |
@@ -132,7 +135,7 @@ PyPTO 的 runtime 子模块记录为 `16dcd92481e0a886f291910ee1ab3e837a9cb058`�
 
 | 项目 | 内容 |
 |---|---|
-| 报告标识 | v41_dspark_eval_20261225_013356 |
+| 报告标识 | v41_dspark_eval_20261225_151704 |
 | 数据格式 | v41_dspark_eval_report/v2 |
 | Markdown | $LOCAL |
 | JSON | $LOCAL |
@@ -141,8 +144,15 @@ PyPTO 的 runtime 子模块记录为 `16dcd92481e0a886f291910ee1ab3e837a9cb058`�
 本次执行命令
 
 ~~~bash
-python3 $LOCAL accuracy --config $LOCAL --version-mode latest --lang zh -d 0,1,2,3,4,5,6,7 --prepacked-dir $LOCAL --snapshot-dir $LOCAL --output-dir $LOCAL --show-sample --host-trace --log-file $LOCAL --accuracy-mode token --max-steps 40 --lm-head-tp 8
+python3 $LOCAL accuracy --config $LOCAL --version-mode latest --lang zh -d 0,1,2,3,4,5,6,7 --prepacked-dir $LOCAL --snapshot-dir $LOCAL --output-dir $LOCAL --artifacts-root $LOCAL --show-sample --host-trace --log-file $LOCAL --accuracy-mode token --max-steps 40 --lm-head-tp 8
 ~~~
+
+
+## EP8 异步回放
+
+| 解码步数 | Host 缓冲区 | 首步后提前提交 | 步间隔 P50 / 最大 ms |
+|---:|---:|---:|---:|
+| 40 | 2 | 38/38 | 0.0989 / 192.3604 |
 
 
 ![Host](accuracy.svg)
