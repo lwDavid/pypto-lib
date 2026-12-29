@@ -399,7 +399,7 @@ def _accuracy(args):
             "Missing prebuilt natural-accept accuracy program. "
             "Run `prepare --with-accuracy` or `prepare-accuracy` on CPU first."
         )
-    args.temperature, args.seed = 0.0, 0
+    args.temperature, args.seed = None, None
     cases = _load_cases(args, work, plan, model)
     config = program.run_config(args.device)
     compiled = program.open_program(work / "artifacts" / acc_key, config, acc_key, cases[0][1], storage)

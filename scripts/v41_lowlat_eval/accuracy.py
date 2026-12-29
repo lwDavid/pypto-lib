@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 from contextlib import ExitStack
+import codecs
 from functools import lru_cache
 import json
 from pathlib import Path
@@ -94,7 +95,12 @@ def decode_tokens(checkpoint: Path, token_ids: list[int], *, skip_special_tokens
     try:
         return bytes(raw).decode("utf-8", errors="strict"), True
     except UnicodeDecodeError:
-        return bytes(raw).decode("utf-8", errors="replace"), False
+        # Stopping right at --min-tokens can split the final multi-byte UTF-8 character across two BPE tokens.
+        try:
+            text = codecs.getincrementaldecoder("utf-8")("strict").decode(bytes(raw), final=False)
+            return text, True
+        except UnicodeDecodeError:
+            return bytes(raw).decode("utf-8", errors="replace"), False
 
 
 def _eos_token_id(checkpoint: Path, explicit: int | None) -> int | None:
@@ -170,7 +176,9 @@ def _decode_natural(model, worker, compiled, config, buffers, host, data, *, min
         )
     steady = counts[1:]
     reference = None
-    expected = data.get("expected") or data.get("reference_tokens")
+    expected = data.get("expected")
+    if expected is None and data.get("reference_tokens") and float(meta.get("snapshot_temperature", 1.0)) < 1e-5:
+        expected = data["reference_tokens"]
     if expected:
         ref = reference_prefix(expected, min(min_tokens, len(expected)), eos_token_id)
         reference = compare_tokens(history, ref)
@@ -249,11 +257,18 @@ def run_natural_accuracy(
             shared[name] = shared[target]
 
         for source, case_specs in cases:
-            # Clone inputs & force greedy (temperature=0.0, top_p=1.0, seed=0)
+            # Clone inputs & force greedy (temperature=0.0, top_p=1.0, seed=0), keeping source temperature for reference gating
+            snapshot_temp = float(source["metadata"].get("temperature", 0.0))
             data = {
                 **source,
                 "history": list(source["history"]),
-                "metadata": {**source["metadata"], "temperature": 0.0, "top_p": 1.0, "seed": 0},
+                "metadata": {
+                    **source["metadata"],
+                    "snapshot_temperature": snapshot_temp,
+                    "temperature": 0.0,
+                    "top_p": 1.0,
+                    "seed": 0,
+                },
                 "tensors": {k: v.clone() for k, v in source["tensors"].items()},
             }
             data["tensors"]["sampling_temperatures"].fill_(0.0)
