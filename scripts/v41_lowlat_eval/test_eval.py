@@ -670,7 +670,7 @@ class DriverTest(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()):
             for args in (["prepare", "--ep-mode", "8"], ["run", "--device", "0,0"],
                          ["prepare", "--tp", "2"], ["prepare", "--tp", "4"], ["prepare", "--smoke"],
-                         ["accuracy"], ["prepare", "--contexts", "1,1"], ["prepare", "--request", "1"],
+                         ["unknown"], ["prepare", "--contexts", "1,1"], ["prepare", "--request", "1"],
                          ["prepare", "--dataset-dir", "relative"], ["perf", "--dataset-dir", "relative"],
                          ["run", "--dataset-dir", "relative"], ["perf", "--archive"]):
                 with self.assertRaises(SystemExit):

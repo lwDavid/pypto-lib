@@ -210,7 +210,11 @@ Rerun `prepare` to replace any plan created with the retired inputs.
 ## Measure
 
 ```bash
-# Inside an eight-device allocation
+# Optional: natural-language greedy accuracy replay (Step 4: latency_replay=False, >=64 tokens, decoded UTF-8 text)
+python "$LL" prepare-accuracy --workdir "$WORK"   # or pass --with-accuracy to `prepare`
+python "$LL" accuracy --workdir "$WORK" -d "$TASK_DEVICE" --min-tokens 64
+
+# Performance replay inside an eight-device allocation
 python "$LL" perf --workdir "$WORK" -d "$TASK_DEVICE"
 ```
 
